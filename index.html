@@ -8,6 +8,7 @@
 <meta name="description" content="Devansh Singh Rajput — AI & ML engineer building at the intersection of finance and technology.">
 <meta name="theme-color" content="#e6e9ec">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<script>try{if(sessionStorage.getItem("dsr-seen"))document.documentElement.classList.add("seen");sessionStorage.setItem("dsr-seen","1")}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -70,6 +71,7 @@ p{margin:0}a{color:inherit}button{font:inherit}
 @keyframes ldbar{to{transform:none}}
 @keyframes ldup{to{transform:translateY(-100%)}}
 @media (prefers-reduced-motion:reduce){#ld{display:none}}
+.seen #ld{display:none}
 #prog{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--coral);transform-origin:left;transform:scaleX(0);z-index:90}
 #cur,#ring{position:fixed;left:0;top:0;pointer-events:none;z-index:150;border-radius:50%;display:none}
 #cur{width:8px;height:8px;background:var(--coral);margin:-4px 0 0 -4px}
@@ -109,23 +111,26 @@ p{margin:0}a{color:inherit}button{font:inherit}
 </style>
 <header id="nav">
 <a class="logo" href="#home" aria-label="Home"><span class="m">DS</span>Devansh</a>
-<nav class="links" aria-label="Primary"><span id="pill"></span><a href="#about">About</a><a href="#wealthfolio">WealthFolio</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#credentials">Credentials</a><a href="#skills">Skills</a></nav>
+<nav class="links" aria-label="Primary"><span id="pill"></span><a href="#about">About</a><a href="#wealthfolio">WealthFolio</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#credentials">Credentials</a><a href="#skills">Skills</a></nav>
 <div class="nr">
 <button class="kbd" id="cmdB" aria-label="Open command menu (Ctrl K)" title="Ctrl K"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
 <a class="btn co sm mag" id="navC" href="#contact">Let's talk<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
 <button class="kbd" id="menuB" aria-label="Open menu" aria-expanded="false"><svg class="ico" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
 </div></header>
-<nav id="mob" aria-label="Mobile"><a href="#about">About</a><a href="#wealthfolio">WealthFolio</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#credentials">Credentials</a><a href="#skills">Skills</a><a href="#contact" style="color:var(--coral)">Contact</a></nav>
+<nav id="mob" aria-label="Mobile"><a href="#about">About</a><a href="#wealthfolio">WealthFolio</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#credentials">Credentials</a><a href="#skills">Skills</a><a href="#contact" style="color:var(--coral)">Contact</a></nav>
 
 <main id="main">
 <style>
 #home{position:relative;min-height:min(100svh,1000px);padding-top:130px;padding-bottom:48px;overflow:hidden;isolation:isolate;display:flex;align-items:center;background:radial-gradient(700px 500px at var(--sx,70%) var(--sy,30%),rgba(255,75,50,.16) 0%,transparent 60%),var(--bg)}
 #bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+@media(min-width:901px){#bg{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 48%,#000 68%);mask-image:linear-gradient(90deg,transparent 0,transparent 48%,#000 68%)}}
+@media(max-width:900px){#bg{opacity:.45}}
 .hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:clamp(32px,5vw,80px);align-items:center;width:100%}
 .stat{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:999px;background:var(--ink);color:var(--lt);box-shadow:0 0 0 1px var(--line);font-size:13.5px;font-weight:500}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--up);animation:ping 2.2s infinite}
+@media(max-width:600px){.hero h1{font-size:12.2vw}}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,75,50,.5)}70%{box-shadow:0 0 0 9px rgba(255,75,50,0)}}
-.hero h1{font-size:clamp(52px,8.4vw,126px);font-weight:900;letter-spacing:-.055em;line-height:.9;margin:28px 0 28px}
+.hero h1{font-size:clamp(36px,7.2vw,108px);font-weight:900;letter-spacing:-.055em;line-height:.9;margin:28px 0 28px}
 .who{font-size:15px;color:var(--mute);margin-bottom:12px}.who b{color:var(--ink);font-weight:600}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 .soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
@@ -157,7 +162,7 @@ p{margin:0}a{color:inherit}button{font:inherit}
 <div class="wrap hero">
 <div>
 <span class="stat"><span class="dot"></span>Open to internships · Equity research, IB &amp; fintech</span>
-<h1 class="split" id="hh">Where Finance Meets <span class="coral">Intelligence.</span></h1>
+<h1 class="split" id="hh"><span style="white-space:nowrap">Where Finance</span> Meets <span class="coral">Intelligence.</span></h1>
 <p class="who"><b>Devansh Singh Rajput</b> · AI &amp; ML Engineer · Aspiring Equity Research &amp; Investment Banking Professional</p>
 <p class="lede">I build intelligent systems, explore financial markets, and transform complex data into meaningful decisions.</p>
 <div class="acts">
@@ -337,7 +342,7 @@ p{margin:0}a{color:inherit}button{font:inherit}
 @media(max-width:700px){.wi{grid-template-columns:40px minmax(0,1fr) auto}.wi .mt span{display:none}}
 </style>
 <section id="work" class="band"><div class="wrap">
-<div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px"><div><p class="kick rv"><i></i>Also built</p><h2 class="split">Projects.</h2></div><p class="lede rv" style="max-width:38ch">Hover a row to preview it, click for the full story.</p></div>
+<div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px"><div><p class="kick rv"><i></i>Selected work</p><h2 class="split">Projects.</h2></div><p class="lede rv" style="max-width:38ch">Hover a row to preview it, click for the full story.</p></div>
 <div class="wl" id="wl"></div>
 </div></section>
 <div id="pv" aria-hidden="true"><div id="pvIn"></div></div>
@@ -651,12 +656,13 @@ $('#pw').addEventListener('click',e=>{if(!FINE)e.currentTarget.classList.toggle(
 if(PHOTO){$('#pt').insertAdjacentHTML('beforeend',`<img src="${esc(PHOTO)}" alt="Portrait of Devansh Singh Rajput">`);$('#pt .ini').remove();$('#phC').remove()}
 
 /* ---------- loader counter ---------- */
-if(!RM){const n=$('#ldn'),t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1600);n.textContent=Math.round(100*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(()=>$('#ld').remove(),2800)}
+const SEEN=root.classList.contains('seen');
+if(!RM&&!SEEN){const n=$('#ldn'),t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/1600);n.textContent=Math.round(100*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f);setTimeout(()=>$('#ld').remove(),2800)}
 
 /* ---------- split headings ---------- */
 $$('.split').forEach(h=>{const walk=node=>{[...node.childNodes].forEach(c=>{if(c.nodeType===3){const fr=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){fr.appendChild(document.createTextNode(' '));return}const o=document.createElement('span');o.className='wd';const i=document.createElement('span');i.textContent=w;o.appendChild(i);fr.appendChild(o)});c.replaceWith(fr)}else if(c.nodeType===1)walk(c)})};walk(h);
  h.querySelectorAll('.wd>span').forEach((s,i)=>s.style.transitionDelay=i*60+'ms');h.classList.add('rv')});
-$('#hh').classList.remove('rv');setTimeout(()=>$('#hh').classList.add('in'),RM?0:1750);
+$('#hh').classList.remove('rv');setTimeout(()=>$('#hh').classList.add('in'),RM?0:SEEN?150:1750);
 
 /* ---------- tape ---------- */
 const TAPE=['Equity research','Python','Financial modelling','Machine learning','DCF valuation','JavaScript','Portfolio analysis','Generative AI','Derivatives','SQL','Market research','Data analysis','Financial statements','Java','Git & GitHub','AWS'];
@@ -761,7 +767,7 @@ const DOCART={
  poster:`<svg viewBox="0 0 340 180" preserveAspectRatio="xMidYMid slice"><rect width="340" height="180" fill="${C.co}"/><rect x="110" y="18" width="120" height="170" rx="4" fill="#929da7"/><rect x="122" y="30" width="96" height="14" rx="3" fill="${C.ink}"/><g fill="none" stroke="${C.st}" stroke-width="5" stroke-linecap="round"><path d="M128 70H170V110H212M170 90H200V60"/></g>${[0,1,2,3].map(i=>`<rect x="122" y="${126+i*10}" width="${80-i*9}" height="5" rx="2.5" fill="${C.st2}"/>`).join('')}</svg>`,
  paper:`<svg viewBox="0 0 340 180" preserveAspectRatio="xMidYMid slice"><rect width="340" height="180" fill="${C.pa}"/><rect x="80" y="40" width="120" height="160" rx="4" fill="#929da7" stroke="${C.st2}" transform="rotate(-4 140 120)"/><rect x="140" y="26" width="120" height="160" rx="4" fill="#929da7" stroke="${C.st2}"/><rect x="154" y="40" width="80" height="10" rx="3" fill="${C.ink}"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="154" y="${62+i*10}" width="${70+(i*17)%22}" height="4" rx="2" fill="${C.st2}"/>`).join('')}<path d="M70 130c-20-14-14-50 22-58 4 30-4 46-22 58z" fill="${C.co}"/></svg>`};
 
-/* ---------- also built (hover reveal) ---------- */
+/* ---------- projects (hover reveal) ---------- */
 const WORK=[
  {k:'divyapath',t:'DivyaPath',m:'Academic prototype · 2025',art:'dpD',ov:'A collaborative pilgrimage-planning platform built at Thakur College of Engineering & Technology with Sachin Jha and Sujit Thakur. It helps pilgrims book darshan slots, plan visits and stay safe in crowds.',
   f:['QR-based darshan slot booking','Crowd and queue estimates','Itinerary planning','Bilingual Hindi / English assistant with a rule-based fallback','GPS-enabled safety and SOS flows'],v:['19 of 19 automated tests passing','54 of 59 assistant routing cases handled (91.5%)'],tbl:[['Layer','Technology'],['Frontend','React 19 · Vite 8 · React Router 7'],['Maps','Leaflet 1.9 · OpenTopoMap'],['Backend','Python 3.14 · FastAPI 0.141 · Uvicorn'],['Security','PyJWT HS256 · PBKDF2 · HMAC-signed QR passes'],['AI','Gemini function-calling agent · offline rule-based fallback'],['Data','SQLAlchemy 2.1 · SQLite (WAL)'],['External','Open-Meteo weather · map tiles'],['Testing','pytest 9 · 19 of 19 passing']]},
