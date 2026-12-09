@@ -110,7 +110,7 @@ p{margin:0}a{color:inherit}button{font:inherit}
 #mob a:hover{color:var(--coral)}
 </style>
 <header id="nav">
-<a class="logo" href="#home" aria-label="Home"><span class="m">DS</span>Devansh</a>
+<a class="logo" href="#home" aria-label="Home"><span class="m">DS</span>Devansh Singh</a>
 <nav class="links" aria-label="Primary"><span id="pill"></span><a href="#about">About</a><a href="#wealthfolio">WealthFolio</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#credentials">Credentials</a><a href="#skills">Skills</a></nav>
 <div class="nr">
 <button class="kbd" id="cmdB" aria-label="Open command menu (Ctrl K)" title="Ctrl K"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
@@ -121,9 +121,11 @@ p{margin:0}a{color:inherit}button{font:inherit}
 
 <main id="main">
 <style>
-#home{position:relative;min-height:min(100svh,1000px);padding-top:130px;padding-bottom:48px;overflow:hidden;isolation:isolate;display:flex;align-items:center;background:radial-gradient(700px 500px at var(--sx,70%) var(--sy,30%),rgba(255,75,50,.16) 0%,transparent 60%),var(--bg)}
-#bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-@media(min-width:901px){#bg{-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 48%,#000 68%);mask-image:linear-gradient(90deg,transparent 0,transparent 48%,#000 68%)}}
+#home{position:relative;min-height:min(100svh,1000px);padding-top:130px;padding-bottom:48px;overflow:hidden;isolation:isolate;display:flex;align-items:center;background-color:var(--bg)}
+#home::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(700px 500px at var(--sx,70%) var(--sy,30%),rgba(255,75,50,.16) 0%,transparent 60%)}
+#bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#home{background-image:linear-gradient(rgba(23,25,28,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(23,25,28,.07) 1px,transparent 1px);background-size:72px 72px}
+@media(min-width:901px){#bg{z-index:3;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 44%,#000 60%);mask-image:linear-gradient(90deg,transparent 0,transparent 44%,#000 60%)}}
 @media(max-width:900px){#bg{opacity:.45}}
 .hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:clamp(32px,5vw,80px);align-items:center;width:100%}
 .stat{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:999px;background:var(--ink);color:var(--lt);box-shadow:0 0 0 1px var(--line);font-size:13.5px;font-weight:500}
@@ -537,7 +539,7 @@ textarea{min-height:130px;resize:vertical}
 @media(max-width:860px){.ct{grid-template-columns:1fr}}
 @media(max-width:520px){.fr{grid-template-columns:1fr}}
 footer{background:var(--ink);color:var(--lt);padding:clamp(48px,6vw,80px) max(5vw,16px) 28px;overflow:hidden}
-.fbig{font:900 clamp(56px,15vw,240px) Archivo,sans-serif;letter-spacing:-.07em;line-height:.8;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(146,157,167,.35);transition:color .6s}
+.fbig{font:900 min(12.3vw,172px) Archivo,sans-serif;letter-spacing:-.07em;line-height:.8;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(146,157,167,.7);transition:color .6s}
 .fbig:hover{color:var(--lt)}
 .fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:40px;font-size:14px;color:var(--steel)}
 .fb nav{display:flex;gap:20px}.fb a{text-decoration:none}.fb a:hover{color:var(--coral)}
@@ -849,14 +851,15 @@ topB.onclick=()=>scrollTo({top:0,behavior:RM?'auto':'smooth'});
 
 /* ---------- hero canvas ---------- */
 const cv=$('#bg'),cx=cv.getContext('2d');let cw=0,chh=0,pts=[],tick=0,heroOn=true;let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-const sizeHero=()=>{const d=Math.min(devicePixelRatio||1,2);cw=cv.clientWidth;chh=cv.clientHeight;cv.width=cw*d;cv.height=chh*d;cx.setTransform(d,0,0,d,0,0);seed=11;pts=[];let v=.5;for(let i=0;i<=120;i++){v+=(rnd()-.46)*.045;v=Math.min(.75,Math.max(.25,v));pts.push(v)}};
-const drawHero=()=>{if(!cw)return;cx.clearRect(0,0,cw,chh);cx.strokeStyle='rgba(23,25,28,.08)';cx.lineWidth=1;cx.beginPath();for(let x=0;x<cw;x+=72){cx.moveTo(x+.5,0);cx.lineTo(x+.5,chh)}for(let y=0;y<chh;y+=72){cx.moveTo(0,y+.5);cx.lineTo(cw,y+.5)}cx.stroke();
- const n=pts.length-1,off=(tick*.012)%1,sx=cw/(n-6),base=chh*.98,amp=chh*.5,X=i=>(i-off)*sx,Y=i=>base-pts[i]*amp;
- cx.beginPath();cx.moveTo(X(0),Y(0));for(let i=1;i<=n;i++)cx.lineTo(X(i),Y(i));cx.lineTo(X(n),chh);cx.lineTo(X(0),chh);const g=cx.createLinearGradient(0,chh*.4,0,chh);g.addColorStop(0,'rgba(23,25,28,.14)');g.addColorStop(1,'rgba(23,25,28,0)');cx.fillStyle=g;cx.fill();
- cx.beginPath();cx.moveTo(X(0),Y(0));for(let i=1;i<=n;i++)cx.lineTo(X(i),Y(i));cx.strokeStyle='rgba(23,25,28,.35)';cx.lineWidth=1.5;cx.stroke();
- for(let i=0;i<n;i+=3){const o=Y(i),c=Y(i+1);cx.fillStyle=c<o?'rgba(23,25,28,.18)':'rgba(255,75,50,.35)';cx.fillRect(X(i)-2,Math.min(o,c)-4,4,Math.abs(o-c)+8)}
- const ex=Math.min(X(n-6),cw-20),ey=Y(n-6);cx.fillStyle='#ff4b32';cx.beginPath();cx.arc(ex,ey,5,0,7);cx.fill();cx.strokeStyle='rgba(255,75,50,'+(.5-(tick%60)/120)+')';cx.lineWidth=2;cx.beginPath();cx.arc(ex,ey,5+(tick%60)/4,0,7);cx.stroke();
- if(off>.985){pts.shift();let v=pts[pts.length-1]+(rnd()-.46)*.045;pts.push(Math.min(.75,Math.max(.25,v)))}};
+const sizeHero=()=>{const d=Math.min(devicePixelRatio||1,2);cw=cv.clientWidth;chh=cv.clientHeight;cv.width=cw*d;cv.height=chh*d;cx.setTransform(d,0,0,d,0,0);seed=11;pts=[];let v=0;for(let i=0;i<=120;i++){v=v*.86+(rnd()-.5)*.9;pts.push(v)}};
+const drawHero=()=>{if(!cw)return;cx.clearRect(0,0,cw,chh);
+ const wide=cw>900,n=pts.length-1,off=(tick*.012)%1,sx=cw/(n-6),X=i=>(i-off)*sx,x0=wide?cw*.46:0,
+  tr=x=>{const t=Math.min(1,Math.max(0,(x-x0)/(cw-x0)));return chh*(wide?.9:.95)-t*chh*(wide?.5:.35)},Y=i=>tr(X(i))+pts[i]*chh*.045;
+ cx.beginPath();cx.moveTo(X(0),Y(0));for(let i=1;i<=n;i++)cx.lineTo(X(i),Y(i));cx.lineTo(X(n),chh);cx.lineTo(X(0),chh);const g=cx.createLinearGradient(0,chh*.35,0,chh);g.addColorStop(0,'rgba(255,75,50,.16)');g.addColorStop(1,'rgba(255,75,50,0)');cx.fillStyle=g;cx.fill();
+ for(let i=0;i<n;i+=3){const o=Y(i),c=Y(i+1);cx.fillStyle=c<o?'rgba(255,75,50,.55)':'rgba(146,157,167,.7)';cx.fillRect(X(i)-2,Math.min(o,c)-5,4,Math.abs(o-c)+10)}
+ cx.beginPath();cx.moveTo(X(0),Y(0));for(let i=1;i<=n;i++)cx.lineTo(X(i),Y(i));cx.strokeStyle='#ff4b32';cx.lineWidth=2.2;cx.lineJoin='round';cx.shadowColor='rgba(255,75,50,.45)';cx.shadowBlur=8;cx.stroke();cx.shadowBlur=0;
+ let li=n;while(li>0&&X(li)>cw-24)li--;const ex=X(li),ey=Y(li);cx.fillStyle='#ff4b32';cx.beginPath();cx.arc(ex,ey,5,0,7);cx.fill();cx.strokeStyle='rgba(255,75,50,'+(.5-(tick%60)/120)+')';cx.lineWidth=2;cx.beginPath();cx.arc(ex,ey,5+(tick%60)/4,0,7);cx.stroke();
+ if(off>.985){pts.shift();const v=pts[pts.length-1]*.86+(rnd()-.5)*.9;pts.push(v)}};
 const heroObs=new IntersectionObserver(es=>heroOn=es[0].isIntersecting);heroObs.observe($('#home'));
 const heroRO=new ResizeObserver(()=>{sizeHero();drawHero()});heroRO.observe(cv);
 const loopH=()=>{if(heroOn&&cw){tick++;drawHero()}requestAnimationFrame(loopH)};if(!RM)requestAnimationFrame(loopH);
