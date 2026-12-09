@@ -219,72 +219,125 @@ p{margin:0}a{color:inherit}button{font:inherit}
 </div></section>
 
 <style>
-#wealthfolio{background:var(--ink);color:var(--lt);position:relative}
+#wealthfolio{background:var(--ink);color:var(--lt);position:relative;padding-inline:0}
 #wealthfolio .kick{color:var(--lt)}
-.wfh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:24px 48px;align-items:end;margin-bottom:clamp(40px,6vw,80px)}
+.wfx{padding-inline:max(5vw,16px)}
+.wfh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:24px 56px;align-items:end}
 .wfh>div:first-child{grid-column:1/-1}
 .wfh>div:last-child{grid-column:2}
-.wfh h2{font-size:clamp(56px,13vw,200px);letter-spacing:-.06em;font-weight:900;line-height:.85}
+.wfh h2{font-size:clamp(52px,12.6vw,200px);letter-spacing:-.065em;font-weight:900;line-height:.84;color:var(--lt);white-space:nowrap}
+.wfh h2 .coral{color:var(--coral)}
 .wfh p{color:var(--steel);font-size:18px}
-.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;padding:6px 14px;border-radius:999px;background:rgba(146,157,167,.08);color:var(--lt);margin-bottom:18px}
-.badge i{width:7px;height:7px;border-radius:50%;background:#ff4b32}
-.wfs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,100px)}
-.stage{position:sticky;top:110px;height:min(78vh,700px);display:grid;place-items:center;perspective:1400px}
-.dev{position:relative;width:min(100%,520px);aspect-ratio:1/1;transform-style:preserve-3d;transition:transform .8s var(--ease)}
-.lap{position:absolute;left:0;top:14%;width:88%;aspect-ratio:16/10.5;border-radius:16px;background:#17191c;box-shadow:0 0 0 1px rgba(146,157,167,.08),0 40px 80px -20px rgba(0,0,0,.6);padding:10px;transform:translateZ(0)}
-.ph{position:absolute;right:0;bottom:4%;width:37%;aspect-ratio:9/17.5;border-radius:30px;background:#17191c;box-shadow:0 0 0 1.5px rgba(146,157,167,.14),0 40px 70px -20px rgba(0,0,0,.7);padding:7px;transform:translateZ(80px)}
-.scr{width:100%;height:100%;border-radius:9px;background:#929da7;overflow:hidden;position:relative}
-.ph .scr{border-radius:24px}
-.scr svg{position:absolute;inset:0;width:100%;height:100%}
-.lap .scr,.ph .scr{background:#17191c}
-.steps{display:grid;gap:0;padding-block:6vh 20vh}
-.step{min-height:58vh;display:flex;flex-direction:column;justify-content:center;gap:16px;opacity:.28;transition:opacity .6s var(--ease)}
-.step.on{opacity:1}
-.step .n{font:500 14px "JetBrains Mono",monospace;color:var(--coral)}
-.step h3{font-size:clamp(30px,3.6vw,48px);font-weight:800;letter-spacing:-.04em}
-.step p{color:var(--steel);font-size:17px;max-width:46ch}
-.step ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:var(--lt);font-size:15px}
-.step li{display:flex;gap:10px}.step li::before{content:"";flex:none;width:6px;height:6px;margin-top:9px;background:var(--coral);transform:rotate(45deg)}
-.stores{display:flex;flex-wrap:wrap;gap:12px}
-.store{display:flex;align-items:center;gap:12px;padding:10px 20px 10px 14px;border-radius:16px;background:var(--lt);color:var(--ink);text-decoration:none;min-height:58px;transition:transform .4s var(--ease),box-shadow .4s}
+.flag{display:inline-flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;padding:7px 14px;border-radius:999px;background:var(--coral);color:var(--ink);margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(146,157,167,.25);border-bottom:1px solid rgba(146,157,167,.25);margin-top:clamp(40px,6vw,72px)}
+.kpis div{padding:24px 20px 22px 0;border-right:1px solid rgba(146,157,167,.18)}
+.kpis div+div{padding-left:20px}.kpis div:last-child{border-right:0}
+.kpis b{display:block;font:800 clamp(30px,3.6vw,48px) Archivo,sans-serif;letter-spacing:-.04em;color:var(--lt);line-height:1.05}
+.kpis span{font-size:14px;color:var(--steel)}
+.wfcta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
+.store{display:flex;align-items:center;gap:12px;padding:10px 20px 10px 14px;border-radius:16px;background:var(--lt);color:var(--ink);text-decoration:none;min-height:58px;transition:transform .4s var(--ease),background .3s,box-shadow .4s}
 .store:hover{transform:translateY(-4px) rotate(-1deg);background:var(--coral);box-shadow:0 16px 30px -10px rgba(255,75,50,.5)}
 .store svg{width:24px;height:24px;fill:currentColor}
 .store small{display:block;font-size:11px;color:rgba(23,25,28,.75);line-height:1.2}
 .store b{display:block;font-size:16px;font-weight:700;line-height:1.2}
-.chips2{display:flex;flex-wrap:wrap;gap:8px}
-.chips2 span{font-size:13px;padding:6px 12px;border-radius:8px;background:rgba(146,157,167,.07);color:var(--lt)}
-.wfn{font-size:13px;color:var(--steel);margin-top:18px}
-.brw{margin:clamp(48px,7vw,96px) auto 0;max-width:1180px;border-radius:18px;overflow:hidden;background:#17191c;box-shadow:0 0 0 1px rgba(146,157,167,.08),0 60px 120px -40px rgba(0,0,0,.8);transform-origin:50% 0;transition:transform .15s linear}
-.brw img{display:block;width:100%;height:auto}
-.bbar{display:flex;align-items:center;gap:7px;padding:12px 16px}
-.bbar span{width:11px;height:11px;border-radius:50%;background:rgba(146,157,167,.28)}
+/* pinned tour */
+.wfpin{position:relative;height:calc(6 * 85vh);margin-top:clamp(56px,7vw,96px)}
+.wfst{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:clamp(24px,4vw,64px);align-items:center;padding:90px max(5vw,16px) 40px;overflow:hidden}
+.caps{position:relative;min-height:320px}
+.cap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:0;transform:translateY(26px);transition:opacity .6s var(--ease),transform .7s var(--ease);pointer-events:none}
+.cap.on{opacity:1;transform:none;pointer-events:auto}
+.cap .n{font:500 14px "JetBrains Mono",monospace;color:var(--coral)}
+.cap h3{font-size:clamp(32px,3.8vw,54px);font-weight:800;letter-spacing:-.045em;color:var(--lt);line-height:1}
+.cap p{color:var(--steel);font-size:17px;max-width:42ch}
+.cap .shot{display:none}
+.prog{display:flex;gap:6px;margin-top:22px}
+.prog i{height:3px;flex:1;border-radius:2px;background:rgba(146,157,167,.22);overflow:hidden;position:relative}
+.prog i::after{content:"";position:absolute;inset:0;background:var(--coral);transform:scaleX(var(--f,0));transform-origin:left}
+.stage2{position:relative;perspective:1600px}
+.bw{position:relative;border-radius:16px;overflow:hidden;background:#17191c;box-shadow:0 0 0 1px rgba(146,157,167,.16),0 60px 120px -40px rgba(0,0,0,.9);transform:rotateY(-8deg) rotateX(5deg);transition:transform 1s var(--ease)}
+.bw.flat{transform:none}
+.bbar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#17191c;border-bottom:1px solid rgba(146,157,167,.12)}
+.bbar span{width:10px;height:10px;border-radius:50%;background:rgba(146,157,167,.28)}
 .bbar span:first-child{background:var(--coral)}
-.bbar p{margin:0 auto;padding:4px 18px;border-radius:8px;background:#17191c;color:var(--steel);font:500 12.5px "JetBrains Mono",monospace}
-@media(max-width:900px){.wfh,.wfs{grid-template-columns:1fr}.wfh>div:last-child{grid-column:1}.stage{position:relative;top:0;height:auto;padding:20px 0}.dev{width:min(100%,440px)}.steps{padding:0}.step{min-height:0;opacity:1;padding:28px 0;border-top:1px solid rgba(146,157,167,.1)}}
+.bbar p{margin:0 auto;padding:3px 16px;border-radius:7px;background:rgba(146,157,167,.1);color:var(--steel);font:500 12px "JetBrains Mono",monospace}
+.view{position:relative;aspect-ratio:1918/942;overflow:hidden}
+.zm{position:absolute;inset:0;transform-origin:var(--ox,50%) var(--oy,50%);transform:scale(var(--z,1));transition:transform 1.1s var(--ease),transform-origin 1.1s var(--ease)}
+.zm img{position:absolute;inset:0;width:100%;height:100%}
+#spot{position:absolute;left:var(--sl,0);top:var(--st,0);width:var(--sw,100%);height:var(--sh,100%);border-radius:10px;box-shadow:0 0 0 2px var(--coral),0 0 0 9999px rgba(23,25,28,.62);opacity:0;transition:all 1s var(--ease)}
+#spot.on{opacity:1}
+#call{position:absolute;z-index:3;width:min(46%,340px);border-radius:16px;overflow:hidden;background:#17191c;box-shadow:0 0 0 1.5px var(--coral),0 40px 70px -20px rgba(0,0,0,.85);opacity:0;transform:translateY(30px) scale(.85);transition:opacity .6s var(--ease),transform .8s var(--ease),left .8s var(--ease),top .8s var(--ease)}
+#call.on{opacity:1;transform:none}
+#call img{display:block;width:100%;height:auto}
+#call p{margin:0;padding:10px 14px;font:500 12px "JetBrains Mono",monospace;color:var(--steel);border-top:1px solid rgba(146,157,167,.14)}
+.mph{position:absolute;right:-2%;bottom:-6%;width:27%;aspect-ratio:9/17.5;border-radius:28px;background:#17191c;box-shadow:0 0 0 1.5px rgba(146,157,167,.3),0 40px 80px -20px rgba(0,0,0,.9);padding:6px;opacity:0;transform:translateY(60px) rotate(6deg);transition:opacity .7s var(--ease),transform 1s var(--ease);z-index:4}
+.mph.on{opacity:1;transform:rotate(-4deg)}
+.mph div{width:100%;height:100%;border-radius:23px;overflow:hidden;position:relative}
+.mph img{position:absolute;left:-9%;top:0;width:118%;max-width:none;height:auto;animation:pscroll 9s ease-in-out infinite alternate}
+@keyframes pscroll{0%,20%{transform:translateY(0)}100%{transform:translateY(-18%)}}
+.eng{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(146,157,167,.18);border-radius:20px;overflow:hidden;margin-top:clamp(48px,6vw,80px)}
+.eng div{background:#17191c;padding:24px;transition:background .4s}
+.eng div:hover{background:rgba(255,75,50,.08)}
+.eng b{display:block;color:var(--lt);font-weight:600;margin:12px 0 6px}
+.eng p{color:var(--steel);font-size:14.5px}
+.eng svg{width:24px;height:24px;color:var(--coral)}
+.wfn{font-size:13px;color:var(--steel);margin-top:18px}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips2 span{font-size:13px;padding:6px 12px;border-radius:8px;background:rgba(146,157,167,.08);color:var(--lt);transition:background .3s,color .3s}
+.chips2 span:hover{background:var(--coral);color:var(--ink)}
+@media(max-width:900px){.wfh{grid-template-columns:1fr}.wfh>div:last-child{grid-column:1}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis div:nth-child(2){border-right:0}.kpis div:nth-child(3){padding-left:0}.eng{grid-template-columns:1fr 1fr}
+.wfpin{height:auto}.wfst{position:relative;height:auto;grid-template-columns:1fr;padding:0 max(5vw,16px)}.stage2{display:none}.caps{min-height:0;display:grid;gap:36px}.cap{position:relative;opacity:1;transform:none;pointer-events:auto}.cap .shot{display:block;width:100%;border-radius:14px;box-shadow:0 0 0 1px rgba(146,157,167,.2);margin-top:6px}.prog{display:none}}
+@media(max-width:520px){.eng{grid-template-columns:1fr}}
 </style>
-<section id="wealthfolio" class="band"><div class="wrap">
-<div class="wfh"><div><p class="kick rv"><i></i>Featured product</p><h2 class="split">WealthFolio</h2></div>
-<div class="rv"><p>A personal finance and wealth-management platform for organising financial goals and seeing all your wealth in one place.</p></div></div>
-<div class="wfs">
-<div class="stage"><div class="dev" id="dev">
-<div class="lap"><div class="scr" id="lapS"></div></div>
-<div class="ph"><div class="scr" id="phS"></div></div>
-</div></div>
-<div class="steps" id="steps">
-<article class="step on" data-s="0"><span class="n">01 / Net worth</span><h3>Every asset. One number.</h3><p>Consolidated net-worth monitoring across stocks, mutual funds, crypto, gold, property and cash, so the whole picture is never more than one glance away.</p><ul><li>Multi-asset portfolio tracking</li><li>India-first: INR, NSE and BSE, with USD, EUR and GBP</li></ul></article>
-<article class="step" data-s="1"><span class="n">02 / Goals</span><h3>Plans with a finish line.</h3><p>Goal-based financial planning that ties every rupee to something you're working toward.</p><ul><li>Goal-based planning and progress tracking</li><li>Financial insights for informed investment decisions</li></ul></article>
-<article class="step" data-s="2"><span class="n">03 / Correctness</span><h3>Money math that holds up.</h3><p>A finance product is only as good as its ledger, so the engine was audited line by line.</p><ul><li>Weighted-average cost ledger with fees handled explicitly</li><li>Exact decimal arithmetic, never floating-point money</li><li>Missing prices flagged as stale, never valued at zero</li><li>Row-level security on every user table</li></ul></article>
-<article class="step" data-s="3"><span class="n">04 / Everywhere</span><h3>In your pocket, on every platform.</h3><p>Use it on the web, or download the Android and iOS apps directly from wealthfolio.in, with no app store needed. WealthFolio AI, a Python and FastAPI intelligence layer, is in development.</p>
-<div class="stores">
+<section id="wealthfolio" class="band">
+<div class="wfx wrap">
+<div class="wfh"><div><p class="kick rv"><i></i>Flagship product · Live</p><h2 class="split">WealthFolio<span class="coral">.</span></h2></div>
+<div class="rv"><span class="flag">My biggest build</span><p>A private wealth-management platform that brings stocks, mutual funds, crypto, gold, property and cash into one view, with goal-based planning and insights for informed investment decisions.</p></div></div>
+<div class="kpis rv">
+<div><b>6</b><span>Asset classes in one view</span></div>
+<div><b>3</b><span>Platforms: web, Android, iOS</span></div>
+<div><b>INR</b><span>India-first, NSE and BSE</span></div>
+<div><b>Live</b><span>In production at wealthfolio.in</span></div>
+</div>
+<div class="wfcta rv">
 <a class="store mag" href="https://wealthfolio.in" target="_blank" rel="noopener" data-app="web" data-c="Open"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8 8 0 0 1 0-4h3.4a16 16 0 0 0 0 4zm.8 2h3a15.6 15.6 0 0 0 1.4 3.6A8 8 0 0 1 5.1 16zm3-8h-3a8 8 0 0 1 4.3-3.6A15.6 15.6 0 0 0 8.1 8zM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6A15.6 15.6 0 0 0 16 16h3a8 8 0 0 1-4.4 3.6zM16.3 14a16 16 0 0 0 0-4h3.4a8 8 0 0 1 0 4zm-.4-6a15.6 15.6 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8z"/></svg><span><small>Open on the</small><b>Web</b></span></a>
 <a class="store mag" href="https://wealthfolio.in" target="_blank" rel="noopener" data-app="android" data-c="Get"><svg viewBox="0 0 24 24"><path d="M17.6 9.5 19.4 6.4a.4.4 0 0 0-.7-.4l-1.9 3.2A11 11 0 0 0 12 8.2c-1.7 0-3.3.4-4.8 1L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.3 10.3 0 0 0 1 17.5h22a10.3 10.3 0 0 0-5.4-8zM7 14.8a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg><span><small>Download APK at wealthfolio.in</small><b>Android</b></span></a>
-<a class="store mag" href="https://wealthfolio.in" target="_blank" rel="noopener" data-app="ios" data-c="Get"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7a4.5 4.5 0 0 0-3.5-1.9c-1.5-.2-2.9.9-3.7.9s-1.9-.9-3.2-.8A4.7 4.7 0 0 0 4.2 9.5c-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8 2.1-1.2 2.9-2.4a10 10 0 0 0 1.3-2.7 4.2 4.2 0 0 1-2.5-3.9zM14 5.4A4.2 4.2 0 0 0 15 2.3a4.3 4.3 0 0 0-2.8 1.4 4 4 0 0 0-1 3 3.6 3.6 0 0 0 2.8-1.3z"/></svg><span><small>Install from wealthfolio.in</small><b>iOS</b></span></a>
-</div>
-<div class="chips2"><span>React</span><span>Vite</span><span>Supabase</span><span>PostgreSQL + RLS</span><span>Edge Functions</span><span>Flutter</span><span>Vercel</span></div>
-<p class="wfn">Laptop and phone show the live product. Figures in it are the app's own example data.</p></article>
+<a class="store mag" href="https://wealthfolio.in" target="_blank" rel="noopener" data-app="ios" data-c="Get"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7a4.5 4.5 0 0 0-3.5-1.9c-1.5-.2-2.9.9-3.7.9s-1.9-.9-3.2-.8A4.7 4.7 0 0 0 4.2 9.5c-1.7 3-.4 7.3 1.2 9.7.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8s1.9.8 3.2.8 2.1-1.2 2.900-2.4a10 10 0 0 0 1.3-2.7 4.2 4.2 0 0 1-2.5-3.9zM14 5.4A4.2 4.2 0 0 0 15 2.3a4.3 4.3 0 0 0-2.8 1.4 4 4 0 0 0-1 3 3.6 3.6 0 0 0 2.8-1.300z"/></svg><span><small>Install from wealthfolio.in</small><b>iOS</b></span></a>
 </div>
 </div>
-</div></section>
+
+<div class="wfpin" id="wfpin">
+<div class="wfst">
+<div>
+<div class="caps" id="caps">
+<article class="cap on" data-s="0"><span class="n">01 / The product</span><h3>One private place for your entire wealth.</h3><p>Track. Analyze. Grow. The web app opens on a wealth command centre: net worth, performance, allocation and insights on one screen.</p><img class="shot" src="assets/shots/wealthfolio-web.webp" alt="WealthFolio web app" loading="lazy"></article>
+<article class="cap" data-s="1"><span class="n">02 / Net worth</span><h3>Every asset. One number.</h3><p>Consolidated net worth across stocks, funds, crypto, gold, property and cash, with its trend over the last twelve months.</p><img class="shot" src="assets/shots/wf-networth.webp" alt="WealthFolio net worth card" loading="lazy"></article>
+<article class="cap" data-s="2"><span class="n">03 / Performance</span><h3>See the portfolio move.</h3><p>Portfolio value over time with return tracking, built on a weighted-average cost ledger and exact decimal maths.</p><img class="shot" src="assets/shots/wf-chart.webp" alt="WealthFolio portfolio value chart" loading="lazy"></article>
+<article class="cap" data-s="3"><span class="n">04 / Allocation</span><h3>Diversification, scored.</h3><p>A diversification score across six asset classes shows at a glance how balanced the portfolio is, alongside goal-based planning.</p><img class="shot" src="assets/shots/wf-divers.webp" alt="WealthFolio diversification score" loading="lazy"></article>
+<article class="cap" data-s="4"><span class="n">05 / Intelligence</span><h3>Insights, not just numbers.</h3><p>Wealth insights explain what changed. WealthFolio AI, a Python and FastAPI intelligence layer, is in development.</p><img class="shot" src="assets/shots/wf-insight.webp" alt="WealthFolio wealth insight card" loading="lazy"></article>
+<article class="cap" data-s="5"><span class="n">06 / Everywhere</span><h3>In your pocket, too.</h3><p>The same experience on Android and iOS, downloaded directly from wealthfolio.in with no app store needed.</p><img class="shot" src="assets/shots/wealthfolio-mobile.webp" alt="WealthFolio on a phone" loading="lazy" style="max-width:260px"></article>
+</div>
+<div class="prog" id="wfprog"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<div class="stage2">
+<div class="bw" id="bw"><div class="bbar"><span></span><span></span><span></span><p>wealthfolio.in</p></div>
+<div class="view" id="view"><div class="zm" id="zm"><img src="assets/shots/wealthfolio-web.webp" alt="WealthFolio web app, live landing page" width="1918" height="942"><div id="spot"></div></div></div></div>
+<figure id="call" aria-hidden="true"><img id="callI" alt=""><p id="callT"></p></figure>
+<div class="mph" id="mph"><div><img src="assets/shots/wealthfolio-mobile.webp" alt="WealthFolio on a phone"></div></div>
+</div>
+</div>
+</div>
+
+<div class="wfx wrap">
+<div class="eng rv">
+<div><svg class="ico" viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M8 15l3-4 3 2 5-6"/></svg><b>Weighted-average cost ledger</b><p>Buy fees capitalised, sell fees deducted, realised and unrealised P&amp;L kept separate.</p></div>
+<div><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/><circle cx="12" cy="12" r="9"/></svg><b>Exact decimal maths</b><p>Money is never stored or added as floating-point numbers.</p></div>
+<div><svg class="ico" viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><b>No silent zeros</b><p>Missing prices are flagged as stale, never valued at zero.</p></div>
+<div><svg class="ico" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>Private by design</b><p>Row-level security on every user table in PostgreSQL.</p></div>
+</div>
+<div class="chips2 rv"><span>React</span><span>Vite</span><span>Supabase</span><span>PostgreSQL + RLS</span><span>Edge Functions</span><span>Flutter</span><span>Vercel</span></div>
+<p class="wfn">Screens are the live product. Figures in them are the app's own example data.</p>
+</div>
+</section>
 
 <style>
 .wl{border-top:1.5px solid var(--ink)}
@@ -668,27 +721,32 @@ if(FINE&&!RM)$$('button.doc').forEach(c=>{c.addEventListener('pointermove',e=>{c
 /* ---------- skills ---------- */
 $('#skG').innerHTML=SKILLS.map(([t,s])=>`<div class="sc"><h3>${t}<span>${s.length}</span></h3><div class="sx">${s.map(([n,l])=>`<span title="${['','Learning','Working','Core'][l]}">${n}<i>${[1,2,3].map(x=>`<b class="${x<=l?'f':''}"></b>`).join('')}</i></span>`).join('')}</div></div>`).join('');
 
-/* ---------- WealthFolio screens ---------- */
-const NW=[100,104,103,109,112,111,118,122,121,128,133,131,139,144];
-const lineP=(a,x0,y0,w,h)=>{const mn=Math.min(...a),mx=Math.max(...a);return a.map((v,i)=>`${i?'L':'M'}${(x0+i*w/(a.length-1)).toFixed(1)} ${(y0+h-(v-mn)/(mx-mn)*h).toFixed(1)}`).join('')};
-const SCR=[
- ()=>({lap:`<svg viewBox="0 0 400 260"><rect width="400" height="260" fill="#929da7"/><rect width="80" height="260" fill="${C.ink}"/><rect x="14" y="18" width="40" height="10" rx="3" fill="#929da7"/>${[0,1,2,3,4].map(i=>`<rect x="14" y="${50+i*22}" width="${i?44:52}" height="8" rx="4" fill="${i?'rgba(146,157,167,.28)':C.co}"/>`).join('')}<text x="98" y="34" font-family="Inter" font-size="10" fill="${C.st}">Net worth</text><rect x="98" y="42" width="130" height="20" rx="4" fill="${C.ink}"/><rect x="236" y="47" width="40" height="12" rx="6" fill="rgba(255,75,50,.3)"/><path d="${lineP(NW,98,90,286,90)}L384 180L98 180Z" fill="${C.co}" opacity=".12"/><path class="ln" d="${lineP(NW,98,90,286,90)}" fill="none" stroke="${C.co}" stroke-width="2.5"/>${[0,1,2,3].map(i=>`<rect x="${98+i*72}" y="198" width="64" height="46" rx="8" fill="#929da7" stroke="${C.st2}"/><rect x="${106+i*72}" y="208" width="30" height="6" rx="3" fill="${C.st2}"/><rect x="${106+i*72}" y="222" width="44" height="10" rx="3" fill="${C.ink}"/>`).join('')}</svg>`,
-  ph:`<svg viewBox="0 0 160 330"><rect width="160" height="330" fill="#929da7"/><rect x="56" y="10" width="48" height="10" rx="5" fill="${C.ink}"/><text x="14" y="48" font-family="Inter" font-size="9" fill="${C.st}">Net worth</text><rect x="14" y="54" width="100" height="16" rx="4" fill="${C.ink}"/><path d="${lineP(NW,14,90,132,60)}" fill="none" stroke="${C.co}" stroke-width="2.5"/>${[['Stocks',.62,C.ink],['Funds',.45,C.st],['Gold',.22,C.co],['Cash',.3,C.st2]].map(([n,v,c],i)=>`<text x="14" y="${184+i*34}" font-family="Inter" font-size="9" fill="${C.ink}">${n}</text><rect x="14" y="${190+i*34}" width="132" height="10" rx="5" fill="rgba(23,25,28,.18)"/><rect x="14" y="${190+i*34}" width="${132*v}" height="10" rx="5" fill="${c}"/>`).join('')}</svg>`}),
- ()=>({lap:`<svg viewBox="0 0 400 260"><rect width="400" height="260" fill="#929da7"/><rect width="80" height="260" fill="${C.ink}"/>${[0,1,2,3,4].map(i=>`<rect x="14" y="${50+i*22}" width="44" height="8" rx="4" fill="${i==1?C.co:'rgba(146,157,167,.28)'}"/>`).join('')}<text x="98" y="34" font-family="Archivo" font-weight="800" font-size="16" fill="${C.ink}">Goals</text>${[['Emergency fund',.86],['Home down payment',.42],['Higher studies',.64],['Retirement',.18]].map(([n,v],i)=>`<rect x="${98+(i%2)*146}" y="${54+Math.floor(i/2)*100}" width="136" height="88" rx="10" fill="#929da7" stroke="${C.st2}"/><text x="${112+(i%2)*146}" y="${76+Math.floor(i/2)*100}" font-family="Inter" font-size="10" fill="${C.ink}">${n}</text><circle cx="${196+(i%2)*146}" cy="${110+Math.floor(i/2)*100}" r="20" fill="none" stroke="rgba(23,25,28,.18)" stroke-width="6"/><circle cx="${196+(i%2)*146}" cy="${110+Math.floor(i/2)*100}" r="20" fill="none" stroke="${i?C.ink:C.co}" stroke-width="6" stroke-dasharray="${125.6*v} 200" transform="rotate(-90 ${196+(i%2)*146} ${110+Math.floor(i/2)*100})"/><text x="${112+(i%2)*146}" y="${114+Math.floor(i/2)*100}" font-family="JetBrains Mono" font-size="13" fill="${C.ink}">${Math.round(v*100)}%</text>`).join('')}</svg>`,
-  ph:`<svg viewBox="0 0 160 330"><rect width="160" height="330" fill="#929da7"/><rect x="56" y="10" width="48" height="10" rx="5" fill="${C.ink}"/><text x="14" y="50" font-family="Archivo" font-weight="800" font-size="16" fill="${C.ink}">Goals</text>${[['Emergency fund',.86],['Home',.42],['Studies',.64],['Retirement',.18]].map(([n,v],i)=>`<rect x="14" y="${64+i*62}" width="132" height="52" rx="10" fill="#929da7" stroke="${C.st2}"/><text x="24" y="${84+i*62}" font-family="Inter" font-size="9" fill="${C.ink}">${n}</text><rect x="24" y="${94+i*62}" width="112" height="7" rx="3.5" fill="rgba(23,25,28,.18)"/><rect x="24" y="${94+i*62}" width="${112*v}" height="7" rx="3.5" fill="${i?C.ink:C.co}"/>`).join('')}</svg>`}),
- ()=>({lap:`<svg viewBox="0 0 400 260"><rect width="400" height="260" fill="${C.ink}"/><text x="20" y="34" font-family="JetBrains Mono" font-size="11" fill="${C.st}">ledger.audit()</text>${['weighted_avg_cost ✓','decimal_precision ✓','stale_price → flag ✓','row_level_security ✓','buy_fees → capitalised ✓','sell_fees → deducted ✓'].map((t,i)=>`<rect x="20" y="${50+i*32}" width="360" height="24" rx="6" fill="#17191c"/><text x="32" y="${66+i*32}" font-family="JetBrains Mono" font-size="11" fill="${i==2?C.co:'#929da7'}">${t}</text>`).join('')}</svg>`,
-  ph:`<svg viewBox="0 0 160 330"><rect width="160" height="330" fill="${C.ink}"/><rect x="56" y="10" width="48" height="10" rx="5" fill="#17191c"/><circle cx="80" cy="130" r="46" fill="none" stroke="${C.co}" stroke-width="3"/><path d="M60 130l14 14 28-30" fill="none" stroke="#929da7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><text x="80" y="214" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="16" fill="#929da7">Ledger verified</text><text x="80" y="234" text-anchor="middle" font-family="Inter" font-size="9" fill="${C.st}">Exact decimals · RLS on</text></svg>`}),
- ()=>({lap:`<svg viewBox="0 0 400 260"><rect width="400" height="260" fill="${C.co}"/><text x="30" y="90" font-family="Archivo" font-weight="900" font-size="44" fill="#929da7" letter-spacing="-2">WealthFolio</text><text x="32" y="118" font-family="Inter" font-size="13" fill="#929da7">Web · Android · iOS</text>${['Web','Android','iOS'].map((t,i)=>`<rect x="${30+i*112}" y="150" width="100" height="40" rx="12" fill="${i?C.ink:'#929da7'}"/><text x="${80+i*112}" y="175" text-anchor="middle" font-family="Inter" font-weight="600" font-size="13" fill="${i?'#929da7':C.ink}">${t}</text>`).join('')}</svg>`,
-  ph:`<svg viewBox="0 0 160 330"><rect width="160" height="330" fill="${C.co}"/><rect x="56" y="10" width="48" height="10" rx="5" fill="${C.ink}"/><rect x="50" y="100" width="60" height="60" rx="16" fill="#929da7"/><text x="80" y="140" text-anchor="middle" font-family="Archivo" font-weight="900" font-size="26" fill="${C.co}">W</text><text x="80" y="196" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="15" fill="#929da7">WealthFolio</text><text x="80" y="214" text-anchor="middle" font-family="Inter" font-size="9" fill="#929da7">Your wealth, one view</text></svg>`})];
-let wfs=-1;const setWF=i=>{if(i===wfs)return;wfs=i;const s=SCR[i]();const L=$('#lapS'),P=$('#phS');[P].forEach(el=>{el.animate?.([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:RM?0:600,easing:'cubic-bezier(.2,.8,.2,1)'})});if(!L.dataset.real){L.dataset.real=1;L.innerHTML='<img src="assets/shots/wealthfolio-web.webp" alt="WealthFolio web app landing page" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top">'}if(!P.dataset.real){P.dataset.real=1;P.innerHTML='<img src="assets/shots/wealthfolio-mobile.webp" alt="WealthFolio on a phone" style="position:absolute;left:-9%;top:0;width:118%;max-width:none;height:auto">'}
- const ln=L.querySelector('.ln');if(ln&&!RM){const n=ln.getTotalLength();ln.style.strokeDasharray=n;ln.style.strokeDashoffset=n;ln.animate([{strokeDashoffset:n},{strokeDashoffset:0}],{duration:1200,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'})}
- $$('.step').forEach(st=>st.classList.toggle('on',+st.dataset.s===i))};
+/* ---------- WealthFolio pinned tour ---------- */
+const WF=[
+ {z:1},
+ {r:[18.67,69.3,13.5,18.5],z:1.5,img:'wf-networth',t:'Net worth · last 12 months',c:[2,-4,'auto','auto']},
+ {r:[31.9,66.9,35.9,33.1],z:1.35,img:'wf-chart',t:'Portfolio value · performance',c:['auto',-6,-3,'auto']},
+ {r:[67,85.6,13.45,14.4],z:1.5,img:'wf-divers',t:'Diversification score',c:[-3,'auto','auto',4]},
+ {r:[67.5,67.5,13.45,15],z:1.5,img:'wf-insight',t:'Wealth insight',c:[-3,-4,'auto','auto']},
+ {z:1,phone:1}];
+const zm=$('#zm'),spot=$('#spot'),call=$('#call'),callI=$('#callI'),callT=$('#callT'),mph=$('#mph'),bw=$('#bw'),pin=$('#wfpin'),bars=$$('#wfprog i'),caps=$$('.cap');
+let wfs=-1;
+const px=v=>v==='auto'?'auto':v+'%';
+const setWF=i=>{if(i===wfs)return;wfs=i;const s=WF[i];
+ caps.forEach(c=>c.classList.toggle('on',+c.dataset.s===i));
+ bw.classList.toggle('flat',i>0&&i<5);
+ if(s.r){const [l,t,w,h]=s.r;spot.style.setProperty('--sl',l+'%');spot.style.setProperty('--st',t+'%');spot.style.setProperty('--sw',w+'%');spot.style.setProperty('--sh',h+'%');spot.classList.add('on');
+  zm.style.setProperty('--ox',(l+w/2)+'%');zm.style.setProperty('--oy',(t+h/2)+'%');zm.style.setProperty('--z',s.z);
+  call.classList.remove('on');setTimeout(()=>{if(wfs!==i)return;callI.src='assets/shots/'+s.img+'.webp';callI.alt=s.t;callT.textContent=s.t;const [L,T,R,B]=s.c;call.style.left=px(L);call.style.top=px(T);call.style.right=px(R);call.style.bottom=px(B);call.classList.add('on')},RM?0:380)}
+ else{spot.classList.remove('on');call.classList.remove('on');zm.style.setProperty('--z',1)}
+ mph.classList.toggle('on',!!s.phone)};
 setWF(0);
-const stepObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setWF(+e.target.dataset.s)}),{rootMargin:'-45% 0px -45% 0px'});
-$$('.step').forEach(s=>stepObs.observe(s));
-const dev=$('#dev');
-if(FINE&&!RM)$('#wealthfolio').addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;dev.style.transform=`rotateY(${x*14-6}deg) rotateX(${-y*10+4}deg)`});
-dev.style.transform='rotateY(-6deg) rotateX(4deg)';
+const wfScroll=()=>{if(innerWidth<=900)return;const r=pin.getBoundingClientRect(),span=r.height-innerHeight;const p=Math.min(1,Math.max(0,-r.top/Math.max(span,1)));
+ bars.forEach((b,i)=>b.style.setProperty('--f',Math.min(1,Math.max(0,p*6-i))));setWF(Math.min(5,Math.floor(p*6)))};
+addEventListener('scroll',wfScroll,{passive:true});addEventListener('resize',wfScroll);wfScroll();
+if(FINE&&!RM)$('.stage2').addEventListener('pointermove',e=>{if(!bw.classList.contains('flat')){const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;bw.style.transform=`rotateY(${x*10-6}deg) rotateX(${-y*8+4}deg)`}});
+$('.stage2').addEventListener('pointerleave',()=>bw.style.transform='');
+const _flatObs=new MutationObserver(()=>{if(bw.classList.contains('flat'))bw.style.transform=''});_flatObs.observe(bw,{attributes:true,attributeFilter:['class']});
 
 /* ---------- dialogs ---------- */
 const dlg=$('#dlg'),docV=$('#docV');let last=null;
