@@ -125,7 +125,7 @@ p{margin:0}a{color:inherit}button{font:inherit}
 #home::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(700px 500px at var(--sx,70%) var(--sy,30%),rgba(255,75,50,.16) 0%,transparent 60%)}
 #bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 #home{background-image:linear-gradient(rgba(23,25,28,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(23,25,28,.07) 1px,transparent 1px);background-size:72px 72px}
-@media(min-width:901px){#bg{z-index:3;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 44%,#000 60%);mask-image:linear-gradient(90deg,transparent 0,transparent 44%,#000 60%)}}
+@media(min-width:901px){#bg{z-index:-1;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 44%,#000 60%);mask-image:linear-gradient(90deg,transparent 0,transparent 44%,#000 60%)}}
 @media(max-width:900px){#bg{opacity:.45}}
 .hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:clamp(32px,5vw,80px);align-items:center;width:100%}
 .stat{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:999px;background:var(--ink);color:var(--lt);box-shadow:0 0 0 1px var(--line);font-size:13.5px;font-weight:500}
@@ -248,7 +248,11 @@ p{margin:0}a{color:inherit}button{font:inherit}
 .bbar span{width:10px;height:10px;border-radius:50%;background:rgba(146,157,167,.28)}
 .bbar span:first-child{background:var(--coral)}
 .bbar p{margin:0 auto;padding:3px 16px;border-radius:7px;background:rgba(146,157,167,.1);color:var(--steel);font:500 12px "JetBrains Mono",monospace}
-.bw img{display:block;width:100%;height:auto}
+.bw{position:relative}
+.bw img{display:block;width:100%;height:auto;transform-origin:50% 30%;animation:kb 16s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.07) translate(-1.5%,-2.5%)}}
+.bw::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(238,240,242,.10) 48%,transparent 60%);transform:translateX(-100%);animation:shine 7s ease-in-out 2s infinite}
+@keyframes shine{0%{transform:translateX(-100%)}45%,100%{transform:translateX(100%)}}
 .mph{position:absolute;right:-3%;bottom:-8%;width:23%;aspect-ratio:9/17.5;border-radius:28px;background:#17191c;box-shadow:0 0 0 1.5px rgba(146,157,167,.3),0 40px 80px -20px rgba(0,0,0,.95);padding:6px;transform:translateY(40px) rotate(6deg);opacity:0;transition:transform 1.2s .3s var(--ease),opacity .8s .3s}
 .show.in .mph{transform:rotate(-3deg);opacity:1;animation:bob2 6s 1.6s ease-in-out infinite}
 @keyframes bob2{50%{translate:0 -10px}}
@@ -796,6 +800,7 @@ $('#skG').innerHTML=SKILLS.map(([t,s])=>`<div class="sc"><h3>${t}<span>${s.lengt
 /* ---------- WealthFolio feature ---------- */
 $('#wfdg').innerHTML=DG(D_WF);{const w=$('#wfdg');requestAnimationFrame(()=>{if(w.scrollWidth>w.clientWidth)w.scrollLeft=(w.scrollWidth-w.clientWidth)/2})}
 const showObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');showObs.unobserve(e.target)}}),{threshold:.25});showObs.observe($('#wfshow'));
+if(FINE&&!RM){const sh=$('#wfshow'),bwi=sh.querySelector('.bw'),ph=sh.querySelector('.mph');sh.addEventListener('pointermove',e=>{if(!sh.classList.contains('in'))return;const r=sh.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;bwi.style.transition='transform .35s ease-out';bwi.style.transform=`rotateY(${x*7}deg) rotateX(${-y*5}deg)`;ph.style.translate=`${x*-18}px ${y*-14}px`});sh.addEventListener('pointerleave',()=>{bwi.style.transition='transform 1s cubic-bezier(.2,.8,.2,1)';bwi.style.transform='';ph.style.translate=''})}
 
 /* ---------- dialogs ---------- */
 const dlg=$('#dlg'),docV=$('#docV');let last=null;
@@ -855,10 +860,10 @@ const sizeHero=()=>{const d=Math.min(devicePixelRatio||1,2);cw=cv.clientWidth;ch
 const drawHero=()=>{if(!cw)return;cx.clearRect(0,0,cw,chh);
  const wide=cw>900,n=pts.length-1,off=(tick*.012)%1,sx=cw/(n-6),X=i=>(i-off)*sx,x0=wide?cw*.46:0,
   tr=x=>{const t=Math.min(1,Math.max(0,(x-x0)/(cw-x0)));return chh*(wide?.9:.95)-t*chh*(wide?.5:.35)},Y=i=>tr(X(i))+pts[i]*chh*.045;
- cx.beginPath();cx.moveTo(X(0),Y(0));for(let i=1;i<=n;i++)cx.lineTo(X(i),Y(i));cx.lineTo(X(n),chh);cx.lineTo(X(0),chh);const g=cx.createLinearGradient(0,chh*.35,0,chh);g.addColorStop(0,'rgba(255,75,50,.16)');g.addColorStop(1,'rgba(255,75,50,0)');cx.fillStyle=g;cx.fill();
- for(let i=0;i<n;i+=3){const o=Y(i),c=Y(i+1);cx.fillStyle=c<o?'rgba(255,75,50,.55)':'rgba(146,157,167,.7)';cx.fillRect(X(i)-2,Math.min(o,c)-5,4,Math.abs(o-c)+10)}
- cx.beginPath();cx.moveTo(X(0),Y(0));for(let i=1;i<=n;i++)cx.lineTo(X(i),Y(i));cx.strokeStyle='#ff4b32';cx.lineWidth=2.2;cx.lineJoin='round';cx.shadowColor='rgba(255,75,50,.45)';cx.shadowBlur=8;cx.stroke();cx.shadowBlur=0;
- let li=n;while(li>0&&X(li)>cw-24)li--;const ex=X(li),ey=Y(li);cx.fillStyle='#ff4b32';cx.beginPath();cx.arc(ex,ey,5,0,7);cx.fill();cx.strokeStyle='rgba(255,75,50,'+(.5-(tick%60)/120)+')';cx.lineWidth=2;cx.beginPath();cx.arc(ex,ey,5+(tick%60)/4,0,7);cx.stroke();
+ cx.beginPath();cx.moveTo(X(0),Y(0));for(let i=1;i<=n;i++)cx.lineTo(X(i),Y(i));cx.lineTo(X(n),chh);cx.lineTo(X(0),chh);const g=cx.createLinearGradient(0,chh*.35,0,chh);g.addColorStop(0,'rgba(255,75,50,.07)');g.addColorStop(1,'rgba(255,75,50,0)');cx.fillStyle=g;cx.fill();
+ for(let i=0;i<n;i+=3){const o=Y(i),c=Y(i+1);cx.fillStyle=c<o?'rgba(255,75,50,.28)':'rgba(146,157,167,.4)';cx.fillRect(X(i)-2,Math.min(o,c)-5,4,Math.abs(o-c)+10)}
+ cx.beginPath();cx.moveTo(X(0),Y(0));for(let i=1;i<=n;i++)cx.lineTo(X(i),Y(i));cx.strokeStyle='rgba(255,75,50,.45)';cx.lineWidth=1.8;cx.lineJoin='round';cx.shadowBlur=0;cx.stroke();cx.shadowBlur=0;
+ let li=n;while(li>0&&X(li)>cw-24)li--;const ex=X(li),ey=Y(li);cx.fillStyle='rgba(255,75,50,.7)';cx.beginPath();cx.arc(ex,ey,5,0,7);cx.fill();cx.strokeStyle='rgba(255,75,50,'+(.5-(tick%60)/120)+')';cx.lineWidth=2;cx.beginPath();cx.arc(ex,ey,5+(tick%60)/4,0,7);cx.stroke();
  if(off>.985){pts.shift();const v=pts[pts.length-1]*.86+(rnd()-.5)*.9;pts.push(v)}};
 const heroObs=new IntersectionObserver(es=>heroOn=es[0].isIntersecting);heroObs.observe($('#home'));
 const heroRO=new ResizeObserver(()=>{sizeHero();drawHero()});heroRO.observe(cv);
