@@ -1,41 +1,4 @@
 {
-  "wealthfolio": {
-    "curated": true,
-    "private": true,
-    "detected": {
-      "Python": [
-        "private repository: evidence withheld"
-      ],
-      "HTML & CSS": [
-        "private repository: evidence withheld"
-      ],
-      "JavaScript": [
-        "private repository: evidence withheld"
-      ],
-      "SQL": [
-        "private repository: evidence withheld"
-      ],
-      "Machine Learning": [
-        "private repository: evidence withheld"
-      ],
-      "Data Analysis": [
-        "private repository: evidence withheld"
-      ],
-      "Scikit-learn": [
-        "private repository: evidence withheld"
-      ],
-      "Portfolio Analysis": [
-        "private repository: evidence withheld"
-      ],
-      "Equity Research": [
-        "private repository: evidence withheld"
-      ],
-      "Market Research": [
-        "private repository: evidence withheld"
-      ]
-    },
-    "pendingReview": []
-  },
   "Devansh-techn.github.io": {
     "curated": true,
     "private": false,
@@ -47,9 +10,15 @@
         "JavaScript is 5% of the code (6 KB), e.g. src/main.jsx, script.js, vite.config.js"
       ],
       "Git & GitHub": [
-        "Files: .github/workflows/deploy.yml"
+        "Files: .github/workflows/deploy.yml, .github/workflows/sync-github.yml"
       ]
     },
+    "pendingReview": []
+  },
+  "wealthfolio-android": {
+    "curated": true,
+    "private": false,
+    "detected": {},
     "pendingReview": []
   }
 }

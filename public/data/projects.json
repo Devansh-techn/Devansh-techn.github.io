@@ -1,34 +1,10 @@
 {
-  "generatedAt": "2026-12-10T21:50:06.807Z",
+  "generatedAt": "2026-12-10T22:01:30.459Z",
   "accounts": [
     "Devansh-techn",
     "Devansh-tcet"
   ],
   "projects": [
-    {
-      "name": "wealthfolio-android",
-      "title": "WealthFolio for Android",
-      "status": "Live",
-      "overview": "The release channel for WealthFolio's Android app. It holds signed APK builds and a version manifest; the app's source code lives elsewhere.",
-      "problem": "An app installed from outside the Play Store needs a reliable place to publish builds and a way for people to check that a download is genuine.",
-      "implementation": "Each signed APK is published as a GitHub Release. An update.json manifest records the version, file size, SHA-256 checksum and release notes, and the README publishes the signing-certificate fingerprint for verification.",
-      "stack": [
-        "GitHub Releases",
-        "Android APK",
-        "JSON manifest"
-      ],
-      "image": "assets/shots/wealthfolio-mobile.webp",
-      "imageFit": "phone",
-      "url": "https://github.com/Devansh-techn/wealthfolio-android",
-      "homepage": "https://wealthfolio.in/download",
-      "private": false,
-      "topics": [],
-      "updatedAt": "2026-12-10T21:28:12+05:30",
-      "verified": true,
-      "skills": {
-        "Git & GitHub": "Uses GitHub Releases as the distribution channel for signed APKs, with a versioned update.json manifest (latest v1.0.3) carrying each build's checksum and release notes."
-      }
-    },
     {
       "name": "Devansh-techn.github.io",
       "title": "Personal portfolio",
@@ -51,12 +27,36 @@
       "homepage": "https://devansh-techn.github.io",
       "private": false,
       "topics": [],
-      "updatedAt": "2026-12-09T21:50:14Z",
+      "updatedAt": "2026-12-10T21:53:01Z",
       "verified": true,
       "skills": {
         "HTML & CSS": "Every section is hand-built: a three-colour design system, editorial typography, responsive layouts down to 320 px wide, and CSS animations for the loader, ticker and scroll reveals.",
         "JavaScript": "Vanilla JavaScript draws the canvas hero chart and the SVG architecture diagrams, runs the hover previews and the Ctrl K command menu, and choreographs this skill explorer's shared-element transitions.",
         "Git & GitHub": "Two GitHub Actions workflows: one builds and deploys the site to GitHub Pages, the other analyses repositories every six hours, commits refreshed project data and starts the deploy."
+      }
+    },
+    {
+      "name": "wealthfolio-android",
+      "title": "WealthFolio for Android",
+      "status": "Live",
+      "overview": "The release channel for WealthFolio's Android app. It holds signed APK builds and a version manifest; the app's source code lives elsewhere.",
+      "problem": "An app installed from outside the Play Store needs a reliable place to publish builds and a way for people to check that a download is genuine.",
+      "implementation": "Each signed APK is published as a GitHub Release. An update.json manifest records the version, file size, SHA-256 checksum and release notes, and the README publishes the signing-certificate fingerprint for verification.",
+      "stack": [
+        "GitHub Releases",
+        "Android APK",
+        "JSON manifest"
+      ],
+      "image": "assets/shots/wealthfolio-mobile.webp",
+      "imageFit": "phone",
+      "url": "https://github.com/Devansh-techn/wealthfolio-android",
+      "homepage": "https://wealthfolio.in/download",
+      "private": false,
+      "topics": [],
+      "updatedAt": "2026-12-10T15:58:12Z",
+      "verified": true,
+      "skills": {
+        "Git & GitHub": "Uses GitHub Releases as the distribution channel for signed APKs, with a versioned update.json manifest (latest v1.0.3) carrying each build's checksum and release notes."
       }
     },
     {
@@ -204,8 +204,8 @@
     "Git & GitHub": {
       "intro": "Version control and collaboration, including automated GitHub Actions workflows.",
       "projects": [
-        "wealthfolio-android",
-        "Devansh-techn.github.io"
+        "Devansh-techn.github.io",
+        "wealthfolio-android"
       ]
     },
     "Figma": {
