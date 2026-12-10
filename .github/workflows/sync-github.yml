@@ -1,0 +1,66 @@
+name: Sync GitHub projects
+
+# Refreshes public/data/projects.json (the skill-to-project showcase) from the
+# Devansh-techn repositories, commits it when something changed, then starts the
+# existing "Deploy Portfolio to GitHub Pages" workflow.
+on:
+  schedule:
+    - cron: "17 */6 * * *" # every 6 hours
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths:
+      - "data/skills-map.json"
+      - "scripts/sync-github.mjs"
+
+permissions:
+  contents: write # commit the refreshed data file
+  actions: write # start the deploy workflow
+
+concurrency:
+  group: sync-github
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run tests
+        run: npm test
+
+      - name: Sync repository data
+        env:
+          # Optional read-only token that can see private repos (Settings → Secrets → Actions).
+          SYNC_TOKEN: ${{ secrets.PORTFOLIO_SYNC_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/sync-github.mjs
+
+      - name: Commit changes
+        id: commit
+        run: |
+          if git diff --quiet -- public/data; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Project data unchanged."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/data/projects.json
+            git commit -m "chore: sync GitHub project data"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Pushes made with GITHUB_TOKEN don't trigger other workflows, so start the deploy explicitly.
+      - name: Deploy updated site
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main

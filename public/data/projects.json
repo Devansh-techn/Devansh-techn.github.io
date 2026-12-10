@@ -1,0 +1,275 @@
+{
+  "generatedAt": "2026-12-10T21:09:07.374Z",
+  "account": "Devansh-techn",
+  "privateIncluded": false,
+  "projects": [
+    {
+      "name": "Devansh-techn.github.io",
+      "title": "Personal portfolio",
+      "description": "This website: a light, finance-themed portfolio with animated architecture diagrams, a credentials viewer and a skill-to-project showcase kept in sync with GitHub.",
+      "url": "https://github.com/Devansh-techn/Devansh-techn.github.io",
+      "homepage": "",
+      "private": false,
+      "status": "Live",
+      "stack": [
+        "HTML",
+        "JavaScript",
+        "Motion",
+        "React",
+        "Vite"
+      ],
+      "languages": {
+        "HTML": 114389,
+        "JavaScript": 6512
+      },
+      "createdAt": "2026-11-16T19:55:41Z",
+      "updatedAt": "2026-12-09T21:50:14Z",
+      "skills": {
+        "HTML & CSS": {
+          "usage": "HTML is 95% of the code (112 KB), e.g. index.html.",
+          "evidence": [
+            "HTML is 95% of the code (112 KB), e.g. index.html"
+          ],
+          "source": "detected"
+        },
+        "JavaScript": {
+          "usage": "JavaScript is 5% of the code (6 KB), e.g. src/main.jsx, script.js, vite.config.js.",
+          "evidence": [
+            "JavaScript is 5% of the code (6 KB), e.g. src/main.jsx, script.js, vite.config.js"
+          ],
+          "source": "detected"
+        },
+        "Git & GitHub": {
+          "usage": "Files: .github/workflows/deploy.yml.",
+          "evidence": [
+            "Files: .github/workflows/deploy.yml"
+          ],
+          "source": "detected"
+        }
+      }
+    },
+    {
+      "name": "wealthfolio",
+      "title": "WealthFolio",
+      "description": "A private wealth-management platform that brings stocks, mutual funds, crypto, gold, property and cash into one net-worth view, with goal-based planning, performance analytics and a transparent stock screener.",
+      "url": "https://github.com/Devansh-techn/wealthfolio",
+      "homepage": "https://wealthfolio.in/",
+      "private": true,
+      "status": "Live",
+      "stack": [
+        "JavaScript",
+        "Python",
+        "PLpgSQL",
+        "CSS",
+        "TypeScript",
+        "Supabase",
+        "GSAP",
+        "React",
+        "Vite",
+        "NumPy",
+        "pandas",
+        "scikit-learn",
+        "pytest"
+      ],
+      "languages": {
+        "JavaScript": 720153,
+        "Python": 142935,
+        "PLpgSQL": 117439,
+        "CSS": 109886,
+        "TypeScript": 76747,
+        "HTML": 4392,
+        "Shell": 1370
+      },
+      "createdAt": "2026-10-23T07:34:44Z",
+      "updatedAt": "2026-12-09T20:40:54Z",
+      "skills": {
+        "Python": {
+          "usage": "Python is 12% of the code (140 KB), e.g. ml/wealthfolio_ml/__init__.py, ml/wealthfolio_ml/__main__.py, ml/wealthfolio_ml/backtest.py.",
+          "evidence": [
+            "Python is 12% of the code (140 KB), e.g. ml/wealthfolio_ml/__init__.py, ml/wealthfolio_ml/__main__.py, ml/wealthfolio_ml/backtest.py"
+          ],
+          "source": "detected"
+        },
+        "HTML & CSS": {
+          "usage": "CSS is 9% of the code (107 KB), e.g. src/index.css, src/components/AIScreener.css, src/components/Analytics.css.",
+          "evidence": [
+            "CSS is 9% of the code (107 KB), e.g. src/index.css, src/components/AIScreener.css, src/components/Analytics.css"
+          ],
+          "source": "detected"
+        },
+        "JavaScript": {
+          "usage": "JavaScript is 61% of the code (703 KB), e.g. src/App.jsx, src/main.jsx, src/components/AIScreener.jsx.",
+          "evidence": [
+            "JavaScript is 61% of the code (703 KB), e.g. src/App.jsx, src/main.jsx, src/components/AIScreener.jsx"
+          ],
+          "source": "detected"
+        },
+        "SQL": {
+          "usage": "PLpgSQL is 10% of the code (115 KB), e.g. supabase/migrations/20260101000001_schema.sql, supabase/migrations/20260101000002_rls.sql, supabase/migrations/20260101000003_functions.sql. Files: supabase/migrations/20260101000001_schema.sql, supabase/migrations/20260101000002_rls.sql, supabase/migrations/20260101000003_functions.sql.",
+          "evidence": [
+            "PLpgSQL is 10% of the code (115 KB), e.g. supabase/migrations/20260101000001_schema.sql, supabase/migrations/20260101000002_rls.sql, supabase/migrations/20260101000003_functions.sql",
+            "Files: supabase/migrations/20260101000001_schema.sql, supabase/migrations/20260101000002_rls.sql, supabase/migrations/20260101000003_functions.sql"
+          ],
+          "source": "detected"
+        },
+        "Machine Learning": {
+          "usage": "Depends on scikit-learn. Implemented in ml/wealthfolio_ml/backtest.py, ml/wealthfolio_ml/features.py, ml/wealthfolio_ml/models.py.",
+          "evidence": [
+            "Depends on scikit-learn",
+            "Implemented in ml/wealthfolio_ml/backtest.py, ml/wealthfolio_ml/features.py, ml/wealthfolio_ml/models.py"
+          ],
+          "source": "detected"
+        },
+        "Data Analysis": {
+          "usage": "Depends on pandas, numpy.",
+          "evidence": [
+            "Depends on pandas, numpy"
+          ],
+          "source": "detected"
+        },
+        "Scikit-learn": {
+          "usage": "Depends on scikit-learn.",
+          "evidence": [
+            "Depends on scikit-learn"
+          ],
+          "source": "detected"
+        },
+        "Portfolio Analysis": {
+          "usage": "Values every holding with a weighted-average cost ledger, builds performance series and scores diversification across asset classes.",
+          "evidence": [
+            "Implemented in src/components/PortfolioBits.jsx, src/hooks/usePortfolio.js, src/lib/portfolio.js"
+          ],
+          "source": "detected"
+        },
+        "Equity Research": {
+          "usage": "A rule-based stock screener scores companies on transparent metrics and can request a plain-language explanation of a stock.",
+          "evidence": [
+            "Implemented in src/components/AIScreener.jsx, src/pages/Screener.jsx, src/pages/ScreenerComingSoon.jsx"
+          ],
+          "source": "detected"
+        },
+        "Market Research": {
+          "usage": "Pulls quotes and price history through a Supabase Edge Function for valuation and the stock screener.",
+          "evidence": [
+            "Implemented in src/hooks/useQuotes.js, src/services/marketDataService.js, src/__tests__/marketDataPeriods.test.js"
+          ],
+          "source": "detected"
+        }
+      }
+    }
+  ],
+  "skills": {
+    "Python": {
+      "intro": "A general-purpose language for back-end services, data pipelines and machine learning.",
+      "projects": [
+        "wealthfolio"
+      ]
+    },
+    "HTML & CSS": {
+      "intro": "The structure and styling layer of every web interface: layout, typography and responsive design.",
+      "projects": [
+        "Devansh-techn.github.io",
+        "wealthfolio"
+      ]
+    },
+    "JavaScript": {
+      "intro": "The language of the browser, used for interactive front ends and Node.js services.",
+      "projects": [
+        "Devansh-techn.github.io",
+        "wealthfolio"
+      ]
+    },
+    "Java": {
+      "intro": "A strongly typed language for enterprise back ends and Android.",
+      "projects": []
+    },
+    "SQL": {
+      "intro": "The language of relational databases: schemas, queries, migrations and access rules.",
+      "projects": [
+        "wealthfolio"
+      ]
+    },
+    "Spring": {
+      "intro": "Java's leading framework for building REST APIs and secure back-end services.",
+      "projects": []
+    },
+    "Machine Learning": {
+      "intro": "Training models that learn patterns from data to predict, rank or classify.",
+      "projects": [
+        "wealthfolio"
+      ]
+    },
+    "Data Analysis": {
+      "intro": "Cleaning, transforming and summarising data to answer questions with evidence.",
+      "projects": [
+        "wealthfolio"
+      ]
+    },
+    "Generative AI": {
+      "intro": "Large language models used to generate, explain and reason over text.",
+      "projects": []
+    },
+    "Scikit-learn": {
+      "intro": "Python's standard library for classical machine learning: models, pipelines and evaluation.",
+      "projects": [
+        "wealthfolio"
+      ]
+    },
+    "Derivatives": {
+      "intro": "Options, futures and swaps: contracts whose value comes from an underlying asset.",
+      "projects": []
+    },
+    "Portfolio Analysis": {
+      "intro": "Measuring holdings, returns, risk and diversification across a set of investments.",
+      "projects": [
+        "wealthfolio"
+      ]
+    },
+    "Financial Statements": {
+      "intro": "Reading income statements, balance sheets and cash-flow statements to judge a business.",
+      "projects": []
+    },
+    "Financial Modeling": {
+      "intro": "Building linked forecasts of a company's statements to test assumptions and outcomes.",
+      "projects": []
+    },
+    "Equity Research": {
+      "intro": "Analysing listed companies to form an investment view and a target price.",
+      "projects": [
+        "wealthfolio"
+      ]
+    },
+    "DCF Valuation": {
+      "intro": "Valuing a business by discounting its expected future cash flows to today.",
+      "projects": []
+    },
+    "Market Research": {
+      "intro": "Studying markets, sectors and price data to understand trends and opportunities.",
+      "projects": [
+        "wealthfolio"
+      ]
+    },
+    "Excel": {
+      "intro": "The analyst's workbench for models, schedules and quick analysis.",
+      "projects": []
+    },
+    "Git & GitHub": {
+      "intro": "Version control and collaboration, including automated GitHub Actions workflows.",
+      "projects": [
+        "Devansh-techn.github.io"
+      ]
+    },
+    "Figma": {
+      "intro": "Interface design and prototyping before a single line of code.",
+      "projects": []
+    },
+    "Canva": {
+      "intro": "Fast visual design for reports, posters and presentations.",
+      "projects": []
+    },
+    "AWS": {
+      "intro": "Amazon's cloud platform for compute, storage and deployment.",
+      "projects": []
+    }
+  }
+}

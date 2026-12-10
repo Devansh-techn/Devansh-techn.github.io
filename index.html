@@ -435,18 +435,18 @@ p{margin:0}a{color:inherit}button{font:inherit}
 .sc h3{font-size:18px;margin-bottom:18px;display:flex;justify-content:space-between}
 .sc h3 span{font:500 13px "JetBrains Mono",monospace;color:var(--mute)}
 .sx{display:flex;flex-wrap:wrap;gap:8px}
-.sx span{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(23,25,28,.08);box-shadow:0 0 0 1px var(--line);font-size:14px;cursor:default;transition:color .35s,transform .35s var(--ease)}
-.sx span::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .4s var(--ease);z-index:-1}
-.sx span:hover{color:var(--lt);transform:translateY(-3px)}
-.sx span:hover::before{transform:none}
+.sx .skb{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(23,25,28,.08);box-shadow:0 0 0 1px var(--line);font-size:14px;cursor:default;transition:color .35s,transform .35s var(--ease)}
+.sx .skb::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .4s var(--ease);z-index:-1}
+.sx .skb:hover{color:var(--lt);transform:translateY(-3px)}
+.sx .skb:hover::before{transform:none}
 .sx i{display:flex;gap:2px}.sx i b{width:4px;height:10px;border-radius:1px;background:var(--steel2)}.sx i b.f{background:var(--ink)}
-.sx span:hover i b.f{background:var(--coral)}
+.sx .skb:hover i b.f{background:var(--coral)}
 .lg{font-size:13.5px;color:var(--mute);display:flex;gap:6px;align-items:center}
 @media(max-width:980px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}.sc{border-bottom:1px solid var(--line2)}.sc:nth-child(2n){border-right:0}.sc:nth-child(3){padding-left:0}}
 @media(max-width:560px){.sk{grid-template-columns:1fr}.sc,.sc+.sc{padding-left:0;border-right:0}}
 </style>
 <section id="skills" class="band"><div class="wrap">
-<div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px"><div><p class="kick rv"><i></i>Skills &amp; technology</p><h2 class="split">The toolkit, honestly rated.</h2></div><p class="lg rv">Bars show depth: three core, two working, one learning</p></div>
+<div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px"><div><p class="kick rv"><i></i>Skills &amp; technology</p><h2 class="split">The toolkit, honestly rated.</h2></div><p class="lg rv">Bars show depth: three core, two working, one learning. Click a skill to see where it is used</p></div>
 <div class="sk rv" id="skG"></div>
 </div></section>
 
@@ -573,6 +573,54 @@ dialog{border:0;border-radius:28px;background:var(--paper);color:var(--ink);padd
 dialog::backdrop{background:rgba(23,25,28,.55);backdrop-filter:blur(8px)}
 dialog[open]{animation:dlg .55s var(--ease)}
 @keyframes dlg{from{opacity:0;transform:translateY(40px) scale(.96)}}
+/* skill-to-project showcase: reuses the project dialog's open animation (dialog[open] → @keyframes dlg, .55s var(--ease)) */
+.sx .skb{font:inherit;border:0;color:inherit;cursor:pointer}
+.sx .skb sup{font:600 10px "JetBrains Mono",monospace;color:var(--mute);margin-left:-3px;transition:color .35s}
+.sx .skb:hover sup{color:var(--lt)}
+.sx .skb:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+#main{transition:transform .55s var(--ease),filter .55s var(--ease)}
+.skv-open #main{transform:scale(.97);filter:saturate(.6)}
+#skv{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
+#skv.closing{animation:dlgOut .45s var(--ease) forwards}
+#skv.closing::backdrop{opacity:0;transition:opacity .45s}
+@keyframes dlgOut{to{opacity:0;transform:translateY(40px) scale(.96)}}
+.skh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:14px max(5vw,16px);background:rgba(230,233,236,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.skh .btn{flex:none}
+.skn{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:2px}
+.skn::-webkit-scrollbar{display:none}
+.skn button{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:0;background:rgba(23,25,28,.07);color:var(--ink);font:500 13.5px Inter,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.skn button:hover{background:rgba(23,25,28,.14)}
+.skn button[aria-current=true]{background:var(--ink);color:var(--lt)}
+.skn button small{font:600 10.5px "JetBrains Mono",monospace;margin-left:6px;opacity:.6}
+.skb2{max-width:1280px;margin:0 auto;padding:clamp(36px,6vw,80px) max(5vw,16px) clamp(56px,8vw,110px)}
+.skb2.swap{animation:skswap .45s var(--ease)}
+@keyframes skswap{from{opacity:0;transform:translateY(16px)}}
+.skhero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;padding-bottom:clamp(28px,4vw,48px);border-bottom:1.5px solid var(--ink);margin-bottom:clamp(28px,4vw,48px)}
+.skhero h2{font-size:clamp(44px,8vw,112px);letter-spacing:-.055em;line-height:.9}
+.skhero p.lede{margin-top:16px}
+.skcount{text-align:right}
+.skcount b{display:block;font:800 clamp(48px,7vw,96px) Archivo,sans-serif;letter-spacing:-.05em;line-height:.9}
+.skcount span{font-size:14px;color:var(--mute)}
+.skgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.skc{display:flex;flex-direction:column;gap:14px;padding:clamp(22px,3vw,34px);border-radius:28px;background:rgba(23,25,28,.08);box-shadow:0 0 0 1px var(--line);position:relative;overflow:hidden;animation:skin .7s var(--ease) both;transition:box-shadow .5s var(--ease),transform .5s var(--ease)}
+.skc:hover{box-shadow:0 0 0 1px var(--line2),0 30px 60px -30px rgba(23,25,28,.35);transform:translateY(-4px)}
+@keyframes skin{from{opacity:0;transform:translateY(28px) scale(.98)}}
+.skc .top{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.skc .pill2{font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--ink);color:var(--lt)}
+.skc .pill2.live{background:var(--coral);color:var(--ink)}
+.skc .pill2.priv{background:transparent;color:var(--mute);box-shadow:0 0 0 1px var(--line2)}
+.skc h3{font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.035em}
+.skc p{color:var(--mute);font-size:15.5px}
+.skc h4{margin:4px 0 6px;font-size:13px;font-weight:600;color:rgba(23,25,28,.6)}
+.skc .use{color:var(--ink);font-size:15px;overflow-wrap:anywhere}
+.skc .ft{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--mute)}
+.skempty{padding:clamp(28px,4vw,48px);border-radius:28px;box-shadow:0 0 0 1px var(--line2);background:rgba(23,25,28,.05);animation:skin .7s var(--ease) both}
+.skempty h3{font-size:24px;margin-bottom:10px}
+.skempty p{color:var(--mute);max-width:60ch}
+.sksync{margin-top:28px;font-size:13px;color:var(--mute)}
+@media(max-width:860px){.skgrid{grid-template-columns:1fr}.skhero{grid-template-columns:1fr}.skcount{text-align:left}}
+@media(max-width:520px){.skh .btn span{display:none}.skh .btn{padding:0 14px}}
+
 .x{position:absolute;top:14px;right:14px;z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:var(--lt);display:grid;place-items:center;cursor:pointer;transition:transform .4s var(--ease),background .3s}
 .x:hover{transform:rotate(90deg);background:var(--coral);color:var(--ink)}
 .dv{height:260px;position:relative;background:var(--ink);overflow:hidden}
@@ -623,6 +671,7 @@ dialog[open]{animation:dlg .55s var(--ease)}
 </style>
 <dialog id="dlg" aria-labelledby="dT"><button class="x" data-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="dv" id="dV"></div><div class="db" id="dB"></div></dialog>
 <dialog id="docV" aria-labelledby="docT"><button class="x" data-close aria-label="Close document"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="dv" id="docI"></div><div class="db" id="docB"></div></dialog>
+<dialog id="skv" aria-labelledby="skT"><header class="skh"><button class="btn sm" id="skBack" type="button"><svg class="ico" viewBox="0 0 24 24" style="transform:rotate(180deg)"><path d="M5 12h14m-5-5 5 5-5 5"/></svg><span>Back</span></button><nav class="skn" id="skNav" aria-label="Skills"></nav></header><div class="skb2" id="skBody"></div></dialog>
 <dialog id="cmd" aria-label="Command menu"><input id="ci" placeholder="Jump to a section, open a document, copy email…" aria-label="Search commands" autocomplete="off"><ul id="cl" role="listbox"></ul></dialog>
 <div id="e404" role="alertdialog" aria-labelledby="e4t"><div><p class="big">4<span>0</span>4</p><h2 id="e4t" style="font-size:clamp(28px,4vw,40px);margin:12px 0">This page went off the chart.</h2><p class="lede" style="margin:0 auto 28px">The link you followed doesn't match anything here.</p><a class="btn pri" href="#home" id="e4h">Back to home</a></div></div>
 <button id="top" aria-label="Back to top"><svg class="r" viewBox="0 0 54 54"><circle cx="27" cy="27" r="25"/></svg><svg class="ico" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
@@ -795,7 +844,7 @@ $$('[data-doc]').forEach(b=>{const d=DOCS[b.dataset.doc];if(b.classList.contains
 if(FINE&&!RM)$$('button.doc').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform=`rotateX(${(.5-y)*10}deg) rotateY(${(x-.5)*12}deg) translateZ(0)`;c.style.setProperty('--gx',x*100+'%');c.style.setProperty('--gy',y*100+'%')});c.addEventListener('pointerleave',()=>c.style.transform='')});
 
 /* ---------- skills ---------- */
-$('#skG').innerHTML=SKILLS.map(([t,s])=>`<div class="sc"><h3>${t}<span>${s.length}</span></h3><div class="sx">${s.map(([n,l])=>`<span title="${['','Learning','Working','Core'][l]}">${n}<i>${[1,2,3].map(x=>`<b class="${x<=l?'f':''}"></b>`).join('')}</i></span>`).join('')}</div></div>`).join('');
+$('#skG').innerHTML=SKILLS.map(([t,s])=>`<div class="sc"><h3>${t}<span>${s.length}</span></h3><div class="sx">${s.map(([n,l])=>`<button type="button" class="skb" data-skill="${n}" title="${['','Learning','Working','Core'][l]} · see projects">${n}<sup></sup><i>${[1,2,3].map(x=>`<b class="${x<=l?'f':''}"></b>`).join('')}</i></button>`).join('')}</div></div>`).join('');
 
 /* ---------- WealthFolio feature ---------- */
 $('#wfdg').innerHTML=DG(D_WF);{const w=$('#wfdg');requestAnimationFrame(()=>{if(w.scrollWidth>w.clientWidth)w.scrollLeft=(w.scrollWidth-w.clientWidth)/2})}
@@ -814,9 +863,46 @@ const openDoc=k=>{const d=DOCS[k];if(!d||!(d.src||d.pdf))return;if(dlg.open)dlg.
 [dlg,docV].forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()});d.addEventListener('close',()=>last?.focus?.())});
 document.addEventListener('click',e=>{const d=e.target.closest('[data-doc]');if(d&&!d.disabled){e.preventDefault();openDoc(d.dataset.doc)}const c=e.target.closest('[data-copy]');if(c)copy(c.dataset.copy,'Email copied')});
 
+/* ---------- skill → project showcase (data: data/projects.json, synced from GitHub) ---------- */
+const skv=$('#skv'),skBody=$('#skBody'),skNav=$('#skNav');
+const slug=s=>s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const SKILL_NAMES=SKILLS.flatMap(([,s])=>s.map(([n])=>n));
+const BY_SLUG=Object.fromEntries(SKILL_NAMES.map(n=>[slug(n),n]));
+let PD=null,pdLoad=null,curSkill=null,skFrom=null,skPushed=false;
+const loadPD=()=>pdLoad||(pdLoad=fetch('data/projects.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{PD=d;markCounts();return d}).catch(e=>{pdLoad=null;throw e}));
+const projFor=n=>PD?(PD.skills[n]?.projects||[]).map(k=>PD.projects.find(p=>p.name===k)).filter(Boolean):[];
+const markCounts=()=>$$('#skG .skb').forEach(b=>{const n=projFor(b.dataset.skill).length;b.querySelector('sup').textContent=n?n:'';b.setAttribute('aria-label',`${b.dataset.skill}: ${n} project${n==1?'':'s'}`)});
+const fmtD=iso=>{try{return new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}};
+const renderNav=()=>{skNav.innerHTML=SKILL_NAMES.map(n=>{const c=projFor(n).length;return `<button type="button" data-sk="${esc(n)}" aria-current="${n===curSkill}">${esc(n)}${PD?`<small>${c}</small>`:''}</button>`}).join('');skNav.querySelector('[aria-current=true]')?.scrollIntoView({inline:'center',block:'nearest'})};
+const card=(p,n,i)=>{const s=p.skills[n]||{},others=p.stack.filter(t=>t.toLowerCase()!==n.toLowerCase()&&!(n==='HTML & CSS'&&/^(HTML|CSS)$/.test(t))).slice(0,8);
+ return `<article class="skc" style="animation-delay:${120+i*90}ms"><div class="top">${p.status?`<span class="pill2 ${/live/i.test(p.status)?'live':''}">${esc(p.status)}</span>`:''}${p.private?'<span class="pill2 priv">Private repository</span>':''}</div>
+ <h3>${esc(p.title)}</h3>${p.description?`<p>${esc(p.description)}</p>`:''}
+ <div><h4>How ${esc(n)} is used</h4><p class="use">${esc(s.usage||'Used in this project.')}</p></div>
+ ${others.length?`<div><h4>Used alongside</h4><div class="tags">${others.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`:''}
+ <div class="ft"><span>Updated ${esc(fmtD(p.updatedAt))}</span>${p.private?(p.homepage?`<a class="btn sm" href="${esc(p.homepage)}" target="_blank" rel="noopener">Visit site ↗</a>`:'<span>Code is private</span>'):`<a class="btn sm" href="${esc(p.url)}" target="_blank" rel="noopener">View on GitHub ↗</a>`}</div></article>`};
+const renderSkill=(n,swap)=>{curSkill=n;renderNav();
+ if(!PD){skBody.innerHTML=`<div class="skhero"><div><p class="kick"><i></i>Skill</p><h2>${esc(n)}</h2></div></div><p class="lede">Loading projects…</p>`;return}
+ const ps=projFor(n),intro=PD.skills[n]?.intro||'';
+ skBody.innerHTML=`<div class="skhero"><div><p class="kick"><i></i>Skill</p><h2 id="skT">${esc(n)}</h2>${intro?`<p class="lede">${esc(intro)}</p>`:''}</div><div class="skcount"><b>${ps.length}</b><span>${ps.length==1?'project uses it':'projects use it'}</span></div></div>
+ ${ps.length?`<div class="skgrid">${ps.map((p,i)=>card(p,n,i)).join('')}</div>`:`<div class="skempty"><h3>No repository shows ${esc(n)} yet</h3><p>None of my GitHub repositories contain code, dependencies or files that show ${esc(n)} in use, so nothing is listed here rather than guessing. ${SKILLS.find(([t])=>t==='Finance')[1].some(([x])=>x===n)?'My finance work so far is from my research internship and coursework: see Experience and Credentials.':''}</p></div>`}
+ <p class="sksync">Synced from github.com/${esc(PD.account)}${PD.generatedAt?` · last sync ${esc(fmtD(PD.generatedAt))}`:''}. Each listing is backed by the repository's own code, dependencies or files.</p>`;
+ if(swap&&!RM){skBody.classList.remove('swap');void skBody.offsetWidth;skBody.classList.add('swap')}
+ skv.scrollTo({top:0})};
+const openSkill=n=>{if(!n)return;const was=skv.open;if(!was){skFrom=document.activeElement;[dlg,docV].forEach(d=>d.open&&d.close());root.classList.add('skv-open');skv.classList.remove('closing');skv.showModal()}
+ renderSkill(n,was);if(!PD)loadPD().then(()=>{if(curSkill===n)renderSkill(n,false)}).catch(()=>{skBody.querySelector('.lede').textContent='Projects could not be loaded right now. Please try again in a moment.'})};
+const closeSkill=(fromRoute)=>{if(!skv.open||skv.classList.contains('closing'))return;root.classList.remove('skv-open');
+ const done=()=>{skv.classList.remove('closing');skv.close();skFrom?.focus?.();if(!fromRoute&&location.hash.startsWith('#skill-'))history.replaceState(null,'','#skills')};
+ if(RM)return done();skv.classList.add('closing');setTimeout(done,440)};
+$('#skG').addEventListener('click',e=>{const b=e.target.closest('.skb');if(b){skPushed=true;location.hash='skill-'+slug(b.dataset.skill)}});
+skNav.addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(b&&b.dataset.sk!==curSkill)history.replaceState(null,'','#skill-'+slug(b.dataset.sk)),openSkill(b.dataset.sk)});
+$('#skBack').addEventListener('click',()=>{if(skPushed){skPushed=false;history.back()}else closeSkill()});
+skv.addEventListener('cancel',e=>{e.preventDefault();$('#skBack').click()});
+skv.addEventListener('close',()=>root.classList.remove('skv-open'));
+if('requestIdleCallback' in window)requestIdleCallback(()=>loadPD().catch(()=>{}));else setTimeout(()=>loadPD().catch(()=>{}),1500);
+
 /* ---------- hash / 404 ---------- */
 const SECT=['home','about','wealthfolio','work','experience','credentials','skills','terminal','contact','main'];
-const route=()=>{const h=decodeURIComponent(location.hash.slice(1));$('#e404').classList.toggle('show',!!h&&!SECT.includes(h))};
+const route=()=>{const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith('skill-')&&BY_SLUG[h.slice(6)]){$('#e404').classList.remove('show');openSkill(BY_SLUG[h.slice(6)]);return}if(skv.open)closeSkill(true);$('#e404').classList.toggle('show',!!h&&!SECT.includes(h))};
 addEventListener('hashchange',route);route();$('#e4h').onclick=()=>$('#e404').classList.remove('show');
 
 /* ---------- nav ---------- */
@@ -930,7 +1016,7 @@ const CMDS=[['Home','Section',go('home')],['About','Section',go('about')],['Weal
  ['Copy email address','Action',()=>copy(LINKS.email,'Email copied')],['Open résumé (PDF)','Link',()=>open(LINKS.resume,'_blank','noopener')],['WealthFolio website','Link',()=>open(LINKS.wealthfolio.web,'_blank','noopener')],['GitHub','Link',()=>open(LINKS.github,'_blank','noopener')],['LinkedIn','Link',()=>open(LINKS.linkedin,'_blank','noopener')]];
 let cs=0,cf=CMDS;
 const renderC=()=>{const q=ci2.value.toLowerCase().trim();cf=CMDS.filter(c=>(c[0]+' '+c[1]).toLowerCase().includes(q));cs=Math.min(cs,Math.max(cf.length-1,0));cl.innerHTML=cf.length?cf.map((c,i)=>`<li role="option" data-i="${i}" aria-selected="${i==cs}"><span>${esc(c[0])}</span><small>${c[1]}</small></li>`).join(''):'<li style="cursor:default;color:var(--mute)">No matches</li>';cl.querySelector('[aria-selected=true]')?.scrollIntoView({block:'nearest'})};
-const openC=()=>{[dlg,docV].forEach(d=>d.open&&d.close());ci2.value='';cs=0;renderC();cmd.showModal();ci2.focus()};
+const openC=()=>{[dlg,docV].forEach(d=>d.open&&d.close());if(skv.open)closeSkill();ci2.value='';cs=0;renderC();cmd.showModal();ci2.focus()};
 const runC=i=>{const c=cf[i];if(!c)return;cmd.close();c[2]()};
 $('#cmdB').onclick=openC;ci2.addEventListener('input',()=>{cs=0;renderC()});
 ci2.addEventListener('keydown',e=>{const L=Math.max(cf.length,1);if(e.key==='ArrowDown'){e.preventDefault();cs=(cs+1)%L;renderC()}else if(e.key==='ArrowUp'){e.preventDefault();cs=(cs-1+L)%L;renderC()}else if(e.key==='Enter'){e.preventDefault();runC(cs)}});

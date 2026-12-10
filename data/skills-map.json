@@ -1,0 +1,218 @@
+{
+  "account": "Devansh-techn",
+  "output": "public/data/projects.json",
+  "includeForks": false,
+  "includeArchived": true,
+  "excludeRepos": [],
+  "minLanguageShare": 0.02,
+  "skills": {
+    "Python": {
+      "intro": "A general-purpose language for back-end services, data pipelines and machine learning.",
+      "languages": [
+        "Python",
+        "Jupyter Notebook"
+      ]
+    },
+    "HTML & CSS": {
+      "intro": "The structure and styling layer of every web interface: layout, typography and responsive design.",
+      "languages": [
+        "HTML",
+        "CSS",
+        "SCSS"
+      ]
+    },
+    "JavaScript": {
+      "intro": "The language of the browser, used for interactive front ends and Node.js services.",
+      "languages": [
+        "JavaScript"
+      ]
+    },
+    "Java": {
+      "intro": "A strongly typed language for enterprise back ends and Android.",
+      "languages": [
+        "Java"
+      ]
+    },
+    "SQL": {
+      "intro": "The language of relational databases: schemas, queries, migrations and access rules.",
+      "languages": [
+        "PLpgSQL",
+        "TSQL",
+        "PLSQL",
+        "SQL"
+      ],
+      "files": [
+        "\\.sql$"
+      ],
+      "deps": [
+        "sqlalchemy",
+        "psycopg2",
+        "psycopg2-binary",
+        "psycopg",
+        "pg",
+        "mysql2",
+        "better-sqlite3",
+        "sqlite3",
+        "duckdb"
+      ]
+    },
+    "Spring": {
+      "intro": "Java's leading framework for building REST APIs and secure back-end services.",
+      "manifestText": [
+        "spring-boot",
+        "org.springframework"
+      ]
+    },
+    "Machine Learning": {
+      "intro": "Training models that learn patterns from data to predict, rank or classify.",
+      "deps": [
+        "scikit-learn",
+        "sklearn",
+        "xgboost",
+        "lightgbm",
+        "catboost",
+        "torch",
+        "tensorflow",
+        "keras",
+        "statsmodels",
+        "@tensorflow/tfjs"
+      ],
+      "paths": [
+        "(^|/)[^/]*(train|predict|model|features?|backtest)[^/]*\\.py$"
+      ]
+    },
+    "Data Analysis": {
+      "intro": "Cleaning, transforming and summarising data to answer questions with evidence.",
+      "deps": [
+        "pandas",
+        "numpy",
+        "polars",
+        "duckdb",
+        "matplotlib",
+        "seaborn",
+        "plotly",
+        "pyarrow"
+      ],
+      "files": [
+        "\\.ipynb$"
+      ]
+    },
+    "Generative AI": {
+      "intro": "Large language models used to generate, explain and reason over text.",
+      "deps": [
+        "google-generativeai",
+        "google-genai",
+        "@google/generative-ai",
+        "@google/genai",
+        "openai",
+        "anthropic",
+        "@anthropic-ai/sdk",
+        "langchain",
+        "ollama",
+        "transformers"
+      ]
+    },
+    "Scikit-learn": {
+      "intro": "Python's standard library for classical machine learning: models, pipelines and evaluation.",
+      "deps": [
+        "scikit-learn",
+        "sklearn"
+      ]
+    },
+    "Derivatives": {
+      "intro": "Options, futures and swaps: contracts whose value comes from an underlying asset.",
+      "paths": [
+        "(^|/)(options?|futures|derivatives?|greeks|black.?scholes)[^/]*\\.(py|js|jsx|ts|tsx|ipynb)$"
+      ]
+    },
+    "Portfolio Analysis": {
+      "intro": "Measuring holdings, returns, risk and diversification across a set of investments.",
+      "paths": [
+        "(^|/)[^/]*(portfolio|holdings?|allocation|diversif)[^/]*\\.(py|js|jsx|ts|tsx|ipynb)$"
+      ]
+    },
+    "Financial Statements": {
+      "intro": "Reading income statements, balance sheets and cash-flow statements to judge a business.",
+      "paths": [
+        "(^|/)[^/]*(income.?statement|balance.?sheet|cash.?flow|financials)[^/]*\\.(py|js|jsx|ts|tsx|ipynb|xlsx)$"
+      ]
+    },
+    "Financial Modeling": {
+      "intro": "Building linked forecasts of a company's statements to test assumptions and outcomes.",
+      "paths": [
+        "(^|/)[^/]*(three.?statement|3.?statement|financial.?model|forecast)[^/]*\\.(py|js|jsx|ts|tsx|ipynb|xlsx)$"
+      ]
+    },
+    "Equity Research": {
+      "intro": "Analysing listed companies to form an investment view and a target price.",
+      "paths": [
+        "(^|/)[^/]*(equity.?research|research.?report|screener)[^/]*\\.(py|js|jsx|ts|tsx|ipynb|xlsx)$"
+      ]
+    },
+    "DCF Valuation": {
+      "intro": "Valuing a business by discounting its expected future cash flows to today.",
+      "paths": [
+        "(^|/)[^/]*(dcf|wacc|valuation|fcff)[^/]*\\.(py|js|jsx|ts|tsx|ipynb|xlsx)$"
+      ]
+    },
+    "Market Research": {
+      "intro": "Studying markets, sectors and price data to understand trends and opportunities.",
+      "paths": [
+        "(^|/)[^/]*(market.?data|market.?research|quotes?)[^/]*\\.(py|js|jsx|ts|tsx|ipynb)$"
+      ]
+    },
+    "Excel": {
+      "intro": "The analyst's workbench for models, schedules and quick analysis.",
+      "files": [
+        "\\.(xlsx|xlsm|xls)$"
+      ],
+      "deps": [
+        "openpyxl",
+        "xlsxwriter",
+        "exceljs",
+        "xlsx"
+      ]
+    },
+    "Git & GitHub": {
+      "intro": "Version control and collaboration, including automated GitHub Actions workflows.",
+      "files": [
+        "^\\.github/workflows/[^/]+\\.ya?ml$"
+      ]
+    },
+    "Figma": {
+      "intro": "Interface design and prototyping before a single line of code."
+    },
+    "Canva": {
+      "intro": "Fast visual design for reports, posters and presentations."
+    },
+    "AWS": {
+      "intro": "Amazon's cloud platform for compute, storage and deployment.",
+      "deps": [
+        "boto3",
+        "aws-sdk",
+        "@aws-sdk/client-s3",
+        "aws-cdk-lib"
+      ],
+      "files": [
+        "(^|/)(serverless\\.ya?ml|cdk\\.json|samconfig\\.toml|template\\.ya?ml)$"
+      ]
+    }
+  },
+  "overrides": {
+    "wealthfolio": {
+      "title": "WealthFolio",
+      "status": "Live",
+      "description": "A private wealth-management platform that brings stocks, mutual funds, crypto, gold, property and cash into one net-worth view, with goal-based planning, performance analytics and a transparent stock screener.",
+      "usage": {
+        "Portfolio Analysis": "Values every holding with a weighted-average cost ledger, builds performance series and scores diversification across asset classes.",
+        "Market Research": "Pulls quotes and price history through a Supabase Edge Function for valuation and the stock screener.",
+        "Equity Research": "A rule-based stock screener scores companies on transparent metrics and can request a plain-language explanation of a stock."
+      }
+    },
+    "devansh-techn.github.io": {
+      "title": "Personal portfolio",
+      "status": "Live",
+      "description": "This website: a light, finance-themed portfolio with animated architecture diagrams, a credentials viewer and a skill-to-project showcase kept in sync with GitHub."
+    }
+  }
+}
