@@ -1,8 +1,11 @@
 name: Sync GitHub projects
 
-# Refreshes public/data/projects.json (the skill-to-project showcase) from the
-# Devansh-techn repositories, commits it when something changed, then starts the
-# existing "Deploy Portfolio to GitHub Pages" workflow.
+# Refreshes public/data/projects.json (the skill-to-project showcase) from repos
+# tagged with the "portfolio" topic, plus the hand-verified entries in
+# data/projects.curated.json. Curated text always wins; skills detected from code
+# go to data/skill-suggestions.json for review and are never published by
+# themselves. When the site data changes it starts the existing deploy workflow.
+# Tokens stay in this job: the site only ever receives the generated JSON.
 on:
   schedule:
     - cron: "17 */6 * * *" # every 6 hours
@@ -11,6 +14,7 @@ on:
     branches: ["main"]
     paths:
       - "data/skills-map.json"
+      - "data/projects.curated.json"
       - "scripts/sync-github.mjs"
 
 permissions:
@@ -46,17 +50,18 @@ jobs:
       - name: Commit changes
         id: commit
         run: |
-          if git diff --quiet -- public/data; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "Project data unchanged."
+          site_changed=false
+          git diff --quiet -- public/data || site_changed=true
+          git add public/data/projects.json data/skill-suggestions.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add public/data/projects.json
             git commit -m "chore: sync GitHub project data"
             git push
-            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+          echo "changed=$site_changed" >> "$GITHUB_OUTPUT"
 
       # Pushes made with GITHUB_TOKEN don't trigger other workflows, so start the deploy explicitly.
       - name: Deploy updated site

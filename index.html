@@ -446,8 +446,9 @@ p{margin:0}a{color:inherit}button{font:inherit}
 @media(max-width:560px){.sk{grid-template-columns:1fr}.sc,.sc+.sc{padding-left:0;border-right:0}}
 </style>
 <section id="skills" class="band"><div class="wrap">
-<div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px"><div><p class="kick rv"><i></i>Skills &amp; technology</p><h2 class="split">The toolkit, honestly rated.</h2></div><p class="lg rv">Bars show depth: three core, two working, one learning. Click a skill to see where it is used</p></div>
+<div id="skHead" style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:48px"><div><p class="kick rv"><i></i>Skills &amp; technology</p><h2 class="split">The toolkit, honestly rated.</h2></div><p class="lg rv">Bars show depth: three core, two working, one learning. Select a skill to see where it is used</p></div>
 <div class="sk rv" id="skG"></div>
+<div class="skx" id="skx" hidden><div class="skx-top"><p class="kick"><i></i><span id="skxCat"></span></p><button class="btn sm" id="skxBack" type="button"><svg class="ico" viewBox="0 0 24 24" style="transform:rotate(180deg)"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>All skills</button></div><h2 class="skx-title" id="skxTitle"></h2><p class="skx-intro" id="skxIntro"></p><div class="skx-list" id="skxList" aria-live="polite"></div><p class="skx-foot" id="skxFoot"></p></div>
 </div></section>
 
 <style>
@@ -573,53 +574,72 @@ dialog{border:0;border-radius:28px;background:var(--paper);color:var(--ink);padd
 dialog::backdrop{background:rgba(23,25,28,.55);backdrop-filter:blur(8px)}
 dialog[open]{animation:dlg .55s var(--ease)}
 @keyframes dlg{from{opacity:0;transform:translateY(40px) scale(.96)}}
-/* skill-to-project showcase: reuses the project dialog's open animation (dialog[open] → @keyframes dlg, .55s var(--ease)) */
+/* ---------- skill explorer: the Skills section transforms in place ----------
+   pills FLIP into a sticky rail, the chosen pill morphs into the title (shared element),
+   projects enter on a spring; everything else in the page steps back. */
 .sx .skb{font:inherit;border:0;color:inherit;cursor:pointer}
-.sx .skb sup{font:600 10px "JetBrains Mono",monospace;color:var(--mute);margin-left:-3px;transition:color .35s}
-.sx .skb:hover sup{color:var(--lt)}
 .sx .skb:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
-#main{transition:transform .55s var(--ease),filter .55s var(--ease)}
-.skv-open #main{transform:scale(.97);filter:saturate(.6)}
-#skv{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border-radius:0;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
-#skv.closing{animation:dlgOut .45s var(--ease) forwards}
-#skv.closing::backdrop{opacity:0;transition:opacity .45s}
-@keyframes dlgOut{to{opacity:0;transform:translateY(40px) scale(.96)}}
-.skh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:14px max(5vw,16px);background:rgba(230,233,236,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.skh .btn{flex:none}
-.skn{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;min-width:0;padding:2px}
-.skn::-webkit-scrollbar{display:none}
-.skn button{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:0;background:rgba(23,25,28,.07);color:var(--ink);font:500 13.5px Inter,sans-serif;cursor:pointer;transition:background .3s,color .3s}
-.skn button:hover{background:rgba(23,25,28,.14)}
-.skn button[aria-current=true]{background:var(--ink);color:var(--lt)}
-.skn button small{font:600 10.5px "JetBrains Mono",monospace;margin-left:6px;opacity:.6}
-.skb2{max-width:1280px;margin:0 auto;padding:clamp(36px,6vw,80px) max(5vw,16px) clamp(56px,8vw,110px)}
-.skb2.swap{animation:skswap .45s var(--ease)}
-@keyframes skswap{from{opacity:0;transform:translateY(16px)}}
-.skhero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;padding-bottom:clamp(28px,4vw,48px);border-bottom:1.5px solid var(--ink);margin-bottom:clamp(28px,4vw,48px)}
-.skhero h2{font-size:clamp(44px,8vw,112px);letter-spacing:-.055em;line-height:.9}
-.skhero p.lede{margin-top:16px}
-.skcount{text-align:right}
-.skcount b{display:block;font:800 clamp(48px,7vw,96px) Archivo,sans-serif;letter-spacing:-.05em;line-height:.9}
-.skcount span{font-size:14px;color:var(--mute)}
-.skgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.skc{display:flex;flex-direction:column;gap:14px;padding:clamp(22px,3vw,34px);border-radius:28px;background:rgba(23,25,28,.08);box-shadow:0 0 0 1px var(--line);position:relative;overflow:hidden;animation:skin .7s var(--ease) both;transition:box-shadow .5s var(--ease),transform .5s var(--ease)}
-.skc:hover{box-shadow:0 0 0 1px var(--line2),0 30px 60px -30px rgba(23,25,28,.35);transform:translateY(-4px)}
-@keyframes skin{from{opacity:0;transform:translateY(28px) scale(.98)}}
-.skc .top{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.skc .pill2{font-size:12.5px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--ink);color:var(--lt)}
-.skc .pill2.live{background:var(--coral);color:var(--ink)}
-.skc .pill2.priv{background:transparent;color:var(--mute);box-shadow:0 0 0 1px var(--line2)}
-.skc h3{font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.035em}
-.skc p{color:var(--mute);font-size:15.5px}
-.skc h4{margin:4px 0 6px;font-size:13px;font-weight:600;color:rgba(23,25,28,.6)}
-.skc .use{color:var(--ink);font-size:15px;overflow-wrap:anywhere}
-.skc .ft{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13.5px;color:var(--mute)}
-.skempty{padding:clamp(28px,4vw,48px);border-radius:28px;box-shadow:0 0 0 1px var(--line2);background:rgba(23,25,28,.05);animation:skin .7s var(--ease) both}
-.skempty h3{font-size:24px;margin-bottom:10px}
-.skempty p{color:var(--mute);max-width:60ch}
-.sksync{margin-top:28px;font-size:13px;color:var(--mute)}
-@media(max-width:860px){.skgrid{grid-template-columns:1fr}.skhero{grid-template-columns:1fr}.skcount{text-align:left}}
-@media(max-width:520px){.skh .btn span{display:none}.skh .btn{padding:0 14px}}
+.sx .skb[aria-pressed=true]{background:var(--ink);color:var(--lt)}
+.sx .skb[aria-pressed=true] i b.f{background:var(--coral)}
+main>*:not(#pv){transition:opacity .6s var(--ease),filter .6s var(--ease)}
+.skx-mode main>*:not(#skills):not(#pv){opacity:.18;filter:grayscale(1)}
+.skx-mode .tape{opacity:.18}
+#skills.skx-on #skHead{display:none}
+#skills.skx-on .sk{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:6;padding:12px;margin:0 calc(-1 * max(5vw,16px));padding-inline:max(5vw,16px);border:0;background:linear-gradient(var(--paper) 78%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 max(5vw,16px),#000 calc(100% - max(5vw,16px)),transparent);mask-image:linear-gradient(90deg,transparent,#000 max(5vw,16px),#000 calc(100% - max(5vw,16px)),transparent)}
+#skills.skx-on .sk::-webkit-scrollbar{display:none}
+#skills.skx-on .sc,#skills.skx-on .sx{display:contents}
+#skills.skx-on .sc h3{display:none}
+#skills.skx-on .skb{flex:none;white-space:nowrap}
+.skx[hidden]{display:none}
+.skx{padding-top:clamp(24px,4vw,48px)}
+.skx-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.skx-top .kick{margin:0}
+.skx-title{font-size:clamp(44px,min(11vw,calc(145vw / var(--n,6))),168px);font-weight:900;letter-spacing:-.06em;line-height:.9;margin:clamp(20px,3vw,36px) 0 0;transform-origin:0 0;text-wrap:balance}
+.skx-intro{font-size:clamp(18px,1.8vw,22px);color:var(--mute);max-width:52ch;margin-top:18px}
+.skx-list{display:grid;gap:clamp(56px,8vw,112px);margin-top:clamp(48px,7vw,96px)}
+.skx-empty{padding:clamp(28px,4vw,48px);border-radius:28px;box-shadow:0 0 0 1px var(--line2);max-width:760px}
+.skx-empty h3{font-size:26px;margin-bottom:10px}
+.skx-empty p{color:var(--mute)}
+.skx-foot{margin-top:clamp(48px,6vw,80px);padding-top:20px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* case study row */
+.cs{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.cs:nth-child(even) .cs-v{order:2}
+.cs-v{position:relative;perspective:1400px}
+.cs-frame{position:relative;border-radius:18px;overflow:hidden;background:var(--ink);box-shadow:0 0 0 1px var(--line),0 50px 90px -40px rgba(23,25,28,.55);transform-style:preserve-3d;transition:transform .7s var(--ease)}
+.cs-bar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:var(--ink)}
+.cs-bar i{width:9px;height:9px;border-radius:50%;background:rgba(146,157,167,.3)}
+.cs-bar i:first-child{background:var(--coral)}
+.cs-bar span{margin:0 auto;font:500 11.5px "JetBrains Mono",monospace;color:var(--steel);padding:3px 14px;border-radius:6px;background:rgba(146,157,167,.1);max-width:70%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs-img{display:block;width:100%;aspect-ratio:16/9.6;object-fit:cover;object-position:top center;transform:scale(1.02);transition:transform 1.4s var(--ease)}
+.cs-v:hover .cs-img{transform:scale(1.07)}
+.cs-phone{display:grid;place-items:center;padding:clamp(20px,3vw,36px) 0;background:radial-gradient(60% 70% at 50% 40%,rgba(255,75,50,.16),transparent 70%),var(--ink);aspect-ratio:16/10.8}
+.cs-phone div{width:34%;aspect-ratio:9/17.5;border-radius:26px;padding:6px;background:#0f1113;box-shadow:0 0 0 1.5px rgba(146,157,167,.3),0 30px 60px -20px rgba(0,0,0,.9);overflow:hidden;position:relative;transition:transform 1s var(--ease)}
+.cs-phone img{position:absolute;left:-9%;top:0;width:118%;max-width:none;height:auto;border-radius:20px}
+.cs-v:hover .cs-phone div{transform:translateY(-8px) rotate(-2deg)}
+.cs-mono{display:grid;place-items:center;aspect-ratio:16/10.8;background:var(--ink);color:var(--lt);font:900 clamp(64px,10vw,140px) Archivo,sans-serif;letter-spacing:-.06em}
+.cs-badge{position:absolute;left:16px;bottom:16px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.cs-badge span{font:600 12px Inter,sans-serif;padding:6px 12px;border-radius:999px;background:rgba(23,25,28,.82);color:var(--lt);backdrop-filter:blur(6px)}
+.cs-badge span.live{background:var(--coral);color:var(--ink)}
+.cs-t{display:flex;flex-direction:column;gap:16px}
+.cs-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:500 13px "JetBrains Mono",monospace;color:var(--mute)}
+.cs-meta b{width:5px;height:5px;border-radius:50%;background:var(--steel)}
+.cs-t h3{font-size:clamp(32px,3.8vw,52px);font-weight:900;letter-spacing:-.045em;line-height:.95}
+.cs-ov{font-size:16.5px;color:var(--mute)}
+.cs-use{position:relative;padding:18px 20px 18px 22px;border-radius:16px;background:var(--ink);color:var(--lt)}
+.cs-use::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:3px;background:var(--coral)}
+.cs-use h4{margin:0 0 6px;font:600 12.5px "JetBrains Mono",monospace;letter-spacing:.5px;color:var(--coral)}
+.cs-use p{font-size:15.5px;line-height:1.6}
+.cs-pi{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cs-pi h4{margin:0 0 6px;font-size:13px;font-weight:600;color:rgba(23,25,28,.6)}
+.cs-pi p{font-size:14.5px;color:var(--mute)}
+.cs-st{display:flex;flex-wrap:wrap;gap:6px}
+.cs-st span{font-size:12.5px;padding:5px 11px;border-radius:8px;background:rgba(23,25,28,.07);transition:background .3s,color .3s}
+.cs-st span.hit{background:var(--ink);color:var(--lt)}
+.cs-links{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cs-links .priv{font-size:13.5px;color:var(--mute);display:inline-flex;gap:6px;align-items:center}
+.cs [data-in]{opacity:0}
+@media(max-width:900px){.cs{grid-template-columns:1fr}.cs:nth-child(even) .cs-v{order:0}.cs-pi{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.cs [data-in]{opacity:1}main>*:not(#pv){transition:none}}
 
 .x{position:absolute;top:14px;right:14px;z-index:3;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:var(--lt);display:grid;place-items:center;cursor:pointer;transition:transform .4s var(--ease),background .3s}
 .x:hover{transform:rotate(90deg);background:var(--coral);color:var(--ink)}
@@ -671,7 +691,6 @@ dialog[open]{animation:dlg .55s var(--ease)}
 </style>
 <dialog id="dlg" aria-labelledby="dT"><button class="x" data-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="dv" id="dV"></div><div class="db" id="dB"></div></dialog>
 <dialog id="docV" aria-labelledby="docT"><button class="x" data-close aria-label="Close document"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="dv" id="docI"></div><div class="db" id="docB"></div></dialog>
-<dialog id="skv" aria-labelledby="skT"><header class="skh"><button class="btn sm" id="skBack" type="button"><svg class="ico" viewBox="0 0 24 24" style="transform:rotate(180deg)"><path d="M5 12h14m-5-5 5 5-5 5"/></svg><span>Back</span></button><nav class="skn" id="skNav" aria-label="Skills"></nav></header><div class="skb2" id="skBody"></div></dialog>
 <dialog id="cmd" aria-label="Command menu"><input id="ci" placeholder="Jump to a section, open a document, copy email…" aria-label="Search commands" autocomplete="off"><ul id="cl" role="listbox"></ul></dialog>
 <div id="e404" role="alertdialog" aria-labelledby="e4t"><div><p class="big">4<span>0</span>4</p><h2 id="e4t" style="font-size:clamp(28px,4vw,40px);margin:12px 0">This page went off the chart.</h2><p class="lede" style="margin:0 auto 28px">The link you followed doesn't match anything here.</p><a class="btn pri" href="#home" id="e4h">Back to home</a></div></div>
 <button id="top" aria-label="Back to top"><svg class="r" viewBox="0 0 54 54"><circle cx="27" cy="27" r="25"/></svg><svg class="ico" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
@@ -844,7 +863,7 @@ $$('[data-doc]').forEach(b=>{const d=DOCS[b.dataset.doc];if(b.classList.contains
 if(FINE&&!RM)$$('button.doc').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform=`rotateX(${(.5-y)*10}deg) rotateY(${(x-.5)*12}deg) translateZ(0)`;c.style.setProperty('--gx',x*100+'%');c.style.setProperty('--gy',y*100+'%')});c.addEventListener('pointerleave',()=>c.style.transform='')});
 
 /* ---------- skills ---------- */
-$('#skG').innerHTML=SKILLS.map(([t,s])=>`<div class="sc"><h3>${t}<span>${s.length}</span></h3><div class="sx">${s.map(([n,l])=>`<button type="button" class="skb" data-skill="${n}" title="${['','Learning','Working','Core'][l]} · see projects">${n}<sup></sup><i>${[1,2,3].map(x=>`<b class="${x<=l?'f':''}"></b>`).join('')}</i></button>`).join('')}</div></div>`).join('');
+$('#skG').innerHTML=SKILLS.map(([t,s])=>`<div class="sc"><h3>${t}</h3><div class="sx">${s.map(([n,l])=>`<button type="button" class="skb" data-skill="${n}" aria-pressed="false" title="${['','Learning','Working','Core'][l]} · see where it is used">${n}<i>${[1,2,3].map(x=>`<b class="${x<=l?'f':''}"></b>`).join('')}</i></button>`).join('')}</div></div>`).join('');
 
 /* ---------- WealthFolio feature ---------- */
 $('#wfdg').innerHTML=DG(D_WF);{const w=$('#wfdg');requestAnimationFrame(()=>{if(w.scrollWidth>w.clientWidth)w.scrollLeft=(w.scrollWidth-w.clientWidth)/2})}
@@ -863,46 +882,88 @@ const openDoc=k=>{const d=DOCS[k];if(!d||!(d.src||d.pdf))return;if(dlg.open)dlg.
 [dlg,docV].forEach(d=>{d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()});d.addEventListener('close',()=>last?.focus?.())});
 document.addEventListener('click',e=>{const d=e.target.closest('[data-doc]');if(d&&!d.disabled){e.preventDefault();openDoc(d.dataset.doc)}const c=e.target.closest('[data-copy]');if(c)copy(c.dataset.copy,'Email copied')});
 
-/* ---------- skill → project showcase (data: data/projects.json, synced from GitHub) ---------- */
-const skv=$('#skv'),skBody=$('#skBody'),skNav=$('#skNav');
+/* ---------- skill explorer (data: data/projects.json, curated + synced from GitHub) ---------- */
+const skSec=$('#skills'),skG=$('#skG'),skx=$('#skx'),skxList=$('#skxList'),skxTitle=$('#skxTitle'),skHead=$('#skHead');
 const slug=s=>s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const SKILL_NAMES=SKILLS.flatMap(([,s])=>s.map(([n])=>n));
-const BY_SLUG=Object.fromEntries(SKILL_NAMES.map(n=>[slug(n),n]));
-let PD=null,pdLoad=null,curSkill=null,skFrom=null,skPushed=false;
-const loadPD=()=>pdLoad||(pdLoad=fetch('data/projects.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{PD=d;markCounts();return d}).catch(e=>{pdLoad=null;throw e}));
-const projFor=n=>PD?(PD.skills[n]?.projects||[]).map(k=>PD.projects.find(p=>p.name===k)).filter(Boolean):[];
-const markCounts=()=>$$('#skG .skb').forEach(b=>{const n=projFor(b.dataset.skill).length;b.querySelector('sup').textContent=n?n:'';b.setAttribute('aria-label',`${b.dataset.skill}: ${n} project${n==1?'':'s'}`)});
-const fmtD=iso=>{try{return new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}catch(e){return ''}};
-const renderNav=()=>{skNav.innerHTML=SKILL_NAMES.map(n=>{const c=projFor(n).length;return `<button type="button" data-sk="${esc(n)}" aria-current="${n===curSkill}">${esc(n)}${PD?`<small>${c}</small>`:''}</button>`}).join('');skNav.querySelector('[aria-current=true]')?.scrollIntoView({inline:'center',block:'nearest'})};
-const card=(p,n,i)=>{const s=p.skills[n]||{},others=p.stack.filter(t=>t.toLowerCase()!==n.toLowerCase()&&!(n==='HTML & CSS'&&/^(HTML|CSS)$/.test(t))).slice(0,8);
- return `<article class="skc" style="animation-delay:${120+i*90}ms"><div class="top">${p.status?`<span class="pill2 ${/live/i.test(p.status)?'live':''}">${esc(p.status)}</span>`:''}${p.private?'<span class="pill2 priv">Private repository</span>':''}</div>
- <h3>${esc(p.title)}</h3>${p.description?`<p>${esc(p.description)}</p>`:''}
- <div><h4>How ${esc(n)} is used</h4><p class="use">${esc(s.usage||'Used in this project.')}</p></div>
- ${others.length?`<div><h4>Used alongside</h4><div class="tags">${others.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`:''}
- <div class="ft"><span>Updated ${esc(fmtD(p.updatedAt))}</span>${p.private?(p.homepage?`<a class="btn sm" href="${esc(p.homepage)}" target="_blank" rel="noopener">Visit site ↗</a>`:'<span>Code is private</span>'):`<a class="btn sm" href="${esc(p.url)}" target="_blank" rel="noopener">View on GitHub ↗</a>`}</div></article>`};
-const renderSkill=(n,swap)=>{curSkill=n;renderNav();
- if(!PD){skBody.innerHTML=`<div class="skhero"><div><p class="kick"><i></i>Skill</p><h2>${esc(n)}</h2></div></div><p class="lede">Loading projects…</p>`;return}
- const ps=projFor(n),intro=PD.skills[n]?.intro||'';
- skBody.innerHTML=`<div class="skhero"><div><p class="kick"><i></i>Skill</p><h2 id="skT">${esc(n)}</h2>${intro?`<p class="lede">${esc(intro)}</p>`:''}</div><div class="skcount"><b>${ps.length}</b><span>${ps.length==1?'project uses it':'projects use it'}</span></div></div>
- ${ps.length?`<div class="skgrid">${ps.map((p,i)=>card(p,n,i)).join('')}</div>`:`<div class="skempty"><h3>No repository shows ${esc(n)} yet</h3><p>None of my GitHub repositories contain code, dependencies or files that show ${esc(n)} in use, so nothing is listed here rather than guessing. ${SKILLS.find(([t])=>t==='Finance')[1].some(([x])=>x===n)?'My finance work so far is from my research internship and coursework: see Experience and Credentials.':''}</p></div>`}
- <p class="sksync">Synced from github.com/${esc(PD.account)}${PD.generatedAt?` · last sync ${esc(fmtD(PD.generatedAt))}`:''}. Each listing is backed by the repository's own code, dependencies or files.</p>`;
- if(swap&&!RM){skBody.classList.remove('swap');void skBody.offsetWidth;skBody.classList.add('swap')}
- skv.scrollTo({top:0})};
-const openSkill=n=>{if(!n)return;const was=skv.open;if(!was){skFrom=document.activeElement;[dlg,docV].forEach(d=>d.open&&d.close());root.classList.add('skv-open');skv.classList.remove('closing');skv.showModal()}
- renderSkill(n,was);if(!PD)loadPD().then(()=>{if(curSkill===n)renderSkill(n,false)}).catch(()=>{skBody.querySelector('.lede').textContent='Projects could not be loaded right now. Please try again in a moment.'})};
-const closeSkill=(fromRoute)=>{if(!skv.open||skv.classList.contains('closing'))return;root.classList.remove('skv-open');
- const done=()=>{skv.classList.remove('closing');skv.close();skFrom?.focus?.();if(!fromRoute&&location.hash.startsWith('#skill-'))history.replaceState(null,'','#skills')};
- if(RM)return done();skv.classList.add('closing');setTimeout(done,440)};
-$('#skG').addEventListener('click',e=>{const b=e.target.closest('.skb');if(b){skPushed=true;location.hash='skill-'+slug(b.dataset.skill)}});
-skNav.addEventListener('click',e=>{const b=e.target.closest('[data-sk]');if(b&&b.dataset.sk!==curSkill)history.replaceState(null,'','#skill-'+slug(b.dataset.sk)),openSkill(b.dataset.sk)});
-$('#skBack').addEventListener('click',()=>{if(skPushed){skPushed=false;history.back()}else closeSkill()});
-skv.addEventListener('cancel',e=>{e.preventDefault();$('#skBack').click()});
-skv.addEventListener('close',()=>root.classList.remove('skv-open'));
+const SKILL_CAT=Object.fromEntries(SKILLS.flatMap(([c,s])=>s.map(([n])=>[n,c])));
+const BY_SLUG=Object.fromEntries(Object.keys(SKILL_CAT).map(n=>[slug(n),n]));
+/* spring physics → CSS linear() easing (falls back to the site's standard curve) */
+const spring=(k,c)=>{let x=0,v=0,t=0;const dt=1/120,pts=[];while(t<3){const a=-k*(x-1)-c*v;v+=a*dt;x+=v*dt;t+=dt;pts.push(x);if(t>.25&&Math.abs(x-1)<.0008&&Math.abs(v)<.01)break}
+ const n=Math.min(64,pts.length),step=(pts.length-1)/(n-1),s=[];for(let i=0;i<n;i++)s.push(+pts[Math.round(i*step)].toFixed(4));s[s.length-1]=1;
+ return{dur:Math.round(t*1000),ease:CSS.supports('animation-timing-function','linear(0, 1)')?`linear(${s.join(',')})`:'cubic-bezier(.2,.8,.2,1)'}};
+const SPR=spring(170,20),SOFT=spring(110,17),EASE='cubic-bezier(.2,.8,.2,1)';
+let PD=null,pdLoad=null,skCur=null,savedY=0,skPushed=false,pendingSrc=null,busy=false;
+const loadPD=()=>pdLoad||(pdLoad=fetch('data/projects.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>PD=d).catch(e=>{pdLoad=null;throw e}));
+const pills=()=>$$('#skG .skb');
+const rects=els=>els.map(e=>e.getBoundingClientRect());
+const flip=(els,first,{stagger=0,sp=SPR}={})=>{if(RM)return;const last=rects(els);els.forEach((el,i)=>{const f=first[i],l=last[i];if(!f||!l)return;const dx=f.left-l.left,dy=f.top-l.top;if(Math.abs(dx)<.5&&Math.abs(dy)<.5)return;el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:sp.dur,easing:sp.ease,delay:Math.min(i*stagger,260)})})};
+const morph=(el,from,src)=>{if(RM||!from)return;const to=el.getBoundingClientRect(),s=src?parseFloat(getComputedStyle(src).fontSize)/parseFloat(getComputedStyle(el).fontSize):from.height/to.height;el.animate([{transform:`translate(${from.left-to.left}px,${from.top-to.top}px) scale(${s})`,opacity:.4},{transform:'none',opacity:1}],{duration:SOFT.dur,easing:SOFT.ease})};
+const fmtD=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
+const host=u=>{try{return new URL(u).host+new URL(u).pathname.replace(/\/$/,'')}catch(e){return u}};
+const GH='<svg class="ico" viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5a3 3 0 0 0-.9-2.3c3-.3 6-1.5 6-6.6a5 5 0 0 0-1.4-3.6 4.7 4.7 0 0 0-.1-3.5s-1.1-.3-3.6 1.4a12.4 12.4 0 0 0-6.5 0C6 1.7 4.9 2 4.9 2a4.7 4.7 0 0 0-.1 3.5A5 5 0 0 0 3.4 9.1c0 5 3 6.3 6 6.6a3 3 0 0 0-.9 2.3V22"/></svg>';
+const visual=p=>{const badge=`<div class="cs-badge">${p.status?`<span class="${/live|active/i.test(p.status)?'live':''}">${esc(p.status)}</span>`:''}${p.private?'<span>Private repository</span>':''}</div>`;
+ if(p.image&&p.imageFit==='phone')return `<div class="cs-frame"><div class="cs-phone"><div><img src="${esc(p.image)}" alt="${esc(p.title)} screen" loading="lazy"></div></div>${badge}</div>`;
+ if(p.image)return `<div class="cs-frame"><div class="cs-bar"><i></i><i></i><i></i><span>${esc(host(p.homepage||p.url))}</span></div><img class="cs-img" src="${esc(p.image)}" alt="${esc(p.title)} screenshot" loading="lazy">${badge}</div>`;
+ return `<div class="cs-frame"><div class="cs-mono">${esc(p.title.replace(/[^A-Za-z0-9 ]/g,' ').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase())}</div>${badge}</div>`};
+const caseRow=(p,n)=>{const word=n.split(/[\s&]+/)[0].toLowerCase();
+ return `<article class="cs" aria-label="${esc(p.title)}"><div class="cs-v" data-in="v">${visual(p)}</div><div class="cs-t">
+ <p class="cs-meta" data-in>${p.status?`<span>${esc(p.status)}</span><b></b>`:''}<span>Updated ${esc(fmtD(p.updatedAt))}</span></p>
+ <h3 data-in>${esc(p.title)}</h3><p class="cs-ov" data-in>${esc(p.overview)}</p>
+ <div class="cs-use" data-in><h4>How ${esc(n)} is used</h4><p>${esc(p.skills[n])}</p></div>
+ ${p.problem||p.implementation?`<div class="cs-pi" data-in>${p.problem?`<div><h4>Problem</h4><p>${esc(p.problem)}</p></div>`:''}${p.implementation?`<div><h4>What I built</h4><p>${esc(p.implementation)}</p></div>`:''}</div>`:''}
+ ${p.stack?.length?`<div class="cs-st" data-in>${p.stack.map(t=>`<span class="${t.toLowerCase().includes(word)&&word.length>2?'hit':''}">${esc(t)}</span>`).join('')}</div>`:''}
+ <div class="cs-links" data-in>${p.private?`<span class="priv">${GH}Code is in a private repository</span>`:`<a class="btn sm" href="${esc(p.url)}" target="_blank" rel="noopener">${GH}View on GitHub</a>`}${p.homepage?`<a class="btn sm" href="${esc(p.homepage)}" target="_blank" rel="noopener">Visit ↗</a>`:''}</div>
+ </div></article>`};
+const reveal=()=>{const rows=$$('#skxList .cs');rows.forEach((row,r)=>{const d=180+r*140;const v=row.querySelector('[data-in=v]');
+  if(RM){row.querySelectorAll('[data-in]').forEach(e=>e.style.opacity=1);return}
+  v.animate([{opacity:0,transform:'translateY(60px) rotateX(10deg) scale(.94)',clipPath:'inset(18% 0 0 0 round 18px)'},{opacity:1,transform:'none',clipPath:'inset(0 0 0 0 round 18px)'}],{duration:SOFT.dur,easing:SOFT.ease,delay:d,fill:'both'});
+  row.querySelectorAll('.cs-t [data-in]').forEach((e,i)=>e.animate([{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'none'}],{duration:SPR.dur,easing:SPR.ease,delay:d+120+i*70,fill:'both'}))})};
+const render=n=>{const ps=PD?(PD.skills[n]?.projects||[]).map(k=>PD.projects.find(p=>p.name===k)).filter(Boolean):[];
+ $('#skxCat').textContent=SKILL_CAT[n];skxTitle.textContent=n;skxTitle.style.setProperty('--n',Math.max(6,n.length));$('#skxIntro').textContent=PD?.skills[n]?.intro||'';
+ skxList.innerHTML=!PD?'<p class="skx-intro">Projects could not be loaded right now. Please try again in a moment.</p>':ps.length?ps.map(p=>caseRow(p,n)).join(''):`<div class="skx-empty" data-in><h3>Nothing to show for ${esc(n)} yet</h3><p>None of the repositories published here contain verified work in ${esc(n)}, so this stays empty rather than guessing.${SKILL_CAT[n]==='Finance'?' My finance experience so far comes from my equity research internship: see Experience and Credentials.':''}</p></div>`;
+ $('#skxFoot').innerHTML=PD?`<span>Synced from GitHub${PD.generatedAt?` · ${esc(fmtD(PD.generatedAt))}`:''}</span><span>Descriptions are reviewed by hand against each repository.</span>`:'';
+ pills().forEach(b=>b.setAttribute('aria-pressed',b.dataset.skill===n));
+ const em=skxList.querySelector('.skx-empty');if(em&&!RM)em.animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:SPR.dur,easing:SPR.ease,delay:150,fill:'both'});else if(em)em.style.opacity=1;
+ reveal()};
+const pinTop=()=>skSec.getBoundingClientRect().top+scrollY;
+async function openSkill(n,src){if(busy)return;busy=true;
+ try{if(!PD)await loadPD().catch(()=>{})}catch(e){}
+ const from=src?.getBoundingClientRect();
+ if(skCur){/* switch skills: title morphs from the rail pill, projects re-enter */
+  if(!RM)await skxList.animate([{opacity:1},{opacity:0,transform:'translateY(16px)'}],{duration:180,easing:EASE,fill:'forwards'}).finished;
+  skCur=n;render(n);skxList.getAnimations().forEach(a=>a.cancel());morph(skxTitle,from,src);
+  scrollTo({top:pinTop()-8,behavior:RM?'auto':'smooth'});src?.scrollIntoView({inline:'center',block:'nearest',behavior:RM?'auto':'smooth'});busy=false;return}
+ savedY=scrollY;skCur=n;const els=pills(),first=rects(els);$('#pv')?.classList.remove('on');
+ if(!RM)skHead.animate([{opacity:1},{opacity:0,transform:'translateY(-16px)'}],{duration:160,easing:EASE,fill:'forwards'});
+ await new Promise(r=>setTimeout(r,RM?0:150));
+ document.body.classList.add('skx-mode');skSec.classList.add('skx-on');skx.hidden=false;render(n);
+ scrollTo({top:pinTop()-8,behavior:'instant'});
+ flip(els,first,{stagger:14});morph(skxTitle,from,src);
+ for(const e of [$('.skx-top'),$('#skxIntro')])if(!RM)e.animate([{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'none'}],{duration:SPR.dur,easing:SPR.ease,delay:140,fill:'backwards'});
+ src?.scrollIntoView({inline:'center',block:'nearest'});scrollTo({top:pinTop()-8,behavior:'instant'});
+ $('#skxBack').focus({preventScroll:true});busy=false}
+async function closeSkill(){if(!skCur||busy)return;busy=true;const n=skCur;
+ if(!RM)await Promise.all([skxList,$('#skxIntro'),$('.skx-top')].map(e=>e.animate([{opacity:1},{opacity:0,transform:'translateY(18px)'}],{duration:200,easing:EASE,fill:'forwards'}).finished));
+ const els=pills(),first=rects(els),tr=skxTitle.getBoundingClientRect();
+ let ghost=null;if(!RM){ghost=skxTitle.cloneNode(true);ghost.removeAttribute('id');Object.assign(ghost.style,{position:'fixed',left:tr.left+'px',top:tr.top+'px',margin:0,zIndex:60,pointerEvents:'none',color:'var(--ink)'});document.body.appendChild(ghost)}
+ skCur=null;skSec.classList.remove('skx-on');skx.hidden=true;document.body.classList.remove('skx-mode');[skxList,$('#skxIntro'),$('.skx-top')].forEach(e=>e.getAnimations().forEach(a=>a.cancel()));
+ skHead.getAnimations().forEach(a=>a.cancel());pills().forEach(b=>b.setAttribute('aria-pressed','false'));
+ scrollTo({top:savedY,behavior:'instant'});flip(els,first,{stagger:10});$('#pv')?.classList.remove('on');
+ const target=pills().find(b=>b.dataset.skill===n);
+ if(ghost&&target){const to=target.getBoundingClientRect(),s=parseFloat(getComputedStyle(target).fontSize)/parseFloat(getComputedStyle(skxTitle).fontSize);ghost.animate([{transform:'none',opacity:1},{transform:`translate(${to.left-tr.left}px,${to.top-tr.top}px) scale(${s})`,opacity:0}],{duration:520,easing:EASE,fill:'forwards'}).finished.then(()=>ghost.remove())}else ghost?.remove();
+ if(!RM)skHead.animate([{opacity:0,transform:'translateY(-12px)'},{opacity:1,transform:'none'}],{duration:SPR.dur,easing:SPR.ease,delay:120,fill:'backwards'});
+ target?.focus({preventScroll:true});busy=false}
+skG.addEventListener('click',e=>{const b=e.target.closest('.skb');if(!b)return;const n=b.dataset.skill;if(n===skCur)return;pendingSrc=b;
+ if(skCur){history.replaceState(null,'','#skill-'+slug(n));openSkill(n,b)}else{skPushed=true;location.hash='skill-'+slug(n)}});
+$('#skxBack').addEventListener('click',()=>{if(skPushed){skPushed=false;history.back()}else{history.replaceState(null,'','#skills');closeSkill()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&skCur&&!document.querySelector('dialog[open]')){e.preventDefault();$('#skxBack').click()}});
+/* gentle depth: the screenshot drifts against the scroll */
+addEventListener('scroll',()=>{if(!skCur||RM)return;for(const f of $$('#skxList .cs-frame')){const r=f.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)continue;const k=(r.top+r.height/2-innerHeight/2)/innerHeight;f.style.transform=`translateY(${(k*-22).toFixed(1)}px) rotateX(${(k*4).toFixed(2)}deg)`}},{passive:true});
 if('requestIdleCallback' in window)requestIdleCallback(()=>loadPD().catch(()=>{}));else setTimeout(()=>loadPD().catch(()=>{}),1500);
 
 /* ---------- hash / 404 ---------- */
 const SECT=['home','about','wealthfolio','work','experience','credentials','skills','terminal','contact','main'];
-const route=()=>{const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith('skill-')&&BY_SLUG[h.slice(6)]){$('#e404').classList.remove('show');openSkill(BY_SLUG[h.slice(6)]);return}if(skv.open)closeSkill(true);$('#e404').classList.toggle('show',!!h&&!SECT.includes(h))};
+const route=()=>{const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith('skill-')&&BY_SLUG[h.slice(6)]){$('#e404').classList.remove('show');const n=BY_SLUG[h.slice(6)];if(n!==skCur)openSkill(n,pendingSrc||$$('#skG .skb').find(b=>b.dataset.skill===n));pendingSrc=null;return}if(skCur){skPushed=false;closeSkill()}$('#e404').classList.toggle('show',!!h&&!SECT.includes(h))};
 addEventListener('hashchange',route);route();$('#e4h').onclick=()=>$('#e404').classList.remove('show');
 
 /* ---------- nav ---------- */
@@ -1016,7 +1077,7 @@ const CMDS=[['Home','Section',go('home')],['About','Section',go('about')],['Weal
  ['Copy email address','Action',()=>copy(LINKS.email,'Email copied')],['Open résumé (PDF)','Link',()=>open(LINKS.resume,'_blank','noopener')],['WealthFolio website','Link',()=>open(LINKS.wealthfolio.web,'_blank','noopener')],['GitHub','Link',()=>open(LINKS.github,'_blank','noopener')],['LinkedIn','Link',()=>open(LINKS.linkedin,'_blank','noopener')]];
 let cs=0,cf=CMDS;
 const renderC=()=>{const q=ci2.value.toLowerCase().trim();cf=CMDS.filter(c=>(c[0]+' '+c[1]).toLowerCase().includes(q));cs=Math.min(cs,Math.max(cf.length-1,0));cl.innerHTML=cf.length?cf.map((c,i)=>`<li role="option" data-i="${i}" aria-selected="${i==cs}"><span>${esc(c[0])}</span><small>${c[1]}</small></li>`).join(''):'<li style="cursor:default;color:var(--mute)">No matches</li>';cl.querySelector('[aria-selected=true]')?.scrollIntoView({block:'nearest'})};
-const openC=()=>{[dlg,docV].forEach(d=>d.open&&d.close());if(skv.open)closeSkill();ci2.value='';cs=0;renderC();cmd.showModal();ci2.focus()};
+const openC=()=>{[dlg,docV].forEach(d=>d.open&&d.close());ci2.value='';cs=0;renderC();cmd.showModal();ci2.focus()};
 const runC=i=>{const c=cf[i];if(!c)return;cmd.close();c[2]()};
 $('#cmdB').onclick=openC;ci2.addEventListener('input',()=>{cs=0;renderC()});
 ci2.addEventListener('keydown',e=>{const L=Math.max(cf.length,1);if(e.key==='ArrowDown'){e.preventDefault();cs=(cs+1)%L;renderC()}else if(e.key==='ArrowUp'){e.preventDefault();cs=(cs-1+L)%L;renderC()}else if(e.key==='Enter'){e.preventDefault();runC(cs)}});

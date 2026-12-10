@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseDeps, detectSkills, loadMap, build } from '../scripts/sync-github.mjs';
+import { parseDeps, detectSkills, loadMap, loadCurated, mergeProject, build } from '../scripts/sync-github.mjs';
 
 test('parses dependencies from common manifests', () => {
   assert.ok(parseDeps('package.json', JSON.stringify({ dependencies: { React: '1' }, devDependencies: { vite: '1' } })).has('react'));
@@ -24,31 +24,81 @@ test('detects skills from languages, dependencies and file paths', async () => {
   });
   for (const k of ['Python', 'JavaScript', 'Machine Learning', 'Scikit-learn', 'Data Analysis', 'Portfolio Analysis', 'SQL', 'Git & GitHub']) assert.ok(s[k], k);
   assert.ok(!s.Derivatives && !s['Generative AI'] && !s.Java);
-  assert.ok(!s['Portfolio Analysis'].some(e => e.text.includes('node_modules')));
+  assert.ok(!Object.values(s).flat().some(e => String(e).includes('node_modules')));
 });
 
-test('a newly created repository appears in the generated data', async () => {
-  const repo = (name, extra = {}) => ({ name, full_name: `Devansh-techn/${name}`, owner: { login: 'Devansh-techn' }, html_url: `https://github.com/Devansh-techn/${name}`, default_branch: 'main', size: 10, fork: false, archived: false, private: false, description: `${name} desc`, pushed_at: '2026-12-01T00:00:00Z', created_at: '2026-11-01T00:00:00Z', ...extra });
-  let repos = [repo('alpha')];
+const repo = (name, extra = {}) => ({ name, full_name: `Devansh-techn/${name}`, owner: { login: 'Devansh-techn' }, html_url: `https://github.com/Devansh-techn/${name}`, default_branch: 'main', size: 10, fork: false, archived: false, private: false, description: `${name} desc`, homepage: '', topics: [], pushed_at: '2026-12-01T00:00:00Z', created_at: '2026-11-01T00:00:00Z', ...extra });
+
+async function withGitHub(listing, fn) {
   const real = globalThis.fetch;
+  const saved = { SYNC_TOKEN: process.env.SYNC_TOKEN, REPOS: process.env.REPOS };
+  delete process.env.SYNC_TOKEN; delete process.env.REPOS;
   globalThis.fetch = async url => {
     const u = String(url);
     const json = b => new Response(JSON.stringify(b), { status: 200 });
-    if (u.includes('/users/Devansh-techn/repos')) return json(repos);
+    if (u.includes('/users/Devansh-techn/repos')) return json(listing());
+    if (u.includes('/users/Devansh-tcet/repos')) return json([]);
     if (u.endsWith('/languages')) return json(u.includes('beta') ? { Python: 500 } : { JavaScript: 500 });
     if (u.includes('/git/trees/')) return json({ tree: u.includes('beta') ? [{ type: 'blob', path: 'requirements.txt' }, { type: 'blob', path: 'app.py' }] : [{ type: 'blob', path: 'index.js' }] });
     if (u.includes('/contents/requirements.txt')) return new Response('fastapi\npandas\n', { status: 200 });
+    if (u.includes('/readme')) return new Response('# readme', { status: 200 });
     if (u.includes('/commits')) return json([{ commit: { committer: { date: '2026-12-05T00:00:00Z' } } }]);
     return new Response('{}', { status: 404 });
   };
-  try {
-    const before = await build();
+  try { return await fn(); } finally {
+    globalThis.fetch = real;
+    for (const [k, v] of Object.entries(saved)) if (v === undefined) delete process.env[k]; else process.env[k] = v;
+  }
+}
+
+test('a new repository tagged "portfolio" is discovered; untagged ones are not', async () => {
+  let repos = [repo('alpha', { topics: ['portfolio'] }), repo('scratch-test')];
+  await withGitHub(() => repos, async () => {
+    const { data: before } = await build();
     assert.deepEqual(before.projects.map(p => p.name), ['alpha']);
-    repos = [repo('alpha'), repo('beta', { created_at: '2026-12-04T00:00:00Z' })];
-    const after = await build(before);
+    repos = [...repos, repo('beta', { topics: ['portfolio'], created_at: '2026-12-04T00:00:00Z' })];
+    const { data: after, suggestions } = await build(before);
     assert.deepEqual(after.projects.map(p => p.name).sort(), ['alpha', 'beta']);
-    assert.ok(after.skills.Python.projects.includes('beta'));
-    assert.ok(after.skills['Data Analysis'].projects.includes('beta'));
-    assert.ok(!after.skills.Python.projects.includes('alpha'));
-  } finally { globalThis.fetch = real; }
+    assert.ok(!after.projects.some(p => p.name === 'scratch-test'));
+    // detected skills are suggestions only, never published as facts
+    assert.ok(suggestions.beta.detected.Python && suggestions.beta.pendingReview.includes('Python'));
+    assert.deepEqual(after.projects.find(p => p.name === 'beta').skills, {});
+    assert.deepEqual(after.skills.Python.projects, []);
+    assert.equal(after.projects.find(p => p.name === 'beta').verified, false);
+  });
+});
+
+test('curated descriptions and skill mappings are never overwritten by GitHub data', async () => {
+  const curated = await loadCurated(await loadMap());
+  const c = curated['Devansh-techn.github.io'];
+  await withGitHub(() => [repo('Devansh-techn.github.io', { description: 'something else from GitHub', homepage: 'https://x.example' })], async () => {
+    const { data } = await build();
+    const p = data.projects.find(x => x.name === 'Devansh-techn.github.io');
+    assert.equal(p.overview, c.overview);
+    assert.equal(p.title, c.title);
+    assert.equal(p.homepage, c.homepage);
+    assert.deepEqual(p.skills, c.skills);
+    assert.equal(p.verified, true);
+    for (const s of Object.keys(c.skills)) assert.ok(data.skills[s].projects.includes('Devansh-techn.github.io'), s);
+  });
+});
+
+test('mergeProject keeps curated text and only takes metadata from GitHub', () => {
+  const p = mergeProject(repo('x', { description: 'gh text', private: true }), { updatedAt: '2026-12-01', stack: ['JS'], readme: '' }, { title: 'X', overview: 'mine', skills: { SQL: 'how' } });
+  assert.equal(p.overview, 'mine'); assert.equal(p.private, true); assert.deepEqual(p.skills, { SQL: 'how' }); assert.equal(p.updatedAt, '2026-12-01');
+});
+
+test('the published data file never contains credentials', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const txt = await readFile(new URL('../public/data/projects.json', import.meta.url), 'utf8');
+  assert.ok(!/gh[pousr]_[A-Za-z0-9]{20,}|github_pat_|Authorization|Bearer /.test(txt));
+});
+
+test('private repositories never leak file paths into the committed suggestions file', async () => {
+  await withGitHub(() => [repo('beta', { topics: ['portfolio'], private: true })], async () => {
+    const { suggestions } = await build();
+    const txt = JSON.stringify(suggestions);
+    assert.ok(suggestions.beta.detected.Python);
+    assert.ok(!txt.includes('app.py') && !txt.includes('requirements.txt'));
+  });
 });

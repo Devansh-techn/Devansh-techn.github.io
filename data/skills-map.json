@@ -1,5 +1,12 @@
 {
-  "account": "Devansh-techn",
+  "_comment": "Detection rules. Repository analysis only SUGGESTS skills (written to data/skill-suggestions.json). Published skills come from data/projects.curated.json.",
+  "accounts": [
+    "Devansh-techn",
+    "Devansh-tcet"
+  ],
+  "topic": "portfolio",
+  "curated": "data/projects.curated.json",
+  "suggestions": "data/skill-suggestions.json",
   "output": "public/data/projects.json",
   "includeForks": false,
   "includeArchived": true,
@@ -196,23 +203,6 @@
       "files": [
         "(^|/)(serverless\\.ya?ml|cdk\\.json|samconfig\\.toml|template\\.ya?ml)$"
       ]
-    }
-  },
-  "overrides": {
-    "wealthfolio": {
-      "title": "WealthFolio",
-      "status": "Live",
-      "description": "A private wealth-management platform that brings stocks, mutual funds, crypto, gold, property and cash into one net-worth view, with goal-based planning, performance analytics and a transparent stock screener.",
-      "usage": {
-        "Portfolio Analysis": "Values every holding with a weighted-average cost ledger, builds performance series and scores diversification across asset classes.",
-        "Market Research": "Pulls quotes and price history through a Supabase Edge Function for valuation and the stock screener.",
-        "Equity Research": "A rule-based stock screener scores companies on transparent metrics and can request a plain-language explanation of a stock."
-      }
-    },
-    "devansh-techn.github.io": {
-      "title": "Personal portfolio",
-      "status": "Live",
-      "description": "This website: a light, finance-themed portfolio with animated architecture diagrams, a credentials viewer and a skill-to-project showcase kept in sync with GitHub."
     }
   }
 }

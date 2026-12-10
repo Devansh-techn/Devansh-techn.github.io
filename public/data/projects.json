@@ -1,160 +1,106 @@
 {
-  "generatedAt": "2026-12-10T21:09:07.374Z",
-  "account": "Devansh-techn",
-  "privateIncluded": false,
+  "generatedAt": "2026-12-10T21:50:06.807Z",
+  "accounts": [
+    "Devansh-techn",
+    "Devansh-tcet"
+  ],
   "projects": [
+    {
+      "name": "wealthfolio-android",
+      "title": "WealthFolio for Android",
+      "status": "Live",
+      "overview": "The release channel for WealthFolio's Android app. It holds signed APK builds and a version manifest; the app's source code lives elsewhere.",
+      "problem": "An app installed from outside the Play Store needs a reliable place to publish builds and a way for people to check that a download is genuine.",
+      "implementation": "Each signed APK is published as a GitHub Release. An update.json manifest records the version, file size, SHA-256 checksum and release notes, and the README publishes the signing-certificate fingerprint for verification.",
+      "stack": [
+        "GitHub Releases",
+        "Android APK",
+        "JSON manifest"
+      ],
+      "image": "assets/shots/wealthfolio-mobile.webp",
+      "imageFit": "phone",
+      "url": "https://github.com/Devansh-techn/wealthfolio-android",
+      "homepage": "https://wealthfolio.in/download",
+      "private": false,
+      "topics": [],
+      "updatedAt": "2026-12-10T21:28:12+05:30",
+      "verified": true,
+      "skills": {
+        "Git & GitHub": "Uses GitHub Releases as the distribution channel for signed APKs, with a versioned update.json manifest (latest v1.0.3) carrying each build's checksum and release notes."
+      }
+    },
     {
       "name": "Devansh-techn.github.io",
       "title": "Personal portfolio",
-      "description": "This website: a light, finance-themed portfolio with animated architecture diagrams, a credentials viewer and a skill-to-project showcase kept in sync with GitHub.",
-      "url": "https://github.com/Devansh-techn/Devansh-techn.github.io",
-      "homepage": "",
-      "private": false,
       "status": "Live",
+      "overview": "This website: a light, finance-themed portfolio with an animated hero chart, generated architecture diagrams, a credentials viewer and this skill explorer.",
+      "problem": "A CV can list skills but cannot show where they were used. Recruiters need evidence they can check in a few clicks.",
+      "implementation": "A single hand-built HTML page with vanilla JavaScript, bundled by Vite and deployed to GitHub Pages by GitHub Actions. A scheduled workflow reads my repositories every six hours and refreshes the project data behind this view.",
       "stack": [
         "HTML",
+        "CSS",
         "JavaScript",
-        "Motion",
-        "React",
-        "Vite"
+        "Vite",
+        "Node.js",
+        "GitHub Actions",
+        "GitHub Pages"
       ],
-      "languages": {
-        "HTML": 114389,
-        "JavaScript": 6512
-      },
-      "createdAt": "2026-11-16T19:55:41Z",
+      "image": "assets/shots/portfolio.webp",
+      "imageFit": "",
+      "url": "https://github.com/Devansh-techn/Devansh-techn.github.io",
+      "homepage": "https://devansh-techn.github.io",
+      "private": false,
+      "topics": [],
       "updatedAt": "2026-12-09T21:50:14Z",
+      "verified": true,
       "skills": {
-        "HTML & CSS": {
-          "usage": "HTML is 95% of the code (112 KB), e.g. index.html.",
-          "evidence": [
-            "HTML is 95% of the code (112 KB), e.g. index.html"
-          ],
-          "source": "detected"
-        },
-        "JavaScript": {
-          "usage": "JavaScript is 5% of the code (6 KB), e.g. src/main.jsx, script.js, vite.config.js.",
-          "evidence": [
-            "JavaScript is 5% of the code (6 KB), e.g. src/main.jsx, script.js, vite.config.js"
-          ],
-          "source": "detected"
-        },
-        "Git & GitHub": {
-          "usage": "Files: .github/workflows/deploy.yml.",
-          "evidence": [
-            "Files: .github/workflows/deploy.yml"
-          ],
-          "source": "detected"
-        }
+        "HTML & CSS": "Every section is hand-built: a three-colour design system, editorial typography, responsive layouts down to 320 px wide, and CSS animations for the loader, ticker and scroll reveals.",
+        "JavaScript": "Vanilla JavaScript draws the canvas hero chart and the SVG architecture diagrams, runs the hover previews and the Ctrl K command menu, and choreographs this skill explorer's shared-element transitions.",
+        "Git & GitHub": "Two GitHub Actions workflows: one builds and deploys the site to GitHub Pages, the other analyses repositories every six hours, commits refreshed project data and starts the deploy."
       }
     },
     {
       "name": "wealthfolio",
       "title": "WealthFolio",
-      "description": "A private wealth-management platform that brings stocks, mutual funds, crypto, gold, property and cash into one net-worth view, with goal-based planning, performance analytics and a transparent stock screener.",
-      "url": "https://github.com/Devansh-techn/wealthfolio",
-      "homepage": "https://wealthfolio.in/",
-      "private": true,
       "status": "Live",
+      "overview": "A private wealth-management app for tracking stocks, ETFs, mutual funds, crypto, cash, gold and real estate in one place, with performance and risk analytics, goals, budgets, loan planning, a watchlist and a transparent stock screener.",
+      "problem": "Investments spread across brokers, banks and apps leave no single, trustworthy picture of net worth, returns or risk, and most tools hide how their numbers are calculated.",
+      "implementation": "A React 19 and Vite client on Supabase: Postgres with row-level security on every table, a database trigger that derives holdings from the transaction ledger, Edge Functions for market data and AI explanations, and an offline Python pipeline that adds a gated machine-learning score to the rule-based screener.",
       "stack": [
-        "JavaScript",
-        "Python",
-        "PLpgSQL",
-        "CSS",
-        "TypeScript",
-        "Supabase",
-        "GSAP",
-        "React",
+        "React 19",
         "Vite",
-        "NumPy",
+        "React Router",
+        "GSAP",
+        "Supabase",
+        "PostgreSQL",
+        "Edge Functions",
+        "Python",
         "pandas",
         "scikit-learn",
-        "pytest"
+        "Vitest",
+        "pytest",
+        "Vercel"
       ],
-      "languages": {
-        "JavaScript": 720153,
-        "Python": 142935,
-        "PLpgSQL": 117439,
-        "CSS": 109886,
-        "TypeScript": 76747,
-        "HTML": 4392,
-        "Shell": 1370
-      },
-      "createdAt": "2026-10-23T07:34:44Z",
+      "image": "assets/shots/wealthfolio-web.webp",
+      "imageFit": "",
+      "url": "https://github.com/Devansh-techn/wealthfolio",
+      "homepage": "https://wealthfolio.in",
+      "private": true,
+      "topics": [],
       "updatedAt": "2026-12-09T20:40:54Z",
+      "verified": true,
       "skills": {
-        "Python": {
-          "usage": "Python is 12% of the code (140 KB), e.g. ml/wealthfolio_ml/__init__.py, ml/wealthfolio_ml/__main__.py, ml/wealthfolio_ml/backtest.py.",
-          "evidence": [
-            "Python is 12% of the code (140 KB), e.g. ml/wealthfolio_ml/__init__.py, ml/wealthfolio_ml/__main__.py, ml/wealthfolio_ml/backtest.py"
-          ],
-          "source": "detected"
-        },
-        "HTML & CSS": {
-          "usage": "CSS is 9% of the code (107 KB), e.g. src/index.css, src/components/AIScreener.css, src/components/Analytics.css.",
-          "evidence": [
-            "CSS is 9% of the code (107 KB), e.g. src/index.css, src/components/AIScreener.css, src/components/Analytics.css"
-          ],
-          "source": "detected"
-        },
-        "JavaScript": {
-          "usage": "JavaScript is 61% of the code (703 KB), e.g. src/App.jsx, src/main.jsx, src/components/AIScreener.jsx.",
-          "evidence": [
-            "JavaScript is 61% of the code (703 KB), e.g. src/App.jsx, src/main.jsx, src/components/AIScreener.jsx"
-          ],
-          "source": "detected"
-        },
-        "SQL": {
-          "usage": "PLpgSQL is 10% of the code (115 KB), e.g. supabase/migrations/20260101000001_schema.sql, supabase/migrations/20260101000002_rls.sql, supabase/migrations/20260101000003_functions.sql. Files: supabase/migrations/20260101000001_schema.sql, supabase/migrations/20260101000002_rls.sql, supabase/migrations/20260101000003_functions.sql.",
-          "evidence": [
-            "PLpgSQL is 10% of the code (115 KB), e.g. supabase/migrations/20260101000001_schema.sql, supabase/migrations/20260101000002_rls.sql, supabase/migrations/20260101000003_functions.sql",
-            "Files: supabase/migrations/20260101000001_schema.sql, supabase/migrations/20260101000002_rls.sql, supabase/migrations/20260101000003_functions.sql"
-          ],
-          "source": "detected"
-        },
-        "Machine Learning": {
-          "usage": "Depends on scikit-learn. Implemented in ml/wealthfolio_ml/backtest.py, ml/wealthfolio_ml/features.py, ml/wealthfolio_ml/models.py.",
-          "evidence": [
-            "Depends on scikit-learn",
-            "Implemented in ml/wealthfolio_ml/backtest.py, ml/wealthfolio_ml/features.py, ml/wealthfolio_ml/models.py"
-          ],
-          "source": "detected"
-        },
-        "Data Analysis": {
-          "usage": "Depends on pandas, numpy.",
-          "evidence": [
-            "Depends on pandas, numpy"
-          ],
-          "source": "detected"
-        },
-        "Scikit-learn": {
-          "usage": "Depends on scikit-learn.",
-          "evidence": [
-            "Depends on scikit-learn"
-          ],
-          "source": "detected"
-        },
-        "Portfolio Analysis": {
-          "usage": "Values every holding with a weighted-average cost ledger, builds performance series and scores diversification across asset classes.",
-          "evidence": [
-            "Implemented in src/components/PortfolioBits.jsx, src/hooks/usePortfolio.js, src/lib/portfolio.js"
-          ],
-          "source": "detected"
-        },
-        "Equity Research": {
-          "usage": "A rule-based stock screener scores companies on transparent metrics and can request a plain-language explanation of a stock.",
-          "evidence": [
-            "Implemented in src/components/AIScreener.jsx, src/pages/Screener.jsx, src/pages/ScreenerComingSoon.jsx"
-          ],
-          "source": "detected"
-        },
-        "Market Research": {
-          "usage": "Pulls quotes and price history through a Supabase Edge Function for valuation and the stock screener.",
-          "evidence": [
-            "Implemented in src/hooks/useQuotes.js, src/services/marketDataService.js, src/__tests__/marketDataPeriods.test.js"
-          ],
-          "source": "detected"
-        }
+        "Python": "Runs the offline intelligence layer in ml/wealthfolio_ml: a command-line pipeline that downloads price history, builds point-in-time features, trains, evaluates and backtests models, keeps a model registry and pushes predictions to Supabase, with a pytest suite that proves features never look ahead.",
+        "JavaScript": "Powers the entire client: React pages and contexts, plus pure, unit-tested modules in src/lib for portfolio valuation, return and risk analytics, screener scoring, goal projections and loan schedules, checked by Vitest.",
+        "HTML & CSS": "Hand-written stylesheets for the landing page and the app shell (hero, analytics, AI screener and dashboard), responsive layouts with a mobile navigation, and an installable progressive web app.",
+        "SQL": "Seven Postgres migrations define the schema, row-level-security policies, a trigger that rebuilds holdings from buy, sell, deposit and withdrawal transactions at average cost and rejects overselling, storage, ML tables and bank accounts, backed by self-asserting SQL tests.",
+        "Machine Learning": "Six prediction heads (3- and 6-month return direction and size, future volatility and drawdown) trained on strictly chronological splits with purge and embargo. A model can only go live if it beats the baselines; no trained model is shipped yet, and the app says so.",
+        "Scikit-learn": "Candidate models are scikit-learn pipelines: imputation and scaling feeding logistic, linear and ridge regression, random forests and histogram gradient boosting, compared against baselines before any is accepted.",
+        "Data Analysis": "pandas and NumPy feature engineering over price history: RSI, moving averages, MACD, momentum, volatility, drawdown and benchmark-relative strength, with dataset checks that reject duplicates, infinities and label leakage.",
+        "Generative AI": "The explain-stock Edge Function sends a stock's existing scores to Anthropic's Claude API and returns a plain-language explanation. AI only explains numbers; it is never the source of a price or statistic.",
+        "Portfolio Analysis": "Rebuilds a daily portfolio value series from the transaction ledger and historical closes, then computes time-weighted return, CAGR, volatility, Sharpe ratio, maximum drawdown, concentration and a risk score, with the method shown in the app.",
+        "Equity Research": "A transparent screener scores each stock 35% fundamental, 20% technical, 25% momentum and 20% risk from real metrics such as P/E and earnings growth. Missing metrics are skipped and reported as coverage, never estimated.",
+        "Market Research": "A market-data Edge Function fetches quotes and price history from Yahoo Finance and Indian mutual-fund NAVs from AMFI, and live ECB reference rates convert INR, USD, EUR and GBP for display."
       }
     }
   ],
@@ -207,7 +153,9 @@
     },
     "Generative AI": {
       "intro": "Large language models used to generate, explain and reason over text.",
-      "projects": []
+      "projects": [
+        "wealthfolio"
+      ]
     },
     "Scikit-learn": {
       "intro": "Python's standard library for classical machine learning: models, pipelines and evaluation.",
@@ -256,6 +204,7 @@
     "Git & GitHub": {
       "intro": "Version control and collaboration, including automated GitHub Actions workflows.",
       "projects": [
+        "wealthfolio-android",
         "Devansh-techn.github.io"
       ]
     },
