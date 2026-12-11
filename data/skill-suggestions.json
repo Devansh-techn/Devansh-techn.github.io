@@ -4,10 +4,10 @@
     "private": false,
     "detected": {
       "HTML & CSS": [
-        "HTML is 95% of the code (112 KB), e.g. index.html"
+        "HTML is 83% of the code (129 KB), e.g. index.html"
       ],
       "JavaScript": [
-        "JavaScript is 5% of the code (6 KB), e.g. src/main.jsx, script.js, vite.config.js"
+        "JavaScript is 17% of the code (27 KB), e.g. src/main.jsx, script.js, vite.config.js"
       ],
       "Git & GitHub": [
         "Files: .github/workflows/deploy.yml, .github/workflows/sync-github.yml"
