@@ -8,8 +8,11 @@
  *   3. Repository analysis          languages, dependency manifests and file paths. Only SUGGESTS skills; the
  *                                   suggestions go to data/skill-suggestions.json for review and are not published.
  *
- * Eligibility: a repository is published only if it carries the `portfolio` topic or has a curated entry
- * (that entry is the explicit approval). Forks are skipped unless curated. `"publish": false` hides a project.
+ * Eligibility (skills-map.json "mode"):
+ *   auto  (default) every non-fork repo of the listed accounts is published, except the profile README repo,
+ *         excludeRepos, repos tagged with hideTopic, and curated entries with "publish": false. Detected skills
+ *         are published with their evidence as the usage text, so new or updated repos appear without manual work.
+ *   topic only repos tagged `portfolio` or curated are published; detected skills are suggestions only.
  *
  * Env: SYNC_TOKEN (optional, can read private repos) · GITHUB_TOKEN (public) · REPOS="owner/name,…" (local testing)
  */
@@ -94,7 +97,7 @@ export function parseDeps(path, text) {
 /* ---------- analysis (suggestions only) ---------- */
 const LOW_SIGNAL = /(^|\/)(tests?|__tests__|spec|docs?|examples?|scripts?|\.github)\/|(^|\/)[^/]*(\.config\.|\.test\.|\.spec\.|conftest|setup\.py|__init__\.py|__main__\.py)/i;
 const HIGH_SIGNAL = /(^|\/)(src|app|lib|ml|server|api|backend|supabase\/migrations|supabase\/functions)\//i;
-const LANG_EXT = { Python: /\.py$/, 'Jupyter Notebook': /\.ipynb$/, JavaScript: /\.(js|jsx|mjs|cjs)$/, HTML: /\.html?$/, CSS: /\.css$/, SCSS: /\.scss$/, Java: /\.java$/, PLpgSQL: /\.sql$/, TSQL: /\.sql$/, PLSQL: /\.sql$/, SQL: /\.sql$/ };
+const LANG_EXT = { 'C#': /\.cs$/, TypeScript: /\.(ts|tsx)$/, 'C++': /\.(cpp|cc|hpp|h)$/, C: /\.(c|h)$/, Go: /\.go$/, Rust: /\.rs$/, Kotlin: /\.kts?$/, Dart: /\.dart$/, Swift: /\.swift$/, PHP: /\.php$/, Ruby: /\.rb$/, Python: /\.py$/, 'Jupyter Notebook': /\.ipynb$/, JavaScript: /\.(js|jsx|mjs|cjs)$/, HTML: /\.html?$/, CSS: /\.css$/, SCSS: /\.scss$/, Java: /\.java$/, PLpgSQL: /\.sql$/, TSQL: /\.sql$/, PLSQL: /\.sql$/, SQL: /\.sql$/ };
 const kb = n => n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`;
 
 function sampleFiles(paths, re, n = 3) {
@@ -109,7 +112,7 @@ export function detectSkills(map, { languages = {}, paths = [], deps = new Set()
     const ev = [];
     for (const lang of rule.languages || []) {
       const bytes = languages[lang] || 0;
-      if (bytes && bytes / total >= map.minLanguageShare) {
+      if (bytes && bytes / total >= (map.minSkillShare ?? map.minLanguageShare)) {
         const files = LANG_EXT[lang] ? sampleFiles(paths, LANG_EXT[lang]) : [];
         ev.push(`${lang} is ${Math.round(bytes / total * 100)}% of the code (${kb(bytes)})${files.length ? `, e.g. ${files.join(', ')}` : ''}`);
       }
@@ -118,7 +121,7 @@ export function detectSkills(map, { languages = {}, paths = [], deps = new Set()
     if (depHits.length) ev.push(`Depends on ${depHits.join(', ')}`);
     for (const pat of rule.files || []) {
       const files = sampleFiles(paths, new RegExp(pat, 'i'));
-      if (files.length && !files.every(f => ev.some(e => e.includes(f)))) ev.push(`Files: ${files.join(', ')}`);
+      if (files.length && !files.every(f => ev.some(e => e.includes(f)))) ev.push(`Includes ${files.join(', ')}`);
     }
     for (const pat of rule.paths || []) {
       const files = sampleFiles(paths, new RegExp(pat, 'i'));
@@ -159,6 +162,7 @@ async function analyse(map, r) {
   const total = Object.values(languages).reduce((a, b) => a + b, 0) || 1;
   return {
     languages,
+    codeBytes: total === 1 && !Object.keys(languages).length ? 0 : total,
     detected: detectSkills(map, { languages, paths, deps, manifestText }),
     stack: [...new Set([
       ...Object.entries(languages).filter(([, b]) => b / total >= map.minLanguageShare).sort((a, b) => b[1] - a[1]).map(([l]) => l),
@@ -169,14 +173,39 @@ async function analyse(map, r) {
   };
 }
 
-/** Merge: curated content wins; GitHub supplies metadata; detection never publishes skills by itself. */
-export function mergeProject(repo, analysis, curated) {
+/** Plain-language usage line built only from what was found in the repo. Private repos never expose paths. */
+export function usageText(evidence, isPrivate) {
+  if (isPrivate) return 'Detected automatically in this private repository (languages, dependencies or files).';
+  return 'Found in the code: ' + evidence.map((e, i) => i ? e[0].toLowerCase() + e.slice(1) : e).join('; ') + '.';
+}
+
+/** Merge: curated content wins; GitHub supplies metadata; in auto mode detected skills fill the gaps. */
+export function autoStatus(repo, updatedAt, activeDays = 60) {
+  if (repo.archived) return 'Archived';
+  const t = Date.parse(updatedAt || '');
+  return t && Date.now() - t < activeDays * 864e5 ? 'Active' : '';
+}
+
+/** Languages that make up a real share of a repo but have no skill rule become skills of their own. */
+export function languageSkills(map, languages = {}) {
+  const cfg = map.autoLanguageSkills; if (!cfg) return {};
+  const covered = new Set(Object.values(map.skills).flatMap(r => r.languages || []));
+  const total = Object.values(languages).reduce((a, b) => a + b, 0) || 1, out = {};
+  for (const [lang, bytes] of Object.entries(languages))
+    if (!covered.has(lang) && !(cfg.ignore || []).includes(lang) && bytes >= cfg.minBytes && bytes / total >= cfg.minShare)
+      out[lang] = [`${lang} is ${Math.round(bytes / total * 100)}% of the code (${kb(bytes)})`];
+  return out;
+}
+
+export function mergeProject(repo, analysis, curated, autoSkills = false, map = null) {
   const c = curated || {};
+  const found = { ...(map ? languageSkills(map, analysis.languages) : {}), ...(analysis.detected || {}) };
+  const auto = autoSkills ? Object.fromEntries(Object.entries(found).map(([k, ev]) => [k, usageText(ev, repo.private)])) : {};
   return {
     name: repo.name,
     title: c.title || repo.name,
-    status: c.status || (repo.archived ? 'Archived' : ''),
-    overview: c.overview || repo.description || analysis.readme || '',
+    status: c.status || autoStatus(repo, analysis.updatedAt, map?.activeDays),
+    overview: c.overview || [repo.description, analysis.readme].filter(Boolean).sort((a, b) => b.length - a.length)[0] || '',
     problem: c.problem || '',
     implementation: c.implementation || '',
     stack: c.stack || analysis.stack,
@@ -188,7 +217,7 @@ export function mergeProject(repo, analysis, curated) {
     topics: repo.topics || [],
     updatedAt: analysis.updatedAt,
     verified: Boolean(curated),
-    skills: { ...(c.skills || {}) },
+    skills: { ...(c.curatedOnly ? {} : auto), ...(c.skills || {}) },
   };
 }
 
@@ -202,12 +231,16 @@ export async function build(prev = null) {
     const ck = findKey(curated, r.name);
     const c = ck ? curated[ck] : null;
     if (c?.publish === false) continue;
-    const tagged = (r.topics || []).map(t => t.toLowerCase()).includes(map.topic);
-    if (!c && !tagged) continue; // not approved for the portfolio
+    const topics = (r.topics || []).map(t => t.toLowerCase());
+    if (!c && topics.includes(map.hideTopic || 'portfolio-hide')) continue;
     if (!c && r.fork) continue;  // forks need an explicit curated entry
+    if (!c && r.name.toLowerCase() === (r.owner?.login || '').toLowerCase()) continue; // profile README repo
+    if (!c && (map.excludeRepos || []).some(x => x.toLowerCase() === r.name.toLowerCase())) continue;
+    if (!c && map.mode === 'topic' && !topics.includes(map.topic)) continue; // not approved for the portfolio
     try {
       const a = await analyse(map, r);
-      projects.push(mergeProject(r, a, c));
+      if (!c && a.codeBytes < (map.minCodeBytes ?? 0)) { console.log(`skip ${r.full_name}: placeholder (${a.codeBytes} bytes of code)`); continue; }
+      projects.push(mergeProject(r, a, c, map.mode !== 'topic', map));
       // This file is committed to a public repo: never write a private repo's file paths or sizes into it.
       const detected = r.private ? Object.fromEntries(Object.keys(a.detected).map(k => [k, ['private repository: evidence withheld']])) : a.detected;
       suggestions[r.name] = { curated: Boolean(c), private: Boolean(r.private), detected, pendingReview: Object.keys(a.detected).filter(s => !(c?.skills || {})[s]) };
@@ -224,7 +257,14 @@ export async function build(prev = null) {
   }
   projects.sort((a, b) => (b.updatedAt || '').localeCompare(a.updatedAt || ''));
   const skills = {};
-  for (const [s, rule] of Object.entries(map.skills)) skills[s] = { intro: rule.intro || '', projects: projects.filter(p => p.skills[s]).map(p => p.name) };
+  for (const [s, rule] of Object.entries(map.skills)) {
+    const used = projects.filter(p => p.skills[s]).map(p => p.name);
+    if (rule.extra && !used.length) continue; // extra skills only appear once a repo uses them
+    skills[s] = { intro: rule.intro || '', projects: used, ...(rule.extra ? { auto: true, category: rule.category || 'Tools' } : {}) };
+  }
+  for (const p of projects) for (const s of Object.keys(p.skills)) if (!skills[s]) {
+    skills[s] = { intro: `${s} code in my repositories.`, projects: projects.filter(q => q.skills[s]).map(q => q.name), auto: true, category: map.autoLanguageSkills?.category || 'Programming' };
+  }
   return { data: { accounts: map.accounts, projects, skills }, suggestions };
 }
 

@@ -38,8 +38,8 @@ async function withGitHub(listing, fn) {
     const json = b => new Response(JSON.stringify(b), { status: 200 });
     if (u.includes('/users/Devansh-techn/repos')) return json(listing());
     if (u.includes('/users/Devansh-tcet/repos')) return json([]);
-    if (u.endsWith('/languages')) return json(u.includes('beta') ? { Python: 500 } : { JavaScript: 500 });
-    if (u.includes('/git/trees/')) return json({ tree: u.includes('beta') ? [{ type: 'blob', path: 'requirements.txt' }, { type: 'blob', path: 'app.py' }] : [{ type: 'blob', path: 'index.js' }] });
+    if (u.endsWith('/languages')) return json(u.includes('beta') ? { Python: 50000 } : u.includes('dread') ? { 'C#': 400000, ShaderLab: 30000 } : u.includes('stub') ? {} : { JavaScript: 50000 });
+    if (u.includes('/git/trees/')) return json({ tree: u.includes('beta') ? [{ type: 'blob', path: 'requirements.txt' }, { type: 'blob', path: 'app.py' }] : u.includes('dread') ? [{ type: 'blob', path: 'ProjectSettings/ProjectVersion.txt' }, { type: 'blob', path: 'Assets/Game/Player.cs' }] : [{ type: 'blob', path: 'index.js' }] });
     if (u.includes('/contents/requirements.txt')) return new Response('fastapi\npandas\n', { status: 200 });
     if (u.includes('/readme')) return new Response('# readme', { status: 200 });
     if (u.includes('/commits')) return json([{ commit: { committer: { date: '2026-12-05T00:00:00Z' } } }]);
@@ -51,21 +51,35 @@ async function withGitHub(listing, fn) {
   }
 }
 
-test('a new repository tagged "portfolio" is discovered; untagged ones are not', async () => {
-  let repos = [repo('alpha', { topics: ['portfolio'] }), repo('scratch-test')];
+test('auto mode: a new repository appears with its detected skills; forks, profile repo and hidden repos do not', async () => {
+  let repos = [repo('alpha'), repo('Devansh-techn'), repo('fork-x', { fork: true }), repo('secret', { topics: ['portfolio-hide'] })];
   await withGitHub(() => repos, async () => {
     const { data: before } = await build();
     assert.deepEqual(before.projects.map(p => p.name), ['alpha']);
-    repos = [...repos, repo('beta', { topics: ['portfolio'], created_at: '2026-12-04T00:00:00Z' })];
-    const { data: after, suggestions } = await build(before);
+    repos = [...repos, repo('beta', { created_at: '2026-12-04T00:00:00Z' })];
+    const { data: after } = await build(before);
     assert.deepEqual(after.projects.map(p => p.name).sort(), ['alpha', 'beta']);
-    assert.ok(!after.projects.some(p => p.name === 'scratch-test'));
-    // detected skills are suggestions only, never published as facts
-    assert.ok(suggestions.beta.detected.Python && suggestions.beta.pendingReview.includes('Python'));
-    assert.deepEqual(after.projects.find(p => p.name === 'beta').skills, {});
-    assert.deepEqual(after.skills.Python.projects, []);
-    assert.equal(after.projects.find(p => p.name === 'beta').verified, false);
+    const beta = after.projects.find(p => p.name === 'beta');
+    assert.match(beta.skills.Python, /^Found in the code: Python is \d+% of the code/);
+    assert.ok(after.skills.Python.projects.includes('beta'));
+    assert.equal(beta.verified, false);
+    assert.equal(beta.overview, 'beta desc');
   });
+});
+
+test('topic mode: only repos tagged "portfolio" are published and detected skills stay suggestions', async () => {
+  const { readFile, writeFile } = await import('node:fs/promises');
+  const f = new URL('../data/skills-map.json', import.meta.url);
+  const orig = await readFile(f, 'utf8');
+  await writeFile(f, JSON.stringify({ ...JSON.parse(orig), mode: 'topic' }));
+  try {
+    await withGitHub(() => [repo('alpha', { topics: ['portfolio'] }), repo('scratch-test')], async () => {
+      const { data, suggestions } = await build();
+      assert.deepEqual(data.projects.map(p => p.name), ['alpha']);
+      assert.deepEqual(data.projects[0].skills, {});
+      assert.ok(Object.keys(suggestions.alpha.detected).length);
+    });
+  } finally { await writeFile(f, orig); }
 });
 
 test('curated descriptions and skill mappings are never overwritten by GitHub data', async () => {
@@ -77,7 +91,7 @@ test('curated descriptions and skill mappings are never overwritten by GitHub da
     assert.equal(p.overview, c.overview);
     assert.equal(p.title, c.title);
     assert.equal(p.homepage, c.homepage);
-    assert.deepEqual(p.skills, c.skills);
+    for (const [k, v] of Object.entries(c.skills)) assert.equal(p.skills[k], v);
     assert.equal(p.verified, true);
     for (const s of Object.keys(c.skills)) assert.ok(data.skills[s].projects.includes('Devansh-techn.github.io'), s);
   });
@@ -94,11 +108,29 @@ test('the published data file never contains credentials', async () => {
   assert.ok(!/gh[pousr]_[A-Za-z0-9]{20,}|github_pat_|Authorization|Bearer /.test(txt));
 });
 
-test('private repositories never leak file paths into the committed suggestions file', async () => {
+test('private repositories never leak file paths into the committed files', async () => {
   await withGitHub(() => [repo('beta', { topics: ['portfolio'], private: true })], async () => {
-    const { suggestions } = await build();
-    const txt = JSON.stringify(suggestions);
+    const { suggestions, data } = await build();
+    const txt = JSON.stringify(suggestions) + JSON.stringify(data);
     assert.ok(suggestions.beta.detected.Python);
     assert.ok(!txt.includes('app.py') && !txt.includes('requirements.txt'));
   });
+});
+
+test('accuracy: a Unity/C# repo gets C# and Unity skills; empty placeholder repos are skipped; status comes from activity', async () => {
+  const recent = new Date(Date.now() - 3 * 864e5).toISOString();
+  await withGitHub(() => [repo('dread'), repo('stub'), repo('old', { archived: true })], async () => {
+    const { data } = await build();
+    assert.deepEqual(data.projects.map(p => p.name).sort(), ['dread', 'old']);
+    const d = data.projects.find(p => p.name === 'dread');
+    assert.ok(d.skills['C#'] && d.skills.Unity, JSON.stringify(d.skills));
+    assert.ok(!d.skills.ShaderLab);
+    assert.equal(data.skills['C#'].auto, true);
+    assert.equal(data.skills.Unity.category, 'Tools');
+    assert.ok(!('TypeScript' in data.skills), 'extra skills with no projects are omitted');
+    assert.equal(data.projects.find(p => p.name === 'old').status, 'Archived');
+  });
+  const { autoStatus } = await import('../scripts/sync-github.mjs');
+  assert.equal(autoStatus({}, recent), 'Active');
+  assert.equal(autoStatus({}, '2020-01-01T00:00:00Z'), '');
 });

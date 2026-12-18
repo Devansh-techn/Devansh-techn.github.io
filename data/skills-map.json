@@ -1,5 +1,5 @@
 {
-  "_comment": "Detection rules. Repository analysis only SUGGESTS skills (written to data/skill-suggestions.json). Published skills come from data/projects.curated.json.",
+  "_comment": "Skill detection rules for scripts/sync-github.mjs. mode 'auto': every non-fork repo owned by the listed accounts is published (except the profile README repo, excludeRepos, repos tagged 'portfolio-hide', or curated entries with publish:false). Skills detected from languages, dependencies and files are published with the evidence as the usage text; curated text in data/projects.curated.json always wins. mode 'topic': only repos tagged 'portfolio' or curated are published and detected skills are only suggestions. Skills marked extra:true are not on the fixed skill list; they appear on the site only once a published repo uses them, as do languages found by autoLanguageSkills. minSkillShare: share of a repo's code a language needs before it counts as a skill; minCodeBytes: repos with less code are treated as placeholders and skipped; activeDays: commits within this many days mark a project Active.",
   "accounts": [
     "Devansh-techn",
     "Devansh-tcet"
@@ -203,6 +203,64 @@
       "files": [
         "(^|/)(serverless\\.ya?ml|cdk\\.json|samconfig\\.toml|template\\.ya?ml)$"
       ]
+    },
+    "TypeScript": {
+      "intro": "Typed JavaScript for larger front ends and services.",
+      "category": "Programming",
+      "extra": true,
+      "languages": [
+        "TypeScript"
+      ]
+    },
+    "C#": {
+      "intro": "Game and application code in C#.",
+      "category": "Programming",
+      "extra": true,
+      "languages": [
+        "C#"
+      ]
+    },
+    "Unity": {
+      "intro": "Real-time 3D games built in the Unity engine.",
+      "category": "Tools",
+      "extra": true,
+      "files": [
+        "(^|/)ProjectSettings/ProjectVersion\\.txt$"
+      ]
     }
+  },
+  "mode": "auto",
+  "hideTopic": "portfolio-hide",
+  "minSkillShare": 0.08,
+  "minCodeBytes": 2000,
+  "activeDays": 60,
+  "autoLanguageSkills": {
+    "minShare": 0.15,
+    "minBytes": 5000,
+    "category": "Programming",
+    "ignore": [
+      "ShaderLab",
+      "HLSL",
+      "GLSL",
+      "Dockerfile",
+      "Makefile",
+      "Batchfile",
+      "Procfile",
+      "PowerShell",
+      "Shell",
+      "CMake",
+      "Roff",
+      "TeX",
+      "Mathematica",
+      "Jupyter Notebook",
+      "SCSS",
+      "Less",
+      "Vue",
+      "Svelte",
+      "Astro",
+      "MDX",
+      "Markdown",
+      "TypeScript"
+    ]
   }
 }
