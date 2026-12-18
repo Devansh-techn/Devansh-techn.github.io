@@ -1,5 +1,5 @@
 {
-  "_comment": "Detection rules. Repository analysis only SUGGESTS skills (written to data/skill-suggestions.json). Published skills come from data/projects.curated.json.",
+  "_comment": "Skill detection rules for scripts/sync-github.mjs. mode 'auto': every non-fork repo owned by the listed accounts is published (except the profile README repo, excludeRepos, repos tagged 'portfolio-hide', or curated entries with publish:false). Skills detected from languages, dependencies and files are published with the evidence as the usage text; curated text in data/projects.curated.json always wins. mode 'topic': only repos tagged 'portfolio' or curated are published and detected skills are only suggestions.",
   "accounts": [
     "Devansh-techn",
     "Devansh-tcet"
@@ -204,5 +204,7 @@
         "(^|/)(serverless\\.ya?ml|cdk\\.json|samconfig\\.toml|template\\.ya?ml)$"
       ]
     }
-  }
+  },
+  "mode": "auto",
+  "hideTopic": "portfolio-hide"
 }

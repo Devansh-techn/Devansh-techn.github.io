@@ -907,7 +907,7 @@ const visual=p=>{const badge=`<div class="cs-badge">${p.status?`<span class="${/
  return `<div class="cs-frame"><div class="cs-mono">${esc(p.title.replace(/[^A-Za-z0-9 ]/g,' ').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase())}</div>${badge}</div>`};
 const caseRow=(p,n)=>{const word=n.split(/[\s&]+/)[0].toLowerCase();
  return `<article class="cs" aria-label="${esc(p.title)}"><div class="cs-v" data-in="v">${visual(p)}</div><div class="cs-t">
- <p class="cs-meta" data-in>${p.status?`<span>${esc(p.status)}</span><b></b>`:''}<span>Updated ${esc(fmtD(p.updatedAt))}</span></p>
+ <p class="cs-meta" data-in>${p.status?`<span>${esc(p.status)}</span><b></b>`:''}${p.verified?'':'<span>Synced from GitHub</span><b></b>'}<span>Updated ${esc(fmtD(p.updatedAt))}</span></p>
  <h3 data-in>${esc(p.title)}</h3><p class="cs-ov" data-in>${esc(p.overview)}</p>
  <div class="cs-use" data-in><h4>How ${esc(n)} is used</h4><p>${esc(p.skills[n])}</p></div>
  ${p.problem||p.implementation?`<div class="cs-pi" data-in>${p.problem?`<div><h4>Problem</h4><p>${esc(p.problem)}</p></div>`:''}${p.implementation?`<div><h4>What I built</h4><p>${esc(p.implementation)}</p></div>`:''}</div>`:''}

@@ -8,8 +8,11 @@
  *   3. Repository analysis          languages, dependency manifests and file paths. Only SUGGESTS skills; the
  *                                   suggestions go to data/skill-suggestions.json for review and are not published.
  *
- * Eligibility: a repository is published only if it carries the `portfolio` topic or has a curated entry
- * (that entry is the explicit approval). Forks are skipped unless curated. `"publish": false` hides a project.
+ * Eligibility (skills-map.json "mode"):
+ *   auto  (default) every non-fork repo of the listed accounts is published, except the profile README repo,
+ *         excludeRepos, repos tagged with hideTopic, and curated entries with "publish": false. Detected skills
+ *         are published with their evidence as the usage text, so new or updated repos appear without manual work.
+ *   topic only repos tagged `portfolio` or curated are published; detected skills are suggestions only.
  *
  * Env: SYNC_TOKEN (optional, can read private repos) · GITHUB_TOKEN (public) · REPOS="owner/name,…" (local testing)
  */
@@ -169,9 +172,16 @@ async function analyse(map, r) {
   };
 }
 
-/** Merge: curated content wins; GitHub supplies metadata; detection never publishes skills by itself. */
-export function mergeProject(repo, analysis, curated) {
+/** Plain-language usage line built only from what was found in the repo. Private repos never expose paths. */
+export function usageText(evidence, isPrivate) {
+  if (isPrivate) return 'Detected automatically in this private repository (languages, dependencies or files).';
+  return 'Detected automatically: ' + evidence.join('; ') + '.';
+}
+
+/** Merge: curated content wins; GitHub supplies metadata; in auto mode detected skills fill the gaps. */
+export function mergeProject(repo, analysis, curated, autoSkills = false) {
   const c = curated || {};
+  const auto = autoSkills ? Object.fromEntries(Object.entries(analysis.detected || {}).map(([k, ev]) => [k, usageText(ev, repo.private)])) : {};
   return {
     name: repo.name,
     title: c.title || repo.name,
@@ -188,7 +198,7 @@ export function mergeProject(repo, analysis, curated) {
     topics: repo.topics || [],
     updatedAt: analysis.updatedAt,
     verified: Boolean(curated),
-    skills: { ...(c.skills || {}) },
+    skills: { ...(c.curatedOnly ? {} : auto), ...(c.skills || {}) },
   };
 }
 
@@ -202,12 +212,15 @@ export async function build(prev = null) {
     const ck = findKey(curated, r.name);
     const c = ck ? curated[ck] : null;
     if (c?.publish === false) continue;
-    const tagged = (r.topics || []).map(t => t.toLowerCase()).includes(map.topic);
-    if (!c && !tagged) continue; // not approved for the portfolio
+    const topics = (r.topics || []).map(t => t.toLowerCase());
+    if (!c && topics.includes(map.hideTopic || 'portfolio-hide')) continue;
     if (!c && r.fork) continue;  // forks need an explicit curated entry
+    if (!c && r.name.toLowerCase() === (r.owner?.login || '').toLowerCase()) continue; // profile README repo
+    if (!c && (map.excludeRepos || []).some(x => x.toLowerCase() === r.name.toLowerCase())) continue;
+    if (!c && map.mode === 'topic' && !topics.includes(map.topic)) continue; // not approved for the portfolio
     try {
       const a = await analyse(map, r);
-      projects.push(mergeProject(r, a, c));
+      projects.push(mergeProject(r, a, c, map.mode !== 'topic'));
       // This file is committed to a public repo: never write a private repo's file paths or sizes into it.
       const detected = r.private ? Object.fromEntries(Object.keys(a.detected).map(k => [k, ['private repository: evidence withheld']])) : a.detected;
       suggestions[r.name] = { curated: Boolean(c), private: Boolean(r.private), detected, pendingReview: Object.keys(a.detected).filter(s => !(c?.skills || {})[s]) };
