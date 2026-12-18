@@ -10,9 +10,25 @@
         "JavaScript is 17% of the code (27 KB), e.g. src/main.jsx, script.js, vite.config.js"
       ],
       "Git & GitHub": [
-        "Files: .github/workflows/deploy.yml, .github/workflows/sync-github.yml"
+        "Includes .github/workflows/deploy.yml, .github/workflows/sync-github.yml"
       ]
     },
     "pendingReview": []
+  },
+  "DREADFALL": {
+    "curated": false,
+    "private": false,
+    "detected": {
+      "C#": [
+        "C# is 92% of the code (1.2 MB), e.g. Assets/Editor/BuildDemoScenes.cs, Assets/Editor/CreateRoguelitePrototype.cs, Assets/Editor/DifficultyServerLauncher.cs"
+      ],
+      "Unity": [
+        "Includes ProjectSettings/ProjectVersion.txt"
+      ]
+    },
+    "pendingReview": [
+      "C#",
+      "Unity"
+    ]
   }
 }
