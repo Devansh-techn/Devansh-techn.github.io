@@ -578,6 +578,7 @@ dialog[open]{animation:dlg .55s var(--ease)}
    pills FLIP into a sticky rail, the chosen pill morphs into the title (shared element),
    projects enter on a spring; everything else in the page steps back. */
 .sx .skb{font:inherit;border:0;color:inherit;cursor:pointer}
+.sx .skb.auto{box-shadow:inset 0 0 0 1px rgba(23,25,28,.22);background:transparent}.sx .skb.auto i{display:none}
 .sx .skb:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
 .sx .skb[aria-pressed=true]{background:var(--ink);color:var(--lt)}
 .sx .skb[aria-pressed=true] i b.f{background:var(--coral)}
@@ -884,7 +885,7 @@ document.addEventListener('click',e=>{const d=e.target.closest('[data-doc]');if(
 
 /* ---------- skill explorer (data: data/projects.json, curated + synced from GitHub) ---------- */
 const skSec=$('#skills'),skG=$('#skG'),skx=$('#skx'),skxList=$('#skxList'),skxTitle=$('#skxTitle'),skHead=$('#skHead');
-const slug=s=>s.toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const slug=s=>s.toLowerCase().replace(/#/g,'sharp').replace(/\+/g,'plus').replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const SKILL_CAT=Object.fromEntries(SKILLS.flatMap(([c,s])=>s.map(([n])=>[n,c])));
 const BY_SLUG=Object.fromEntries(Object.keys(SKILL_CAT).map(n=>[slug(n),n]));
 /* spring physics → CSS linear() easing (falls back to the site's standard curve) */
@@ -893,7 +894,12 @@ const spring=(k,c)=>{let x=0,v=0,t=0;const dt=1/120,pts=[];while(t<3){const a=-k
  return{dur:Math.round(t*1000),ease:CSS.supports('animation-timing-function','linear(0, 1)')?`linear(${s.join(',')})`:'cubic-bezier(.2,.8,.2,1)'}};
 const SPR=spring(170,20),SOFT=spring(110,17),EASE='cubic-bezier(.2,.8,.2,1)';
 let PD=null,pdLoad=null,skCur=null,savedY=0,skPushed=false,pendingSrc=null,busy=false;
-const loadPD=()=>pdLoad||(pdLoad=fetch('data/projects.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>PD=d).catch(e=>{pdLoad=null;throw e}));
+const loadPD=()=>pdLoad||(pdLoad=fetch('data/projects.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{PD=d;addAutoSkills();return d}).catch(e=>{pdLoad=null;throw e}));
+/* skills found in my repos that are not on the hand-made list: added as pills without proficiency bars */
+function addAutoSkills(){for(const [n,v] of Object.entries(PD?.skills||{})){if(!v.auto||SKILL_CAT[n]||!v.projects?.length)continue;
+ const cat=[...$$('#skG .sc')].find(c=>c.querySelector('h3')?.textContent===v.category)||$$('#skG .sc').pop();if(!cat)continue;
+ cat.querySelector('.sx').insertAdjacentHTML('beforeend',`<button type="button" class="skb auto" data-skill="${esc(n)}" aria-pressed="false" title="Found in my GitHub repositories · see where it is used">${esc(n)}<i></i></button>`);
+ SKILL_CAT[n]=cat.querySelector('h3').textContent;BY_SLUG[slug(n)]=n}}
 const pills=()=>$$('#skG .skb');
 const rects=els=>els.map(e=>e.getBoundingClientRect());
 const flip=(els,first,{stagger=0,sp=SPR}={})=>{if(RM)return;const last=rects(els);els.forEach((el,i)=>{const f=first[i],l=last[i];if(!f||!l)return;const dx=f.left-l.left,dy=f.top-l.top;if(Math.abs(dx)<.5&&Math.abs(dy)<.5)return;el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:'none'}],{duration:sp.dur,easing:sp.ease,delay:Math.min(i*stagger,260)})})};
@@ -963,7 +969,7 @@ if('requestIdleCallback' in window)requestIdleCallback(()=>loadPD().catch(()=>{}
 
 /* ---------- hash / 404 ---------- */
 const SECT=['home','about','wealthfolio','work','experience','credentials','skills','terminal','contact','main'];
-const route=()=>{const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith('skill-')&&BY_SLUG[h.slice(6)]){$('#e404').classList.remove('show');const n=BY_SLUG[h.slice(6)];if(n!==skCur)openSkill(n,pendingSrc||$$('#skG .skb').find(b=>b.dataset.skill===n));pendingSrc=null;return}if(skCur){skPushed=false;closeSkill()}$('#e404').classList.toggle('show',!!h&&!SECT.includes(h))};
+const route=()=>{const h=decodeURIComponent(location.hash.slice(1));if(h.startsWith('skill-')&&!BY_SLUG[h.slice(6)]&&!PD){loadPD().then(route,()=>{});return}if(h.startsWith('skill-')&&BY_SLUG[h.slice(6)]){$('#e404').classList.remove('show');const n=BY_SLUG[h.slice(6)];if(n!==skCur)openSkill(n,pendingSrc||$$('#skG .skb').find(b=>b.dataset.skill===n));pendingSrc=null;return}if(skCur){skPushed=false;closeSkill()}$('#e404').classList.toggle('show',!!h&&!SECT.includes(h))};
 addEventListener('hashchange',route);route();$('#e4h').onclick=()=>$('#e404').classList.remove('show');
 
 /* ---------- nav ---------- */
