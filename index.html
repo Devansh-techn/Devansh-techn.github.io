@@ -819,19 +819,19 @@ const D_FS={id:'fs',W:900,H:690,title:'PLANNED ARCHITECTURE',alt:'FinSight plann
   {id:'n9',x:40,y:566,w:820,h:50,t:'AI RESEARCH ASSISTANT',s:'explains trends · flags anomalies · drafts commentary — never does the maths',dash:1}],
  edges:[{f:'n1',t:'n2',d:'h',l:'parse'},{f:'n2',t:'n3',d:'h'},{f:'n3',t:'n5',ox:0,tx:140},{pts:[[700,134],[700,170],[235,170],[235,200]]},{f:'n4',t:'n6',tx:-175},{f:'n5',t:'n6',tx:175},{f:'n6',t:'n7',tx:0,ox:-175,l:'target price',lp:[260,430],hl:1},{f:'n6',t:'n8',ox:175},{pts:[[450,566],[450,544],[235,544],[235,522]],dash:1}]};
 
-const D_AQB={id:'aqb',W:900,H:500,title:'NODE.JS · EXPRESS · OLLAMA (LOCAL)',alt:'DREADFALL adaptive-difficulty backend architecture and API data flow',foot:'LOCAL-ONLY · VALIDATED & CLAMPED (0.7–1.4) · NEUTRAL {1,1} FALLBACK GUARANTEED',
- groups:[{x:30,y:64,w:390,h:360,l:'UNITY CLIENT · C#'},{x:480,y:64,w:390,h:360,l:'NODE BACKEND · 127.0.0.1:5050'}],
- nodes:[{id:'ub',x:50,y:96,w:350,h:50,t:'Expedition ends',s:'death or extraction → builds ExpeditionSummary'},
-  {id:'ua',x:50,y:170,w:350,h:60,t:'DifficultyApi.cs',s:'UnityWebRequestAsyncOperation · Update() watchdog · request-id guard',hl:1},
-  {id:'uc',x:50,y:280,w:350,h:50,t:'Apply next run',s:'enemyCountMult · hazardDensityMult'},
-  {id:'ud',x:50,y:350,w:350,h:50,t:'Neutral fallback',s:'{1,1} on timeout (15s) or connection error',dash:1},
-  {id:'sb0',x:500,y:96,w:350,h:40,t:'EXPRESS SERVER',s:'local only · zero-cost · no cloud inference',hl:1,big:1},
-  {id:'sa',x:500,y:146,w:350,h:50,t:'/api/difficulty',s:'receives stats JSON',ch:['POST']},
-  {id:'sb',x:500,y:206,w:350,h:50,t:'buildPrompt(stats)',s:'fixed template + JSON.stringify(stats)'},
-  {id:'sc',x:500,y:266,w:350,h:50,t:'Ollama /api/generate',s:'phi3.5:3.8b-mini-instruct-q4_K_M · format:"json"',hl:1},
-  {id:'sd',x:500,y:326,w:350,h:50,t:'validate(parsed)',s:'clamp 0.7–1.4 · malformed → reject'}],
- edges:[{f:'ub',t:'ua'},{f:'ua',t:'sa',d:'h',l:'POST stats JSON',lp:[425,166]},{f:'sa',t:'sb'},{f:'sb',t:'sc',l:'prompt',hl:1},{f:'sc',t:'sd',l:'raw model JSON'},
-  {f:'sd',t:'ua',d:'h',l:'validated mult',hl:1,lp:[420,346]},{f:'ua',t:'uc',l:'on success',hl:1},{f:'ua',t:'ud',l:'on failure',dash:1}]};
+const D_AQB={id:'aqb',W:900,H:680,title:'NODE.JS · EXPRESS · OLLAMA (LOCAL)',alt:'DREADFALL adaptive-difficulty backend architecture and API data flow',foot:'LOCAL-ONLY · VALIDATED & CLAMPED (0.7–1.4) · NEUTRAL {1,1} FALLBACK GUARANTEED',
+ groups:[{x:40,y:64,w:380,h:514,l:'UNITY CLIENT · C#'},{x:480,y:64,w:380,h:514,l:'NODE BACKEND · 127.0.0.1:5050'}],
+ nodes:[{id:'ub',x:60,y:100,w:340,h:62,t:'Expedition ends',s:'death or extraction → builds summary'},
+  {id:'ua',x:60,y:188,w:340,h:78,t:'DifficultyApi.cs',s:'UnityWebRequest async · watchdog · guard',hl:1},
+  {id:'uc',x:60,y:330,w:340,h:62,t:'Apply next run',s:'enemyCountMult · hazardDensityMult'},
+  {id:'ud',x:60,y:440,w:340,h:62,t:'Neutral fallback',s:'{1,1} on timeout (15s) or error',dash:1},
+  {id:'sb0',x:500,y:100,w:340,h:46,t:'EXPRESS SERVER',s:'local only · zero-cost · no cloud',hl:1,big:1},
+  {id:'sa',x:500,y:168,w:340,h:78,t:'/api/difficulty',s:'receives stats JSON',ch:['POST']},
+  {id:'sb',x:500,y:288,w:340,h:62,t:'buildPrompt(stats)',s:'fixed template + stringify(stats)'},
+  {id:'sc',x:500,y:392,w:340,h:62,t:'Ollama /api/generate',s:'phi3.5:3.8b-mini-instruct',hl:1},
+  {id:'sd',x:500,y:496,w:340,h:62,t:'validate(parsed)',s:'clamp 0.7–1.4 · reject malformed'}],
+ edges:[{f:'ub',t:'ua'},{f:'ua',t:'sa',d:'h',l:'request',lp:[450,217]},{f:'sa',t:'sb'},{f:'sb',t:'sc',l:'prompt',hl:1},{f:'sc',t:'sd',l:'raw JSON'},
+  {f:'sd',t:'ua',d:'h',l:'result',hl:1,lp:[450,460]},{f:'ua',t:'uc',l:'on success',hl:1},{f:'ua',t:'ud',l:'on failure',dash:1}]};
 
 const C={ink:'#17191c',st:'#929da7',st2:'rgba(23,25,28,.2)',co:'#ff4b32',pa:'#f3f4f6',w:'#eef0f2'};
 const ART={
