@@ -775,8 +775,8 @@ const DG=(d)=>{const N={};(d.nodes||[]).forEach(n=>N[n.id]=n);
  o+=`<path d="M26 ${d.H-50}H${d.W-26}" stroke="rgba(146,157,167,.22)"/><text x="26" y="${d.H-22}" font-family="${F}" font-size="13" font-weight="700" letter-spacing="1.5" fill="#eef0f2">${d.foot}</text></svg>`;
  return o};
 
-const D_WF={id:'wf',W:1200,H:880,title:'REACT · SUPABASE · PYTHON',alt:'WealthFolio system architecture',foot:'WEALTHFOLIO → SUPABASE POSTGRES · EDGE FUNCTIONS · ML',
- groups:[{x:30,y:138,w:1140,h:112,l:'APP SHELL · AUTH'},{x:30,y:298,w:300,h:280,l:'PLANNING'},{x:350,y:298,w:500,h:280,l:'PORTFOLIO DATA · VALUATION'},{x:870,y:298,w:300,h:280,l:'MARKET DATA · SCREENER'},{x:30,y:626,w:400,h:150,l:'ML INTELLIGENCE · PYTHON'},{x:450,y:626,w:720,h:150,l:'SUPABASE BACKEND'}],
+const D_WF={id:'wf',W:1200,H:1010,title:'REACT · SUPABASE · PYTHON',alt:'WealthFolio system architecture',foot:'WEALTHFOLIO → SUPABASE POSTGRES · 14 EDGE FUNCTIONS, REGULATION-GATED · ML REGISTRY',
+ groups:[{x:30,y:138,w:1140,h:112,l:'APP SHELL · AUTH'},{x:30,y:298,w:300,h:280,l:'PLANNING'},{x:350,y:298,w:500,h:280,l:'PORTFOLIO DATA · VALUATION'},{x:870,y:298,w:300,h:280,l:'MARKET DATA · SCREENER'},{x:30,y:626,w:400,h:150,l:'ML INTELLIGENCE · PYTHON'},{x:450,y:626,w:720,h:280,l:'SUPABASE BACKEND · 14 EDGE FUNCTIONS'}],
  nodes:[{id:'user',x:490,y:58,w:220,h:44,t:'WEALTHFOLIO USER',type:'pill'},
   {id:'auth',x:50,y:178,w:200,h:54,t:'AuthPages.jsx',s:'sign in · sign up'},{id:'ctx',x:275,y:178,w:200,h:54,t:'AuthContext.jsx',s:'session'},{id:'app',x:500,y:178,w:200,h:54,t:'App.jsx',s:'router · providers',hl:1},{id:'fb',x:725,y:178,w:200,h:54,t:'Feedback.jsx',s:'in-app feedback'},{id:'pwa',x:950,y:178,w:200,h:54,t:'platform.js',s:'PWA install'},
   {id:'goals',x:50,y:338,w:260,h:54,t:'Goals.jsx',s:'goal-based planning'},{id:'bud',x:50,y:416,w:260,h:54,t:'Budget.jsx',s:'monthly budget'},{id:'loan',x:50,y:494,w:260,h:54,t:'Loans.jsx',s:'loan tracking'},
@@ -787,7 +787,7 @@ const D_WF={id:'wf',W:1200,H:880,title:'REACT · SUPABASE · PYTHON',alt:'Wealth
   {id:'sc',x:890,y:338,w:260,h:54,t:'Screener.jsx',s:'AI stock screener'},{id:'scr',x:890,y:416,w:260,h:54,t:'scoring.js',s:'transparent rule score'},{id:'md',x:890,y:494,w:260,h:54,t:'Market data service',s:'quotes · history'},
   {id:'tr',x:50,y:664,w:175,h:46,t:'train.py',s:'model training'},{id:'cf',x:235,y:664,w:175,h:46,t:'config.py',s:'ML config'},{id:'sy',x:50,y:720,w:360,h:42,t:'supabase_sync.py',s:'pushes predictions'},
   {id:'pg',x:470,y:662,w:200,h:96,t:'Postgres + Auth',s:'RLS on every table',type:'db',hl:1},
-  {id:'e1',x:690,y:664,w:150,h:46,t:'market-data',s:'Edge function'},{id:'e2',x:850,y:664,w:150,h:46,t:'explain-stock',s:'Edge function'},{id:'e3',x:1010,y:664,w:145,h:46,t:'ml-predictions',s:'Edge function'},{id:'cors',x:690,y:720,w:150,h:40,t:'cors.ts',s:'shared guard'}],
+  {id:'e1',x:690,y:664,w:150,h:46,t:'market-data',s:'Edge function'},{id:'e2',x:850,y:664,w:150,h:46,t:'explain-stock',s:'Edge function'},{id:'e3',x:1010,y:664,w:145,h:46,t:'ml-predictions',s:'Edge function'},{id:'e4',x:690,y:724,w:150,h:46,t:'screener-metrics',s:'regulatory-gated'},{id:'e4b',x:850,y:724,w:220,h:46,t:'market-context',s:'regulatory-gated · FII/DII'},{id:'e5',x:690,y:784,w:470,h:46,t:'daily-scan · journal · trade-desk · news-desk · chart-model',s:'cron + vault secret only, not client-callable',dash:1},{id:'cors',x:690,y:844,w:150,h:40,t:'cors.ts',s:'guards row above'}],
  edges:[{f:'user',t:'app',l:'opens app'},{f:'auth',t:'ctx',d:'h'},
   {f:'app',t:'goals',ox:-40,my:268,l:'routes planning',lp:[300,268]},{f:'app',t:'dc',ox:-10,my:284,l:'provides data',lp:[530,284],hl:1},
   {pts:[[340,232],[340,600],[530,600],[530,662]],l:'Supabase Auth',lp:[420,600]},
@@ -795,7 +795,7 @@ const D_WF={id:'wf',W:1200,H:880,title:'REACT · SUPABASE · PYTHON',alt:'Wealth
   {f:'up',t:'md',d:'h',mx:860,l:'quotes',lp:[860,440]},{f:'sc',t:'scr'},
   {f:'md',t:'e1',my:608,l:'calls Edge fn',lp:[860,608]},
   {pts:[[1150,365],[1162,365],[1162,640],[925,640],[925,664]],l:'explain',lp:[1080,640]},
-  {pts:[[230,762],[230,812],[1082,812],[1082,710]],l:'syncs predictions',lp:[656,812],dash:1},{f:'e1',t:'cors'}]};
+  {pts:[[230,762],[230,935],[820,935],[820,884]],l:'syncs predictions',lp:[525,935],dash:1},{f:'e1',t:'cors'},{pts:[[950,470],[950,724]],l:'raw data',lp:[985,600]},{pts:[[670,735],[690,735],[690,784]],l:'pg_cron',lp:[650,760],dash:1}]};
 
 const D_DP={id:'dp',W:900,H:720,title:'FASTAPI · PYTHON 3.14',alt:'DivyaPath system architecture',foot:'JWT-SECURED FASTAPI → SQLITE · 19/19 TESTS',
  nodes:[{id:'cl',x:40,y:64,w:300,h:70,t:'CLIENT',s:'React 19 · Vite 8 · Leaflet',ic:1,big:1},{id:'au',x:540,y:64,w:320,h:70,t:'/api/auth',s:'register · login · PBKDF2',ch:['POST']},
