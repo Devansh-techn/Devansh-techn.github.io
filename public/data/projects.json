@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T00:57:46.610Z",
+  "generatedAt": "2026-12-26T01:04:19.565Z",
   "accounts": [
     "Devansh-techn",
     "Devansh-tcet"
@@ -27,12 +27,47 @@
       "homepage": "https://devansh-techn.github.io",
       "private": false,
       "topics": [],
-      "updatedAt": "2026-12-26T00:06:33Z",
+      "updatedAt": "2026-12-26T00:57:46Z",
       "verified": true,
       "skills": {
         "HTML & CSS": "Every section is hand-built: a three-colour design system, editorial typography, responsive layouts down to 320 px wide, and CSS animations for the loader, ticker and scroll reveals.",
         "JavaScript": "Vanilla JavaScript draws the canvas hero chart and the SVG architecture diagrams, runs the hover previews and the Ctrl K command menu, and choreographs this skill explorer's shared-element transitions.",
         "Git & GitHub": "Two GitHub Actions workflows: one builds and deploys the site to GitHub Pages, the other analyses repositories every hour, commits refreshed project data and starts the deploy."
+      }
+    },
+    {
+      "name": "CompThesis",
+      "title": "CompThesis",
+      "status": "Active",
+      "overview": "Equity research for Indian listed companies: filings in, an auditable financial model and valuation out, with a formula-driven Excel workbook, a PDF research report and a web app on top. Live at .",
+      "problem": "",
+      "implementation": "",
+      "stack": [
+        "Python",
+        "TypeScript",
+        "CSS",
+        "FastAPI",
+        "Uvicorn",
+        "pytest",
+        "React",
+        "Vite"
+      ],
+      "image": "",
+      "imageFit": "",
+      "url": "https://github.com/Devansh-techn/CompThesis",
+      "homepage": "https://comp-thesis.vercel.app",
+      "private": false,
+      "topics": [],
+      "updatedAt": "2026-12-25T17:38:15Z",
+      "verified": false,
+      "skills": {
+        "Python": "Found in the code: Python is 75% of the code (843 KB), e.g. api/accounts.py, api/app.py, api/usage.py.",
+        "Data Analysis": "Found in the code: Depends on matplotlib.",
+        "Financial Modeling": "Found in the code: Implemented in compthesis/forecast.py.",
+        "DCF Valuation": "Found in the code: Implemented in compthesis/valuation.py.",
+        "Excel": "Found in the code: Depends on openpyxl; includes data/asian_paints/ASIANPAINT_CompThesis_model.xlsx, data/hdfc_bank/HDFCBANK_CompThesis_model.xlsx, data/pidilite/PIDILITIND_CompThesis_model.xlsx.",
+        "Git & GitHub": "Found in the code: Includes .github/workflows/health.yml, .github/workflows/prices.yml.",
+        "TypeScript": "Found in the code: TypeScript is 18% of the code (207 KB), e.g. web/src/account.tsx, web/src/AccountPage.tsx, web/src/api.ts."
       }
     },
     {
@@ -88,7 +123,9 @@
   "skills": {
     "Python": {
       "intro": "A general-purpose language for back-end services, data pipelines and machine learning.",
-      "projects": []
+      "projects": [
+        "CompThesis"
+      ]
     },
     "HTML & CSS": {
       "intro": "The structure and styling layer of every web interface: layout, typography and responsive design.",
@@ -120,7 +157,9 @@
     },
     "Data Analysis": {
       "intro": "Cleaning, transforming and summarising data to answer questions with evidence.",
-      "projects": []
+      "projects": [
+        "CompThesis"
+      ]
     },
     "Generative AI": {
       "intro": "Large language models used to generate, explain and reason over text.",
@@ -144,7 +183,9 @@
     },
     "Financial Modeling": {
       "intro": "Building linked forecasts of a company's statements to test assumptions and outcomes.",
-      "projects": []
+      "projects": [
+        "CompThesis"
+      ]
     },
     "Equity Research": {
       "intro": "Analysing listed companies to form an investment view and a target price.",
@@ -152,7 +193,9 @@
     },
     "DCF Valuation": {
       "intro": "Valuing a business by discounting its expected future cash flows to today.",
-      "projects": []
+      "projects": [
+        "CompThesis"
+      ]
     },
     "Market Research": {
       "intro": "Studying markets, sectors and price data to understand trends and opportunities.",
@@ -160,12 +203,15 @@
     },
     "Excel": {
       "intro": "The analyst's workbench for models, schedules and quick analysis.",
-      "projects": []
+      "projects": [
+        "CompThesis"
+      ]
     },
     "Git & GitHub": {
       "intro": "Version control and collaboration, including automated GitHub Actions workflows.",
       "projects": [
         "Devansh-techn.github.io",
+        "CompThesis",
         "wealthfolio-android"
       ]
     },
@@ -180,6 +226,14 @@
     "AWS": {
       "intro": "Amazon's cloud platform for compute, storage and deployment.",
       "projects": []
+    },
+    "TypeScript": {
+      "intro": "Typed JavaScript for larger front ends and services.",
+      "projects": [
+        "CompThesis"
+      ],
+      "auto": true,
+      "category": "Programming"
     },
     "C#": {
       "intro": "Game and application code in C#.",

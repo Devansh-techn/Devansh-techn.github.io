@@ -1,4 +1,41 @@
 {
+  "CompThesis": {
+    "curated": false,
+    "private": false,
+    "detected": {
+      "Python": [
+        "Python is 75% of the code (843 KB), e.g. api/accounts.py, api/app.py, api/usage.py"
+      ],
+      "Data Analysis": [
+        "Depends on matplotlib"
+      ],
+      "Financial Modeling": [
+        "Implemented in compthesis/forecast.py"
+      ],
+      "DCF Valuation": [
+        "Implemented in compthesis/valuation.py"
+      ],
+      "Excel": [
+        "Depends on openpyxl",
+        "Includes data/asian_paints/ASIANPAINT_CompThesis_model.xlsx, data/hdfc_bank/HDFCBANK_CompThesis_model.xlsx, data/pidilite/PIDILITIND_CompThesis_model.xlsx"
+      ],
+      "Git & GitHub": [
+        "Includes .github/workflows/health.yml, .github/workflows/prices.yml"
+      ],
+      "TypeScript": [
+        "TypeScript is 18% of the code (207 KB), e.g. web/src/account.tsx, web/src/AccountPage.tsx, web/src/api.ts"
+      ]
+    },
+    "pendingReview": [
+      "Python",
+      "Data Analysis",
+      "Financial Modeling",
+      "DCF Valuation",
+      "Excel",
+      "Git & GitHub",
+      "TypeScript"
+    ]
+  },
   "Devansh-techn.github.io": {
     "curated": true,
     "private": false,
