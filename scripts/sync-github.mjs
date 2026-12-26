@@ -69,6 +69,7 @@ async function listRepos(map) {
       if (batch.length < 100) break;
     }
   }
+  console.log('DEBUG repos seen:', [...seen.values()].map(r=>r.full_name+(r.private?'(priv)':'')).join(', '));
   return [...seen.values()];
 }
 
