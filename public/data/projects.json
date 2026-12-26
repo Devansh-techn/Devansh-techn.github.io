@@ -1,40 +1,10 @@
 {
-  "generatedAt": "2026-12-26T01:04:19.565Z",
+  "generatedAt": "2026-12-26T06:00:05.213Z",
   "accounts": [
     "Devansh-techn",
     "Devansh-tcet"
   ],
   "projects": [
-    {
-      "name": "Devansh-techn.github.io",
-      "title": "Personal portfolio",
-      "status": "Live",
-      "overview": "This website: a light, finance-themed portfolio with an animated hero chart, generated architecture diagrams, a credentials viewer and this skill explorer.",
-      "problem": "A CV can list skills but cannot show where they were used. Recruiters need evidence they can check in a few clicks.",
-      "implementation": "A single hand-built HTML page with vanilla JavaScript, bundled by Vite and deployed to GitHub Pages by GitHub Actions. A scheduled workflow reads my repositories every hour and refreshes the project data behind this view.",
-      "stack": [
-        "HTML",
-        "CSS",
-        "JavaScript",
-        "Vite",
-        "Node.js",
-        "GitHub Actions",
-        "GitHub Pages"
-      ],
-      "image": "assets/shots/portfolio.webp",
-      "imageFit": "",
-      "url": "https://github.com/Devansh-techn/Devansh-techn.github.io",
-      "homepage": "https://devansh-techn.github.io",
-      "private": false,
-      "topics": [],
-      "updatedAt": "2026-12-26T00:57:46Z",
-      "verified": true,
-      "skills": {
-        "HTML & CSS": "Every section is hand-built: a three-colour design system, editorial typography, responsive layouts down to 320 px wide, and CSS animations for the loader, ticker and scroll reveals.",
-        "JavaScript": "Vanilla JavaScript draws the canvas hero chart and the SVG architecture diagrams, runs the hover previews and the Ctrl K command menu, and choreographs this skill explorer's shared-element transitions.",
-        "Git & GitHub": "Two GitHub Actions workflows: one builds and deploys the site to GitHub Pages, the other analyses repositories every hour, commits refreshed project data and starts the deploy."
-      }
-    },
     {
       "name": "CompThesis",
       "title": "CompThesis",
@@ -58,7 +28,7 @@
       "homepage": "https://comp-thesis.vercel.app",
       "private": false,
       "topics": [],
-      "updatedAt": "2026-12-25T17:38:15Z",
+      "updatedAt": "2026-12-26T02:45:06Z",
       "verified": false,
       "skills": {
         "Python": "Found in the code: Python is 75% of the code (843 KB), e.g. api/accounts.py, api/app.py, api/usage.py.",
@@ -68,6 +38,36 @@
         "Excel": "Found in the code: Depends on openpyxl; includes data/asian_paints/ASIANPAINT_CompThesis_model.xlsx, data/hdfc_bank/HDFCBANK_CompThesis_model.xlsx, data/pidilite/PIDILITIND_CompThesis_model.xlsx.",
         "Git & GitHub": "Found in the code: Includes .github/workflows/health.yml, .github/workflows/prices.yml.",
         "TypeScript": "Found in the code: TypeScript is 18% of the code (207 KB), e.g. web/src/account.tsx, web/src/AccountPage.tsx, web/src/api.ts."
+      }
+    },
+    {
+      "name": "Devansh-techn.github.io",
+      "title": "Personal portfolio",
+      "status": "Live",
+      "overview": "This website: a light, finance-themed portfolio with an animated hero chart, generated architecture diagrams, a credentials viewer and this skill explorer.",
+      "problem": "A CV can list skills but cannot show where they were used. Recruiters need evidence they can check in a few clicks.",
+      "implementation": "A single hand-built HTML page with vanilla JavaScript, bundled by Vite and deployed to GitHub Pages by GitHub Actions. A scheduled workflow reads my repositories every hour and refreshes the project data behind this view.",
+      "stack": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Vite",
+        "Node.js",
+        "GitHub Actions",
+        "GitHub Pages"
+      ],
+      "image": "assets/shots/portfolio.webp",
+      "imageFit": "",
+      "url": "https://github.com/Devansh-techn/Devansh-techn.github.io",
+      "homepage": "https://devansh-techn.github.io",
+      "private": false,
+      "topics": [],
+      "updatedAt": "2026-12-26T02:12:50Z",
+      "verified": true,
+      "skills": {
+        "HTML & CSS": "Every section is hand-built: a three-colour design system, editorial typography, responsive layouts down to 320 px wide, and CSS animations for the loader, ticker and scroll reveals.",
+        "JavaScript": "Vanilla JavaScript draws the canvas hero chart and the SVG architecture diagrams, runs the hover previews and the Ctrl K command menu, and choreographs this skill explorer's shared-element transitions.",
+        "Git & GitHub": "Two GitHub Actions workflows: one builds and deploys the site to GitHub Pages, the other analyses repositories every hour, commits refreshed project data and starts the deploy."
       }
     },
     {
@@ -210,8 +210,8 @@
     "Git & GitHub": {
       "intro": "Version control and collaboration, including automated GitHub Actions workflows.",
       "projects": [
-        "Devansh-techn.github.io",
         "CompThesis",
+        "Devansh-techn.github.io",
         "wealthfolio-android"
       ]
     },
