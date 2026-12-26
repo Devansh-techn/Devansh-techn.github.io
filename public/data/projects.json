@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T00:06:33.082Z",
+  "generatedAt": "2026-12-26T00:57:46.610Z",
   "accounts": [
     "Devansh-techn",
     "Devansh-tcet"
@@ -27,7 +27,7 @@
       "homepage": "https://devansh-techn.github.io",
       "private": false,
       "topics": [],
-      "updatedAt": "2026-12-25T19:54:10Z",
+      "updatedAt": "2026-12-26T00:06:33Z",
       "verified": true,
       "skills": {
         "HTML & CSS": "Every section is hand-built: a three-colour design system, editorial typography, responsive layouts down to 320 px wide, and CSS animations for the loader, ticker and scroll reveals.",
@@ -83,71 +83,23 @@
       "skills": {
         "Git & GitHub": "Uses GitHub Releases as the distribution channel for signed APKs, with a versioned update.json manifest (latest v1.0.3) carrying each build's checksum and release notes."
       }
-    },
-    {
-      "name": "wealthfolio",
-      "title": "WealthFolio",
-      "status": "Live",
-      "overview": "A private wealth-management app for tracking stocks, ETFs, mutual funds, crypto, cash, gold and real estate in one place, with performance and risk analytics, goals, budgets, loan planning, a watchlist and a transparent stock screener.",
-      "problem": "Investments spread across brokers, banks and apps leave no single, trustworthy picture of net worth, returns or risk, and most tools hide how their numbers are calculated.",
-      "implementation": "A React 19 and Vite client on Supabase: Postgres with row-level security on every table, a database trigger that derives holdings from the transaction ledger, Edge Functions for market data and AI explanations, and an offline Python pipeline that adds a gated machine-learning score to the rule-based screener.",
-      "stack": [
-        "React 19",
-        "Vite",
-        "React Router",
-        "GSAP",
-        "Supabase",
-        "PostgreSQL",
-        "Edge Functions",
-        "Python",
-        "pandas",
-        "scikit-learn",
-        "Vitest",
-        "pytest",
-        "Vercel"
-      ],
-      "image": "assets/shots/wealthfolio-web.webp",
-      "imageFit": "",
-      "url": "https://github.com/Devansh-techn/wealthfolio",
-      "homepage": "https://wealthfolio.in",
-      "private": true,
-      "topics": [],
-      "updatedAt": "2026-12-09T20:40:54Z",
-      "verified": true,
-      "skills": {
-        "Python": "Runs the offline intelligence layer in ml/wealthfolio_ml: a command-line pipeline that downloads price history, builds point-in-time features, trains, evaluates and backtests models, keeps a model registry and pushes predictions to Supabase, with a pytest suite that proves features never look ahead.",
-        "JavaScript": "Powers the entire client: React pages and contexts, plus pure, unit-tested modules in src/lib for portfolio valuation, return and risk analytics, screener scoring, goal projections and loan schedules, checked by Vitest.",
-        "HTML & CSS": "Hand-written stylesheets for the landing page and the app shell (hero, analytics, AI screener and dashboard), responsive layouts with a mobile navigation, and an installable progressive web app.",
-        "SQL": "Seven Postgres migrations define the schema, row-level-security policies, a trigger that rebuilds holdings from buy, sell, deposit and withdrawal transactions at average cost and rejects overselling, storage, ML tables and bank accounts, backed by self-asserting SQL tests.",
-        "Machine Learning": "Six prediction heads (3- and 6-month return direction and size, future volatility and drawdown) trained on strictly chronological splits with purge and embargo. A model can only go live if it beats the baselines; no trained model is shipped yet, and the app says so.",
-        "Scikit-learn": "Candidate models are scikit-learn pipelines: imputation and scaling feeding logistic, linear and ridge regression, random forests and histogram gradient boosting, compared against baselines before any is accepted.",
-        "Data Analysis": "pandas and NumPy feature engineering over price history: RSI, moving averages, MACD, momentum, volatility, drawdown and benchmark-relative strength, with dataset checks that reject duplicates, infinities and label leakage.",
-        "Generative AI": "The explain-stock Edge Function sends a stock's existing scores to Anthropic's Claude API and returns a plain-language explanation. AI only explains numbers; it is never the source of a price or statistic.",
-        "Portfolio Analysis": "Rebuilds a daily portfolio value series from the transaction ledger and historical closes, then computes time-weighted return, CAGR, volatility, Sharpe ratio, maximum drawdown, concentration and a risk score, with the method shown in the app.",
-        "Equity Research": "A transparent screener scores each stock 35% fundamental, 20% technical, 25% momentum and 20% risk from real metrics such as P/E and earnings growth. Missing metrics are skipped and reported as coverage, never estimated.",
-        "Market Research": "A market-data Edge Function fetches quotes and price history from Yahoo Finance and Indian mutual-fund NAVs from AMFI, and live ECB reference rates convert INR, USD, EUR and GBP for display."
-      }
     }
   ],
   "skills": {
     "Python": {
       "intro": "A general-purpose language for back-end services, data pipelines and machine learning.",
-      "projects": [
-        "wealthfolio"
-      ]
+      "projects": []
     },
     "HTML & CSS": {
       "intro": "The structure and styling layer of every web interface: layout, typography and responsive design.",
       "projects": [
-        "Devansh-techn.github.io",
-        "wealthfolio"
+        "Devansh-techn.github.io"
       ]
     },
     "JavaScript": {
       "intro": "The language of the browser, used for interactive front ends and Node.js services.",
       "projects": [
-        "Devansh-techn.github.io",
-        "wealthfolio"
+        "Devansh-techn.github.io"
       ]
     },
     "Java": {
@@ -156,9 +108,7 @@
     },
     "SQL": {
       "intro": "The language of relational databases: schemas, queries, migrations and access rules.",
-      "projects": [
-        "wealthfolio"
-      ]
+      "projects": []
     },
     "Spring": {
       "intro": "Java's leading framework for building REST APIs and secure back-end services.",
@@ -166,27 +116,19 @@
     },
     "Machine Learning": {
       "intro": "Training models that learn patterns from data to predict, rank or classify.",
-      "projects": [
-        "wealthfolio"
-      ]
+      "projects": []
     },
     "Data Analysis": {
       "intro": "Cleaning, transforming and summarising data to answer questions with evidence.",
-      "projects": [
-        "wealthfolio"
-      ]
+      "projects": []
     },
     "Generative AI": {
       "intro": "Large language models used to generate, explain and reason over text.",
-      "projects": [
-        "wealthfolio"
-      ]
+      "projects": []
     },
     "Scikit-learn": {
       "intro": "Python's standard library for classical machine learning: models, pipelines and evaluation.",
-      "projects": [
-        "wealthfolio"
-      ]
+      "projects": []
     },
     "Derivatives": {
       "intro": "Options, futures and swaps: contracts whose value comes from an underlying asset.",
@@ -194,9 +136,7 @@
     },
     "Portfolio Analysis": {
       "intro": "Measuring holdings, returns, risk and diversification across a set of investments.",
-      "projects": [
-        "wealthfolio"
-      ]
+      "projects": []
     },
     "Financial Statements": {
       "intro": "Reading income statements, balance sheets and cash-flow statements to judge a business.",
@@ -208,9 +148,7 @@
     },
     "Equity Research": {
       "intro": "Analysing listed companies to form an investment view and a target price.",
-      "projects": [
-        "wealthfolio"
-      ]
+      "projects": []
     },
     "DCF Valuation": {
       "intro": "Valuing a business by discounting its expected future cash flows to today.",
@@ -218,9 +156,7 @@
     },
     "Market Research": {
       "intro": "Studying markets, sectors and price data to understand trends and opportunities.",
-      "projects": [
-        "wealthfolio"
-      ]
+      "projects": []
     },
     "Excel": {
       "intro": "The analyst's workbench for models, schedules and quick analysis.",
