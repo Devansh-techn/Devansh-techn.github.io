@@ -51,8 +51,13 @@ async function listRepos(map) {
     for (const full of process.env.REPOS.split(',').map(s => s.trim()).filter(Boolean)) out.push(await gh(`/repos/${full}`));
     return out;
   }
-  const { privateAccess } = env();
-  const me = privateAccess ? (await gh('/user'))?.login?.toLowerCase() : null;
+  const { privateAccess, token } = env();
+  console.log(`DEBUG privateAccess=${privateAccess} tokenLen=${token.length}`);
+  let me = null;
+  if (privateAccess) {
+    try { me = (await gh('/user'))?.login?.toLowerCase(); console.log(`DEBUG /user login=${me}`); }
+    catch (e) { console.log(`DEBUG /user FAILED: ${e.message}`); }
+  }
   const seen = new Map();
   for (const account of map.accounts) {
     const own = me && me === account.toLowerCase();
